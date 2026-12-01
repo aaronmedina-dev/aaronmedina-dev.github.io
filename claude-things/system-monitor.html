@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>system-monitor | claude-things</title>
+    <meta name="description" content="system-monitor is a Claude Code mod that shows a small panel above the prompt with this Mac's CPU load, memory use and internet connection, refreshed every 5 seconds.">
+    <meta name="author" content="Aaron Medina">
+    <meta name="theme-color" content="#0a0f1a">
+    <link rel="canonical" href="https://aaronmedina-dev.github.io/claude-things/system-monitor.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="claude-things">
+    <meta property="og:title" content="system-monitor | claude-things">
+    <meta property="og:description" content="system-monitor is a Claude Code mod that shows a small panel above the prompt with this Mac's CPU load, memory use and internet connection, refreshed every 5 seconds.">
+    <meta property="og:url" content="https://aaronmedina-dev.github.io/claude-things/system-monitor.html">
+    <meta property="og:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="system-monitor | claude-things">
+    <meta name="twitter:description" content="system-monitor is a Claude Code mod that shows a small panel above the prompt with this Mac's CPU load, memory use and internet connection, refreshed every 5 seconds.">
+    <meta name="twitter:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.svg" alt="" width="32" height="32">
+                    <span>claude-things</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Getting started</span>
+                    <a href="index.html" class="nav-item">Overview</a>
+                    <a href="what-are-mods.html" class="nav-item">What mods are</a>
+                    <a href="installation.html" class="nav-item">Installation</a>
+                    <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Mods</span>
+                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
+                    <a href="history.html" class="nav-item">history</a>
+                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
+                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
+                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
+                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
+                    <a href="system-monitor.html" class="nav-item active" aria-current="page">system-monitor</a>
+                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
+                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
+                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Reference</span>
+                    <a href="developing.html" class="nav-item">How a mod is built</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub repo
+                </a>
+                <a href="/">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Back to main site
+                </a>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-controls="sidebar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="https://github.com/aaronmedina-dev/claude-things" class="github-link" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+
+            <div class="content-container">
+                <div class="content">
+<div class="eyebrow"><a href="index.html#mods">Mods</a></div>
+<h1>system-monitor <span class="version-badge">v0.1.0</span></h1>
+<p class="lead">A small panel above the prompt with this Mac's CPU load, memory use and internet connection. It sits at the right of the band, beside Clawd, and refreshes every 5 seconds. It does not matter which of system-monitor and clawd-wave is listed first.</p>
+<figure class="demo">
+    <img src="assets/images/gifs/system-monitor.gif" width="1220" height="394" alt="The CPU, RAM and NET panel beside Clawd, with readings changing and one dropped connection that recovers" loading="lazy">
+    <figcaption>The CPU, RAM and NET panel beside Clawd, with readings changing and one dropped connection that recovers</figcaption>
+</figure>
+
+<h2 id="install">Install</h2>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">/plugin install system-monitor --marketplace aaronmedina-dev/claude-things</div>
+</div>
+<p>Other ways to install, and how to remove a mod, are in the <a href="installation.html">installation guide</a>.</p>
+
+<h2 id="what-it-looks-like">What it looks like</h2>
+<p>Use it to notice a machine running hot, or a dropped connection, without leaving Claude Code.</p>
+<figure class="shot">
+    <img src="assets/images/screenshots/system-monitor-band.png" width="1554" height="944" alt="System monitor at the right of the band above the prompt, with CPU, RAM and network" loading="lazy" onerror="this.closest('figure').style.display='none'">
+    <figcaption>System monitor at the right of the band above the prompt, with CPU, RAM and network</figcaption>
+</figure>
+<pre class="pane">CPU ███░░░░░░░ 34%
+RAM █████████░ 90% 43/48G
+NET ● online 12ms</pre>
+
+<h2 id="what-it-shows">What it shows</h2>
+<ul>
+    <li><strong>CPU</strong>: how busy the processors are (user plus system time over one second, from <code>iostat</code>).</li>
+    <li><strong>RAM</strong>: memory in use as Activity Monitor counts it (app memory, wired and compressed, from <code>vm_stat</code>), as a percentage and in GB of the installed total.</li>
+    <li><strong>NET</strong>: <code>● online</code> with the round trip of one ping to <code>1.1.1.1</code>; <code>● online</code> with no time when ping is blocked but <code>captive.apple.com</code> answers; <code>○ offline</code> in red when neither does.</li>
+    <li>The CPU and RAM bars are green, yellow from 70% and red from 90%. The ping time turns yellow from 200 ms.</li>
+    <li>On a band narrower than 128 columns the panel becomes one line under Clawd, without bars: <code>CPU 34% · RAM 90% 43/48G · NET ● online 12ms</code>.</li>
+</ul>
+
+<h2 id="how-to-use-it">How to use it</h2>
+<div class="table-wrapper" aria-label="Commands">
+<table>
+<thead><tr><th scope="col">You type</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><td><code>/system-monitor off</code></td><td>Hides the panel and stops taking readings</td></tr>
+<tr><td><code>/system-monitor on</code> or <code>/system-monitor</code></td><td>Shows it again (no argument turns it on; it does not toggle)</td></tr>
+</tbody>
+</table>
+</div>
+<p>The choice is kept in the mod's store on this machine, so new sessions follow it. Sessions already open keep showing or hiding it until they restart.</p>
+
+<h2 id="settings">Settings</h2>
+<p>None; only on/off, set with the command above.</p>
+
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+    <li>macOS only: it runs <code>iostat</code>, <code>vm_stat</code>, <code>sysctl</code> and <code>ping</code>, and <code>curl</code> when ping fails. Elsewhere no reading is made and nothing is drawn.</li>
+    <li>It draws nothing until the first reading lands, and steps aside while a survey holds the band.</li>
+    <li>Every session draws the panel but they share one reading: a reading another session took in the last 4 seconds is reused from <code>~/.claude/system-monitor/sample.json</code> (this machine only), so several sessions do not each run the commands.</li>
+    <li>A failed reading leaves the last one on screen until the next.</li>
+    <li>On newer Claude Code builds (seen on 2.1.325) each mod's row in the band is drawn on a line of its own, so the panel sits above or below Clawd there, not beside it. In a short terminal the band can then run out of rows, and the mod loaded last is cut off with <code>↓ 2 more</code>. With system-monitor loaded before clawd-wave, as the install script does, it is Clawd that is cropped and the readings stay visible.</li>
+    <li>On 2.1.304 the panel is beside Clawd whichever of the two mods loads first. One arrangement still stacks it under Clawd: clawd-wave listed first, system-monitor last, and another mod that draws in the band (session-monitor, for example) between them.</li>
+    <li>Each reading sends one ping to 1.1.1.1 and, if that fails, one HTTP request to captive.apple.com.</li>
+    <li>Tests: <code>claude plugin test mods/system-monitor</code> (9 tests).</li>
+</ul>
+
+<h2 id="source">Source</h2>
+<p><a class="source-link" href="https://github.com/aaronmedina-dev/claude-things/tree/main/mods/system-monitor" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> mods/system-monitor on GitHub</a></p>
+
+<nav class="mod-nav" aria-label="Previous and next mod">
+    <a class="prev" href="approval-stats.html"><span class="mod-nav-label">Previous mod</span><span class="mod-nav-name">approval-stats</span></a>
+    <a class="next" href="clawd-wave.html"><span class="mod-nav-label">Next mod</span><span class="mod-nav-name">clawd-wave</span></a>
+</nav>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <span>claude-things by <a href="https://aaronmedina-dev.github.io/">Aaron Medina</a>. A personal project, not affiliated with or endorsed by Anthropic.</span>
+                    <div class="footer-links">
+                        <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/aaronmedina-dev/claude-things/issues" target="_blank" rel="noopener">Issues</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" type="button" aria-label="Scroll to top">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

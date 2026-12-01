@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation | claude-things</title>
+    <meta name="description" content="Install the claude-things Claude Code mods with the plugin marketplace, the install script or by hand, then check, configure and update them.">
+    <meta name="author" content="Aaron Medina">
+    <meta name="theme-color" content="#0a0f1a">
+    <link rel="canonical" href="https://aaronmedina-dev.github.io/claude-things/installation.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="claude-things">
+    <meta property="og:title" content="Installation | claude-things">
+    <meta property="og:description" content="Install the claude-things Claude Code mods with the plugin marketplace, the install script or by hand, then check, configure and update them.">
+    <meta property="og:url" content="https://aaronmedina-dev.github.io/claude-things/installation.html">
+    <meta property="og:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Installation | claude-things">
+    <meta name="twitter:description" content="Install the claude-things Claude Code mods with the plugin marketplace, the install script or by hand, then check, configure and update them.">
+    <meta name="twitter:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.svg" alt="" width="32" height="32">
+                    <span>claude-things</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Getting started</span>
+                    <a href="index.html" class="nav-item">Overview</a>
+                    <a href="what-are-mods.html" class="nav-item">What mods are</a>
+                    <a href="installation.html" class="nav-item active" aria-current="page">Installation</a>
+                    <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Mods</span>
+                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
+                    <a href="history.html" class="nav-item">history</a>
+                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
+                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
+                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
+                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
+                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
+                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
+                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
+                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Reference</span>
+                    <a href="developing.html" class="nav-item">How a mod is built</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub repo
+                </a>
+                <a href="/">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Back to main site
+                </a>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-controls="sidebar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="https://github.com/aaronmedina-dev/claude-things" class="github-link" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+
+            <div class="content-container">
+                <div class="content">
+<div class="eyebrow"><a href="index.html">Overview</a><span class="sep">/</span><span>Guide</span></div>
+<h1>Installing the mods</h1>
+<p class="lead">There are three ways to install. Pick one and use it for every mod: installing the same mod two ways loads it twice.</p>
+
+<div class="table-wrapper stacked" aria-label="The three ways to install">
+<table>
+<thead><tr><th scope="col">Way</th><th scope="col">Best when</th><th scope="col">Updates</th></tr></thead>
+<tbody>
+<tr><td><a href="#marketplace">Plugin marketplace</a></td><td>You want one or two mods, the standard way</td><td><code>claude plugin update</code></td></tr>
+<tr><td><a href="#install-script">Install script</a></td><td>You want several mods or all of them in one go</td><td>Run the script again</td></tr>
+<tr><td><a href="#by-hand">By hand</a></td><td>You want to read, edit or fork a mod</td><td><code>git pull</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+    <li><strong>Claude Code with function hooks.</strong> The mods were built and tested on Claude Code 2.1.287 to 2.1.304. Check yours with <code>claude --version</code>.</li>
+    <li><strong>macOS for some features.</strong> system-monitor reads this Mac's CPU, memory and network and draws nothing elsewhere. session-monitor brings a session's terminal to the front with AppleScript, and runbook-progress opens files in VS Code through <code>open</code>. The rest of each mod works on any platform.</li>
+    <li><strong>A wide terminal.</strong> About 110 columns for a pane you open with a command, about 144 for a pane that opens by itself. On a narrower terminal the mod says so instead of drawing.</li>
+    <li><strong>The fullscreen layout</strong> for docked panes: set <code>CLAUDE_CODE_NO_FLICKER</code> to <code>1</code> in the <code>env</code> block of <code>~/.claude/settings.json</code>.</li>
+</ul>
+
+<h2 id="marketplace">1. Plugin marketplace</h2>
+<p>This repository is a plugin marketplace. At the prompt of a Claude Code terminal session:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">/plugin install session-monitor --marketplace aaronmedina-dev/claude-things</div>
+</div>
+<p>Claude Code asks whether to add the marketplace (answer <code>y</code>), then for a scope (Enter picks your user scope), then shows the mod's settings if it has any. The mod is active from then on.</p>
+<p>From a shell, the same thing:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Shell</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">claude plugin install session-monitor --marketplace aaronmedina-dev/claude-things</div>
+</div>
+<p>In the desktop app, where <code>/plugin</code> does not run: click <strong>+</strong> next to the prompt box, then <strong>Plugins</strong>, <strong>Add marketplace</strong> with <code>aaronmedina-dev/claude-things</code>, then <strong>Add plugin</strong>.</p>
+<p>Replace <code>session-monitor</code> with any of: <code>approval-stats</code>, <code>assumption-review</code>, <code>clawd-wave</code>, <code>commit-guard</code>, <code>history</code>, <code>idea-jar</code>, <code>rizz-progress</code>, <code>runbook-progress</code>, <code>session-monitor</code>, <code>system-monitor</code>.</p>
+<p>To update and remove:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Shell</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">claude plugin marketplace update claude-things
+claude plugin update session-monitor@claude-things
+claude plugin uninstall session-monitor@claude-things</div>
+</div>
+
+<h2 id="install-script">2. Install script</h2>
+<p><code>install.sh</code> installs every mod, or the ones you name. Without cloning:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Shell</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content"># every mod
+curl -fsSL https://raw.githubusercontent.com/aaronmedina-dev/claude-things/main/install.sh | bash
+
+# only some
+curl -fsSL https://raw.githubusercontent.com/aaronmedina-dev/claude-things/main/install.sh | bash -s -- clawd-wave idea-jar</div>
+</div>
+<p>Read a script before you pipe it into a shell. To do that, clone first and run it locally:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Shell</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">git clone https://github.com/aaronmedina-dev/claude-things.git
+cd claude-things
+./install.sh --dry-run          # prints what it would do and changes nothing
+./install.sh                    # every mod
+./install.sh clawd-wave idea-jar</div>
+</div>
+
+<div class="table-wrapper stacked" aria-label="install.sh options">
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;mod&gt; ...</code></td><td>Install only the mods named. With none, every mod</td></tr>
+<tr><td><code>--method plugin</code></td><td>The default. Runs <code>claude plugin install</code> for each mod, the same as way 1</td></tr>
+<tr><td><code>--method dirs</code></td><td>Copies each mod to <code>~/.claude/mods/&lt;mod&gt;</code> and adds it to <code>CLAUDE_CODE_PLUGIN_DIRS</code> in <code>settings.json</code>, the same as way 3</td></tr>
+<tr><td><code>--uninstall &lt;mod&gt; ...</code></td><td>Removes mods installed by the same method. Data the mods saved is kept</td></tr>
+<tr><td><code>--source &lt;where&gt;</code></td><td>Install from another copy: <code>owner/repo</code>, a git URL or a folder</td></tr>
+<tr><td><code>--no-skill</code></td><td>Do not copy the runbook skill when installing runbook-progress</td></tr>
+<tr><td><code>--dry-run</code></td><td>Print each step without doing it</td></tr>
+<tr><td><code>--list</code></td><td>List the mods</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>What the script changes:</p>
+<ul>
+    <li>With <code>--method plugin</code>, only what <code>claude plugin install</code> changes: Claude Code's own plugin records and the <code>enabledPlugins</code> entry in your settings.</li>
+    <li>With <code>--method dirs</code>, the folders under <code>~/.claude/mods/</code>, and one value in <code>~/.claude/settings.json</code> (<code>env.CLAUDE_CODE_PLUGIN_DIRS</code>). It writes a dated backup, <code>settings.json.bak-&lt;date&gt;-&lt;time&gt;</code>, beside the file first, and stops without changing anything if the file is not valid JSON. This method needs <code>python3</code>.</li>
+    <li>When runbook-progress is among the mods, it copies the runbook skill to <code>~/.claude/skills/runbook</code>, unless a folder is already there.</li>
+</ul>
+<p>If <code>CLAUDE_CONFIG_DIR</code> is set, the script uses that folder in place of <code>~/.claude</code>.</p>
+
+<h2 id="by-hand">3. By hand</h2>
+<p>Claude Code loads any folder listed in <code>CLAUDE_CODE_PLUGIN_DIRS</code> as a plugin when a session starts.</p>
+<ol>
+    <li>Get the code:
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Shell</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">git clone https://github.com/aaronmedina-dev/claude-things.git ~/claude-things</div>
+</div>
+    </li>
+    <li>Copy the mods you want into your config folder (or leave them in the clone and point at it):
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Shell</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">mkdir -p ~/.claude/mods
+cp -R ~/claude-things/mods/clawd-wave ~/claude-things/mods/idea-jar ~/.claude/mods/</div>
+</div>
+    </li>
+    <li>List each folder in the <code>env</code> block of <code>~/.claude/settings.json</code>, separated by <code>:</code> (<code>;</code> on Windows). <code>~</code> is allowed. This setting is read from your user settings only, never from a project's.
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">json</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">{
+  "env": {
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/clawd-wave:~/.claude/mods/idea-jar"
+  }
+}</div>
+</div>
+    </li>
+    <li>Start a new Claude Code session.</li>
+</ol>
+<p>To try a mod for one session without changing any settings:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Shell</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">claude --plugin-dir ~/claude-things/mods/clawd-wave</div>
+</div>
+<p>To remove a mod, take its folder out of <code>CLAUDE_CODE_PLUGIN_DIRS</code> and delete the folder.</p>
+<p>A mod loaded this way is watched: save a change to its code and Claude Code reloads it.</p>
+
+<h2 id="check">Check that it worked</h2>
+<p>Start a new session, then:</p>
+<ul>
+    <li><code>claude plugin list</code> shows each mod, as <code>&lt;mod&gt;@claude-things</code> (ways 1 and 2) or under "Session-only plugins" (way 3).</li>
+    <li>Type <code>/</code> at the prompt: the mod's command is in the menu, for example <code>/idea</code> or <code>/sessions</code>.</li>
+    <li>clawd-wave and system-monitor draw above the prompt as soon as the session starts.</li>
+</ul>
+<div class="callout">
+    <span class="callout-title">Nothing showing up?</span>
+    <p>See <a href="troubleshooting.html">Troubleshooting</a> for what to check when a command is missing, a pane draws in the wrong place or a mod does nothing.</p>
+</div>
+
+<h2 id="settings">Changing a mod's settings</h2>
+<p>A mod's settings are the <code>userConfig</code> fields in its <code>plugin.json</code>. Change them in any of three ways:</p>
+<ul>
+    <li>Open <code>/config</code> and find the rows named <code>&lt;mod&gt;.&lt;setting&gt;</code>, for example <code>commit-guard.ignorePaths</code>.</li>
+    <li>Type <code>/config &lt;mod&gt;.&lt;setting&gt;=&lt;value&gt;</code>, for example <code>/config approval-stats.openOnStart=true</code>.</li>
+    <li>Edit <code>settings.json</code> under <code>pluginConfigs["&lt;mod&gt;"].options</code>. A mod loaded from a folder may also be keyed <code>&lt;mod&gt;@inline</code>.</li>
+</ul>
+<p>Each mod reads its settings when it starts. Start a new session if a change does not show. The settings each mod has are listed on its own page.</p>
+
+<h2 id="goes-with">What goes with which mod</h2>
+<div class="table-wrapper stacked" aria-label="What goes with which mod">
+<table>
+<thead><tr><th scope="col">Mod</th><th scope="col">Needs</th><th scope="col">Optional</th></tr></thead>
+<tbody>
+<tr><th scope="row">runbook-progress</th><td>Nothing to follow a runbook by hand with <code>/runbook-progress &lt;file&gt;</code></td><td>The <a href="https://github.com/aaronmedina-dev/claude-things/tree/main/skills/runbook" target="_blank" rel="noopener">runbook skill</a>, so <code>/runbook</code> opens the pane by itself. The install script copies it</td></tr>
+<tr><th scope="row">commit-guard</th><td><code>git</code>; <code>gh</code> for the PR checks</td><td><a href="#draft-pr-hook">The draft-PR hook</a></td></tr>
+<tr><th scope="row">history</th><td>Nothing</td><td>Uses session-monitor's <code>openFolderWith</code> setting when its own is empty</td></tr>
+<tr><th scope="row">system-monitor</th><td>macOS</td><td>Sits beside clawd-wave in the band</td></tr>
+<tr><th scope="row">approval-stats</th><td>Nothing</td><td>Pairs with the built-in <code>fewer-permission-prompts</code> skill</td></tr>
+</tbody>
+</table>
+</div>
+<p>Every mod works alone. None needs another mod.</p>
+
+<h2 id="draft-pr-hook">Optional: the draft-PR hook</h2>
+<p><a href="commit-guard.html">commit-guard</a> already adds <code>--draft</code> to every <code>gh pr create</code> Claude runs. If you want that one rule without the mod, <a href="https://github.com/aaronmedina-dev/claude-things/blob/main/scripts/require-draft-pr.sh" target="_blank" rel="noopener"><code>scripts/require-draft-pr.sh</code></a> is a classic hook that refuses a non-draft <code>gh pr create</code>. Copy it somewhere stable and list it in <code>~/.claude/settings.json</code>:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">json</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "~/.claude/scripts/require-draft-pr.sh", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}</div>
+</div>
+<p>It needs <code>python3</code>.</p>
+
+<h2 id="data">Where mods keep data</h2>
+<p>Everything is under your config folder (<code>~/.claude</code>), and none of it leaves your machine.</p>
+<div class="table-wrapper stacked" aria-label="Where mods keep data">
+<table>
+<thead><tr><th scope="col">Data</th><th scope="col">Location</th></tr></thead>
+<tbody>
+<tr><td>Idea jar</td><td><code>idea-jar/ideas.json</code></td></tr>
+<tr><td>Session monitor state (per-session reports, attention flags, request and answer files)</td><td><code>session-monitor/</code></td></tr>
+<tr><td>Approval counts</td><td><code>approval-stats/events/&lt;session&gt;.jsonl</code></td></tr>
+<tr><td>System monitor's latest reading, shared by sessions</td><td><code>system-monitor/sample.json</code></td></tr>
+<tr><td>Small per-mod stores, for example clawd-wave on or off</td><td><code>plugins/store/</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Uninstalling a mod leaves its data. Delete the folder to remove it.</p>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <span>claude-things by <a href="https://aaronmedina-dev.github.io/">Aaron Medina</a>. A personal project, not affiliated with or endorsed by Anthropic.</span>
+                    <div class="footer-links">
+                        <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/aaronmedina-dev/claude-things/issues" target="_blank" rel="noopener">Issues</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" type="button" aria-label="Scroll to top">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

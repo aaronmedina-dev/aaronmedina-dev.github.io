@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What mods are | claude-things</title>
+    <meta name="description" content="How a Claude Code mod differs from a skill, a command and a classic hook, what a mod can do, and how to choose between them.">
+    <meta name="author" content="Aaron Medina">
+    <meta name="theme-color" content="#0a0f1a">
+    <link rel="canonical" href="https://aaronmedina-dev.github.io/claude-things/what-are-mods.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="claude-things">
+    <meta property="og:title" content="What mods are | claude-things">
+    <meta property="og:description" content="How a Claude Code mod differs from a skill, a command and a classic hook, what a mod can do, and how to choose between them.">
+    <meta property="og:url" content="https://aaronmedina-dev.github.io/claude-things/what-are-mods.html">
+    <meta property="og:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What mods are | claude-things">
+    <meta name="twitter:description" content="How a Claude Code mod differs from a skill, a command and a classic hook, what a mod can do, and how to choose between them.">
+    <meta name="twitter:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.svg" alt="" width="32" height="32">
+                    <span>claude-things</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Getting started</span>
+                    <a href="index.html" class="nav-item">Overview</a>
+                    <a href="what-are-mods.html" class="nav-item active" aria-current="page">What mods are</a>
+                    <a href="installation.html" class="nav-item">Installation</a>
+                    <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Mods</span>
+                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
+                    <a href="history.html" class="nav-item">history</a>
+                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
+                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
+                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
+                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
+                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
+                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
+                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
+                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Reference</span>
+                    <a href="developing.html" class="nav-item">How a mod is built</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub repo
+                </a>
+                <a href="/">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Back to main site
+                </a>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-controls="sidebar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="https://github.com/aaronmedina-dev/claude-things" class="github-link" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+
+            <div class="content-container">
+                <div class="content content-wide">
+<div class="eyebrow"><a href="index.html">Overview</a><span class="sep">/</span><span>Concepts</span></div>
+<h1>What mods are</h1>
+<p class="lead">A mod is a small program that runs inside Claude Code and changes Claude Code itself: what it draws, what it does before a tool call runs, which slash commands it answers. Skills and commands change what Claude knows or is asked to do. A mod changes the app Claude runs in.</p>
+
+<h2 id="in-one-paragraph">In one paragraph</h2>
+<p>A mod is a Claude Code plugin made of <strong>function hooks</strong>. It is a folder with a manifest (<code>.claude-plugin/plugin.json</code>) and one hooks module written in TypeScript or JavaScript. The module exports a <code>register</code> function that attaches hooks to events: a tool call about to run, a prompt being submitted, a part of the interface being drawn, a session starting, a slash command being typed. Each hook receives the engine interface (written <code>$</code>), the event, and a <code>next</code> function that continues to the other plugins and then to Claude Code's own behaviour. A hook can let the event pass, change it on the way through, or answer it itself.</p>
+
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">tsx</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">import type { Register } from 'claude-code'
+
+export const register: Register = on =&gt; {
+  // Refuse any shell command that would force-push.
+  on('tool.call', { tool: 'Bash' }, ($, e, next) =&gt;
+    /git push .*--force/.test(e.command) ? { deny: 'Force pushes are off in this project.' } : next(e),
+  ).catch(($, e, next) =&gt; (next.called ? next(e) : { deny: 'The force-push guard failed, so the command was refused.' }))
+}</div>
+</div>
+
+<p>That is a complete mod (with a two-line manifest beside it). Nothing is sent to the model, and the check runs the same way every time. The <code>.catch</code> at the end says what happens if the hook itself fails: a guard should refuse, not wave the command through.</p>
+
+<h2 id="what-a-mod-can-do">What a mod can do</h2>
+<div class="table-wrapper stacked" aria-label="What a mod can do">
+<table>
+<thead><tr><th scope="col">You want</th><th scope="col">A mod does it with</th></tr></thead>
+<tbody>
+<tr><td>A pane beside the chat that stays open and updates</td><td>A pane drawn by a <code>ui.render</code> hook (session-monitor, history, idea-jar)</td></tr>
+<tr><td>A row above the prompt</td><td>A band (clawd-wave, system-monitor, the rizz-progress bar)</td></tr>
+<tr><td>A slash command answered at once, without a model call</td><td>A registered command and a <code>command.run</code> hook (<code>/idea</code>, <code>/sessions</code>)</td></tr>
+<tr><td>A check before a tool call runs</td><td>A <code>tool.call</code> hook that can refuse, rewrite or hold the call (commit-guard)</td></tr>
+<tr><td>A tool the model can call</td><td>A registered tool (the <code>progress</code> tool in rizz-progress)</td></tr>
+<tr><td>Work on a timer, files, child processes, a model call</td><td>The engine interface: <code>$.clock</code>, <code>$.fs</code>, <code>$.process</code>, <code>$.model</code></td></tr>
+<tr><td>Settings the person can change</td><td><code>userConfig</code> fields in the manifest, shown as rows in <code>/config</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The module runs in an environment of its own, with no DOM and no Node. Everything outside it is reached through <code>$</code>. The same mod draws in the terminal, the desktop app and VS Code, because it describes its interface with the elements each surface provides.</p>
+
+<h2 id="why-a-mod">Why a mod, when you could just tell Claude?</h2>
+<p>You can write "always open pull requests as drafts" in a prompt or in <code>CLAUDE.md</code>, and most of the time Claude will do it. A mod makes it happen every time. The difference is who carries the rule out.</p>
+<p>An instruction is text the model reads. It is one consideration among everything else in the conversation, and following it is a judgement the model makes afresh on each turn. A mod's hook is code the engine runs when the event happens. The model is not asked, so it cannot forget the rule, misread it or be talked out of it.</p>
+<div class="table-wrapper stacked" aria-label="An instruction compared with a mod">
+<table>
+<thead><tr><th scope="col"></th><th scope="col">An instruction in a prompt or <code>CLAUDE.md</code></th><th scope="col">A mod</th></tr></thead>
+<tbody>
+<tr><th scope="row">Who carries it out</th><td>The model, each time it judges that the instruction applies</td><td>Claude Code's engine, on every event the hook matches</td></tr>
+<tr><th scope="row">When it can be missed</th><td>A long session where it has faded, an instruction given mid-conversation and lost when the conversation is compacted, a later instruction that conflicts with it, a case the wording did not foresee</td><td>The mod is not loaded, its hook fails, or another plugin answers the event first (the limits are below)</td></tr>
+<tr><th scope="row">Can later text override it</th><td>Yes: a later prompt, or text in a file or web page Claude reads, can argue against it</td><td>No. Text cannot change what code does</td></tr>
+<tr><th scope="row">What it costs</th><td>Its words sit in the context and are paid for on every turn</td><td>Nothing per turn, unless the mod itself calls the model</td></tr>
+<tr><th scope="row">How you know it works</th><td>By watching what Claude does</td><td>By tests: <code>claude plugin test</code> runs the hook against the engine</td></tr>
+<tr><th scope="row">What it is good at</th><td>Judgement, taste, anything that depends on context</td><td>Rules with a yes or no answer, and anything to show, count or remember</td></tr>
+</tbody>
+</table>
+</div>
+<p>The same rule, both ways:</p>
+<ul>
+    <li><strong>"Open every pull request as a draft."</strong> As an instruction, Claude adds <code>--draft</code> when it remembers to. commit-guard adds it to every <code>gh pr create</code> before the command runs.</li>
+    <li><strong>"Never commit secrets."</strong> As an instruction, Claude has to notice the secret. commit-guard scans the added lines of every commit Claude runs and holds the commit until you decide.</li>
+    <li><strong>"Tell me what you assumed."</strong> As an instruction, you get a list when Claude thinks to give one. assumption-review asks after every task.</li>
+</ul>
+
+<h3 id="every-time-has-limits">"Every time" has limits</h3>
+<p>A mod is more dependable than an instruction. It is not infallible.</p>
+<ul>
+    <li><strong>It has to be loaded.</strong> A mod that is not installed, was added after the session started, or is blocked by an organisation's policy does nothing.</li>
+    <li><strong>A hook that fails is skipped.</strong> If a hook throws or answers in the wrong shape, the engine skips it and carries on as if it were not there. A hook that guards something should end with a <code>.catch</code> handler that refuses, as the example above does. commit-guard does: if its own hook fails, the command is blocked.</li>
+    <li><strong>Another plugin can answer first.</strong> Hooks form a chain. A plugin higher in the chain, such as an organisation's policy plugin, can answer an event without passing it on, and the hooks beneath it never run.</li>
+    <li><strong>A hook sees only what it hooks.</strong> commit-guard checks the commits Claude runs through its Bash tool. A commit you type in your own terminal never passes through Claude Code, so nothing checks it.</li>
+    <li><strong>A mod that calls the model keeps the model's judgement for that part.</strong> assumption-review always asks, but the list that comes back is still a model's answer.</li>
+    <li><strong>The API is early access.</strong> A Claude Code update can change an event, and a mod can stop working until it is updated.</li>
+</ul>
+<p>None of this makes instructions the wrong tool. Most of what you want from Claude is judgement, and only an instruction can ask for that. Use an instruction or a skill for how to think about a task, and a mod for the few rules that must hold whatever happens and for anything you want to see.</p>
+
+<h2 id="compared">Mods, skills, commands and classic hooks</h2>
+<p>They are easy to mix up because all four customise Claude Code. They work at different layers.</p>
+
+<div class="table-wrapper wide" aria-label="Mod, skill, command and classic hook compared">
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Mod</th><th scope="col">Skill</th><th scope="col">Command</th><th scope="col">Classic hook</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it is</th><td>A program of function hooks</td><td>A folder of instructions (<code>SKILL.md</code>) and optional files</td><td>A saved prompt in a Markdown file</td><td>A shell command listed in <code>settings.json</code></td></tr>
+<tr><th scope="row">Written in</th><td>TypeScript or JavaScript</td><td>Markdown</td><td>Markdown</td><td>Any executable</td></tr>
+<tr><th scope="row">Who acts on it</th><td>Claude Code's engine runs it</td><td>The model reads it</td><td>The model reads it</td><td>Claude Code runs it as a child process</td></tr>
+<tr><th scope="row">When it runs</th><td>On every event it hooks</td><td>When you invoke it, or when Claude decides the task matches</td><td>When you type <code>/name</code></td><td>On the lifecycle event it is listed under</td></tr>
+<tr><th scope="row">Same result every time</th><td>Yes, it is code</td><td>No, the model interprets it</td><td>No, the model interprets it</td><td>Yes, it is code</td></tr>
+<tr><th scope="row">Uses model tokens</th><td>No, unless it calls the model itself</td><td>Yes, its text enters the context</td><td>Yes, its text enters the context</td><td>No</td></tr>
+<tr><th scope="row">Can draw interface</th><td>Yes: panes, bands, toasts, themes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">Can stop or rewrite a tool call</th><td>Yes</td><td>No, it can only ask Claude not to</td><td>No</td><td>It can block or allow one, by exit code or JSON</td></tr>
+<tr><th scope="row">Keeps state</th><td>Yes, per session and across sessions</td><td>No</td><td>No</td><td>Only what its script saves itself</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="a-way-to-choose">A way to choose</h3>
+<ul>
+    <li><strong>You want Claude to know how to do something:</strong> write a <strong>skill</strong>. Example: the steps and conventions for walking a deployment runbook.</li>
+    <li><strong>You want a prompt you can fire with one word:</strong> write a <strong>command</strong>. Example: <code>/git-status</code> asking Claude to summarise every repository in a workspace.</li>
+    <li><strong>You want something to happen every time, with no model in the loop:</strong> use a <strong>classic hook</strong> for a simple shell check, or a <strong>mod</strong> when it needs interface, state or to work with the event.</li>
+    <li><strong>You want to see something:</strong> only a <strong>mod</strong> can draw it.</li>
+</ul>
+
+<h3 id="they-work-together">They work together</h3>
+<p>The pieces are meant to be combined, and the claude-things repository does:</p>
+<ul>
+    <li><strong><a href="runbook-progress.html">runbook-progress</a></strong> (a mod) draws a pane that follows a runbook's status table. The <strong>runbook</strong> skill (in <a href="https://github.com/aaronmedina-dev/claude-things/tree/main/skills/runbook" target="_blank" rel="noopener"><code>skills/runbook</code></a>) is what tells Claude how to walk the runbook. The skill does the thinking, the mod does the showing.</li>
+    <li><strong><a href="commit-guard.html">commit-guard</a></strong> (a mod) holds a commit and opens a pane so you decide file by file. <a href="https://github.com/aaronmedina-dev/claude-things/blob/main/scripts/require-draft-pr.sh" target="_blank" rel="noopener"><code>scripts/require-draft-pr.sh</code></a> is a classic hook that enforces one of the same rules, draft PRs, with a plain shell script and no interface.</li>
+    <li><strong><a href="approval-stats.html">approval-stats</a></strong> (a mod) counts the permission prompts you answer. The built-in <code>fewer-permission-prompts</code> skill is what then proposes allow rules.</li>
+</ul>
+
+<h2 id="good-to-know">Good to know before you install one</h2>
+<ul>
+    <li><strong>The API is early access.</strong> Function hooks change between Claude Code releases. These mods were built and tested on Claude Code 2.1.287 to 2.1.304. A newer release can break one until it is updated.</li>
+    <li><strong>A mod is code that runs as you.</strong> It can read files and start processes. Read the source of a mod before you install it, here or anywhere else.</li>
+    <li><strong>Organisations can restrict plugins.</strong> A managed policy may block plugins, or the tools a plugin adds. The affected parts then do nothing.</li>
+    <li><strong>Panes want room.</strong> A pane you open with a command needs a terminal about 110 columns wide, and one that opens by itself about 144. They dock beside the chat in the fullscreen layout (<code>CLAUDE_CODE_NO_FLICKER=1</code>).</li>
+</ul>
+
+<h2 id="where-next">Where to go next</h2>
+<ul>
+    <li><a href="installation.html">Install the mods</a></li>
+    <li><a href="index.html#mods">The mods in this repository</a></li>
+    <li><a href="developing.html">How a mod folder is laid out, and how to test one</a></li>
+</ul>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <span>claude-things by <a href="https://aaronmedina-dev.github.io/">Aaron Medina</a>. A personal project, not affiliated with or endorsed by Anthropic.</span>
+                    <div class="footer-links">
+                        <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/aaronmedina-dev/claude-things/issues" target="_blank" rel="noopener">Issues</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" type="button" aria-label="Scroll to top">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

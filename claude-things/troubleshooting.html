@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting | claude-things</title>
+    <meta name="description" content="What to check when a claude-things mod does not show up, draws in the wrong place, shows twice or does nothing.">
+    <meta name="author" content="Aaron Medina">
+    <meta name="theme-color" content="#0a0f1a">
+    <link rel="canonical" href="https://aaronmedina-dev.github.io/claude-things/troubleshooting.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="claude-things">
+    <meta property="og:title" content="Troubleshooting | claude-things">
+    <meta property="og:description" content="What to check when a claude-things mod does not show up, draws in the wrong place, shows twice or does nothing.">
+    <meta property="og:url" content="https://aaronmedina-dev.github.io/claude-things/troubleshooting.html">
+    <meta property="og:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Troubleshooting | claude-things">
+    <meta name="twitter:description" content="What to check when a claude-things mod does not show up, draws in the wrong place, shows twice or does nothing.">
+    <meta name="twitter:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.svg" alt="" width="32" height="32">
+                    <span>claude-things</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Getting started</span>
+                    <a href="index.html" class="nav-item">Overview</a>
+                    <a href="what-are-mods.html" class="nav-item">What mods are</a>
+                    <a href="installation.html" class="nav-item">Installation</a>
+                    <a href="troubleshooting.html" class="nav-item active" aria-current="page">Troubleshooting</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Mods</span>
+                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
+                    <a href="history.html" class="nav-item">history</a>
+                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
+                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
+                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
+                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
+                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
+                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
+                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
+                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Reference</span>
+                    <a href="developing.html" class="nav-item">How a mod is built</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub repo
+                </a>
+                <a href="/">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Back to main site
+                </a>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-controls="sidebar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="https://github.com/aaronmedina-dev/claude-things" class="github-link" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+
+            <div class="content-container">
+                <div class="content">
+<div class="eyebrow"><a href="index.html">Overview</a><span class="sep">/</span><span>Guide</span></div>
+<h1>Troubleshooting</h1>
+<p class="lead">Find what you see in the left column, then do what the right column says. To install in the first place, see the <a href="installation.html">installation guide</a>.</p>
+
+<div class="table-wrapper stacked" aria-label="Troubleshooting">
+<table>
+<thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><td>A mod's command is not in the <code>/</code> menu</td><td>Start a new session. Check <code>claude plugin list</code>. For way 3, check the path in <code>CLAUDE_CODE_PLUGIN_DIRS</code> exists and is in your user <code>settings.json</code>, not a project's</td></tr>
+<tr><td>A pane opens inline instead of beside the chat</td><td>Set <code>CLAUDE_CODE_NO_FLICKER=1</code> in the <code>env</code> block of <code>settings.json</code> and start a new session</td></tr>
+<tr><td>The mod says the terminal is too narrow</td><td>Widen it to about 110 columns, or 144 for assumption-review</td></tr>
+<tr><td>The system-monitor panel is above or below Clawd, not beside it</td><td>Newer Claude Code builds (seen on 2.1.325) draw each mod's row in the band on its own line. On 2.1.304 the panel sits beside Clawd. In a short terminal the band can run out of rows and cut off the mod loaded last (<code>↓ 2 more</code>): load system-monitor before clawd-wave, as the install script does, so the readings stay visible, or use a taller terminal</td></tr>
+<tr><td>Everything a mod draws shows twice</td><td>The mod is installed two ways. Remove it from <code>CLAUDE_CODE_PLUGIN_DIRS</code>, or uninstall the plugin</td></tr>
+<tr><td><code>&lt;mod&gt;: its ... hook was skipped</code> in the transcript</td><td>Another plugin, often an organisation's policy plugin, answered that event first. The mod's page says what still works</td></tr>
+<tr><td>A mod's tools are missing (rizz-progress <code>progress</code>, runbook-progress <code>step</code>)</td><td>A managed policy blocks plugin tools. The bars and panes still follow todos, tasks and the runbook file</td></tr>
+<tr><td>A mod does nothing and says nothing</td><td>Run <code>claude --debug</code>: the debug log has a line for every hook the engine refused, with the reason</td></tr>
+<tr><td><code>Marketplace file not found</code></td><td>The source is wrong. Use <code>aaronmedina-dev/claude-things</code> exactly</td></tr>
+<tr><td>A mod broke after a Claude Code update</td><td>The function-hook API is early access and moves between releases. Open an issue with your <code>claude --version</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout">
+    <span class="callout-title">Still stuck</span>
+    <p>Run <code>claude --debug</code>. A hook that fails is skipped, and the debug log has a line for every hook the engine skipped or refused, with the reason. If a mod broke after a Claude Code update, open an issue on <a href="https://github.com/aaronmedina-dev/claude-things/issues" target="_blank" rel="noopener">GitHub</a> with your <code>claude --version</code>.</p>
+</div>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <span>claude-things by <a href="https://aaronmedina-dev.github.io/">Aaron Medina</a>. A personal project, not affiliated with or endorsed by Anthropic.</span>
+                    <div class="footer-links">
+                        <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/aaronmedina-dev/claude-things/issues" target="_blank" rel="noopener">Issues</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" type="button" aria-label="Scroll to top">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
