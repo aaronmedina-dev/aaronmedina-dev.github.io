@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rizz-progress | claude-things</title>
+    <meta name="description" content="rizz-progress is a Claude Code mod that adds a progress bar above the prompt and a Progress panel listing the plan, the main session and every agent.">
+    <meta name="author" content="Aaron Medina">
+    <meta name="theme-color" content="#0a0f1a">
+    <link rel="canonical" href="https://aaronmedina-dev.github.io/claude-things/rizz-progress.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="claude-things">
+    <meta property="og:title" content="rizz-progress | claude-things">
+    <meta property="og:description" content="rizz-progress is a Claude Code mod that adds a progress bar above the prompt and a Progress panel listing the plan, the main session and every agent.">
+    <meta property="og:url" content="https://aaronmedina-dev.github.io/claude-things/rizz-progress.html">
+    <meta property="og:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="rizz-progress | claude-things">
+    <meta name="twitter:description" content="rizz-progress is a Claude Code mod that adds a progress bar above the prompt and a Progress panel listing the plan, the main session and every agent.">
+    <meta name="twitter:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.svg" alt="" width="32" height="32">
+                    <span>claude-things</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Getting started</span>
+                    <a href="index.html" class="nav-item">Overview</a>
+                    <a href="what-are-mods.html" class="nav-item">What mods are</a>
+                    <a href="installation.html" class="nav-item">Installation</a>
+                    <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Mods</span>
+                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
+                    <a href="history.html" class="nav-item">history</a>
+                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
+                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
+                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
+                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
+                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
+                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
+                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
+                    <a href="rizz-progress.html" class="nav-item active" aria-current="page">rizz-progress</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Reference</span>
+                    <a href="developing.html" class="nav-item">How a mod is built</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub repo
+                </a>
+                <a href="/">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Back to main site
+                </a>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-controls="sidebar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="https://github.com/aaronmedina-dev/claude-things" class="github-link" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+
+            <div class="content-container">
+                <div class="content">
+<div class="eyebrow"><a href="index.html#mods">Mods</a></div>
+<h1>rizz-progress <span class="version-badge">v0.1.0</span></h1>
+<p class="lead">A progress bar above the prompt, and a Progress panel listing the plan, the main session and every agent. Use it to see how far a multi-step task has got, which agents are working on what, and what the session has cost so far.</p>
+<figure class="demo">
+    <img src="assets/images/gifs/rizz-progress.gif" width="1220" height="632" alt="A four-step plan ticking from 0 of 4 to done, on the bar above the prompt and in the Progress panel" loading="lazy">
+    <figcaption>A four-step plan ticking from 0 of 4 to done, on the bar above the prompt and in the Progress panel</figcaption>
+</figure>
+
+<h2 id="install">Install</h2>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">/plugin install rizz-progress --marketplace aaronmedina-dev/claude-things</div>
+</div>
+<p>Other ways to install, and how to remove a mod, are in the <a href="installation.html">installation guide</a>.</p>
+
+<h2 id="what-it-looks-like">What it looks like</h2>
+<p>Built on ideas from <a href="https://github.com/JohnnyVizz/claude-kit/tree/main/plugins/savvy-progress" target="_blank" rel="noopener">savvy-progress</a> (MIT); its pricing table, context-window rule, text fitting and crab drawings are adapted, with credit in the source files.</p>
+<figure class="shot">
+    <img src="assets/images/screenshots/rizz-progress-panel.png" width="1554" height="944" alt="Progress panel with a plan and two agents at work, and the plan's bar above the prompt" loading="lazy" onerror="this.closest('figure').style.display='none'">
+    <figcaption>Progress panel with a plan and two agents at work, and the plan's bar above the prompt</figcaption>
+</figure>
+
+<h2 id="the-bar-above-the-prompt">The bar above the prompt</h2>
+<p>It shows the unfinished plan that changed last (when every plan is finished, the one that finished last), from these sources:</p>
+<div class="table-wrapper stacked" aria-label="Plan sources">
+<table>
+<thead><tr><th scope="col">Source</th><th scope="col">Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>Todo list</td><td>Claude's <code>TodoWrite</code> calls in the main session</td></tr>
+<tr><td>Tasks</td><td>Claude's <code>TaskCreate</code> and <code>TaskUpdate</code> calls in the main session</td></tr>
+<tr><td>Progress plan</td><td>The mod's own <code>progress</code> tool, which Claude can call to lay out a plan (<code>title</code>, <code>tasks</code>, then <code>done</code>, <code>current</code>, <code>finished</code>). Fields left out keep their value, and a new <code>title</code> starts a new plan. Main session only: a subagent's call is ignored</td></tr>
+<tr><td>Workflow</td><td>A <code>Workflow</code> run: one item per agent it starts, with its phase names</td></tr>
+</tbody>
+</table>
+</div>
+<p>With a plan, the bar shows <code>done/total</code>, the percentage, an ETA and the cost, with a bar under them (finished items solid, items under way faint). The terminal also puts the plan title in front; the desktop app and VS Code leave it to the panel. With no plan but agents at work it switches to activity: one crab per live agent and how long they have run, with no percentage, since there is nothing to measure against. With neither, it is hidden.</p>
+<ul>
+    <li>A subagent's own todo list or task calls never replace the main session's plan.</li>
+    <li>The ETA is the average time per finished item times the items left, minus the time since the last one finished. It shows once one item is done.</li>
+    <li>A workflow's total grows as it starts agents, so it reads <code>n/m so far</code>. Its ETA averages how long its finished agents took and says when the ones running now should be done, marked <code>+</code> (<code>~2m+</code>) since later phases may add more. It shows once one agent has finished, and hides when every running one has gone past the average. Claude Code does not report a workflow's end, so it counts as done a minute after all its agents have finished.</li>
+    <li>A finished plan reads <code>Done</code> for 5 minutes, then the bar hides.</li>
+    <li><strong>n agents ›</strong> (<strong>Details ›</strong> before any agent has run) opens or closes the panel. <strong>✕ Hide</strong> hides the bar until the next plan or the next round of agent activity, or until you run any <code>/rizz-progress</code> command.</li>
+</ul>
+
+<h2 id="the-progress-panel">The Progress panel</h2>
+<div class="table-wrapper stacked" aria-label="Panel commands">
+<table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/rizz-progress</code></td><td>Opens or closes the panel for this session. The on/off setting stays as it is</td></tr>
+<tr><td><code>/rizz-progress on</code></td><td>Opens the panel now and at the start of every new session</td></tr>
+<tr><td><code>/rizz-progress off</code></td><td>Closes the panel and stops it opening at session start</td></tr>
+</tbody>
+</table>
+</div>
+<p>The setting is kept in the mod's store on this machine. It also opens by itself once when Claude lays out a <code>progress</code> plan or when a Workflow's first agent starts. A todo list or task list does not open it, since nearly every task has one.</p>
+<ul>
+    <li><strong>Header</strong>: the plan title and its state in colour (green <strong>done</strong>, amber <strong>waiting on you</strong> while an agent waits on a permission or a question, blue <strong>in progress</strong>, and red <strong>n failed</strong> when any of its agents failed), then Cost (or Rate limits), Agents (live / total), Time and ETA.</li>
+    <li><strong>Main session</strong>: its model and effort, how full its context is, and how many agents it ran with their estimated cost.</li>
+    <li><strong>Plan</strong>: a <code>Plan · done/total</code> heading (a workflow adds <code>so far</code> and its phases, <code>a → b</code>), then each item with a mark: green <code>✓</code> done (struck through), blinking blue <code>●</code> under way, yellow <code>○</code> pending. The marks are text, so every editor shows them. An item an agent is working on shows that agent's crab (a coloured <code>▣</code> in the terminal). For a <code>progress</code> plan the link is the task number at the start of the agent's description (<code>3: Wire the CLI</code>); for a workflow, each item is an agent.</li>
+    <li><strong>Running</strong>: each agent, with subagents indented under the agent that started them. A row shows its description, costume, model, effort, <code>background</code> when it runs in the background, its context fill, tokens, estimated cost and time.</li>
+    <li><strong>Finished</strong>: <strong>Hide</strong> / <strong>Show</strong> beside <code>Finished · n</code> folds the list. A failed agent shows why (<code>failed: error</code>, <code>failed: refused</code>).</li>
+    <li><strong>↗</strong> on an agent shows its transcript in the main view, in the terminal and the desktop app. Workflow agents have none, since Claude Code cannot show them there, and neither does the VS Code panel, which has no main view to switch. If any other view refuses once, the buttons are hidden for the rest of the session.</li>
+</ul>
+
+<h2 id="the-crabs">The crabs</h2>
+<p>Each agent is drawn as a crab in a costume that matches its type:</p>
+<div class="table-wrapper stacked" aria-label="Crab costumes">
+<table>
+<thead><tr><th scope="col">Costume</th><th scope="col">Agent types</th></tr></thead>
+<tbody>
+<tr><td>Detective</td><td>Names with explore, search, analyse/analyze or investigate (<code>Explore</code>, <code>project-analyzer-agent</code>)</td></tr>
+<tr><td>Police</td><td>review, verify, audit or security (<code>grounding-verifier-agent</code>)</td></tr>
+<tr><td>Architect</td><td>plan, design or architect (<code>Plan</code>)</td></tr>
+<tr><td>Hammer</td><td>generate, build, implement or fix (<code>docs-generator-agent</code>)</td></tr>
+<tr><td>Hard hat</td><td><code>general-purpose</code>, <code>claude</code>, and forks</td></tr>
+<tr><td>Racer</td><td>A Workflow agent whose label names none of the verbs below (<code>shard-3</code>)</td></tr>
+<tr><td>Maestro</td><td>The main session, in the panel and on the bar (not in the terminal): silver mane, tailcoat and bow tie; its baton conducts while Claude or its agents work</td></tr>
+<tr><td>Plain</td><td>Everything else</td></tr>
+</tbody>
+</table>
+</div>
+<p>A Workflow's agents mostly share one type, so their costume comes from their label instead: <code>survey</code>, <code>scan</code>, <code>find</code>, <code>search</code>, <code>explore</code>, <code>analyse</code>, <code>investigate</code> or <code>research</code> → detective; <code>check</code>, <code>review</code>, <code>verify</code>, <code>audit</code>, <code>security</code>, <code>test</code>, <code>validate</code> or <code>judge</code> → police; <code>plan</code>, <code>design</code>, <code>architect</code>, <code>outline</code> or <code>draft</code> → architect; <code>report</code>, <code>summarize</code>, <code>write</code>, <code>generate</code>, <code>build</code>, <code>implement</code>, <code>fix</code>, <code>apply</code>, <code>edit</code> or <code>synthesize</code> → hammer. Agent types match on the part after <code>plugin:</code>.</p>
+<p>The first match in that order wins. The animations stop when your system asks for reduced motion. The terminal draws a coloured <code>▣</code> per agent instead.</p>
+
+<h2 id="alerts">Alerts</h2>
+<p>When a plan finishes, a toast says <code>Done: &lt;title&gt; · n tasks in m:ss</code>. When an agent fails, a toast says <code>Agent failed: &lt;description&gt; (&lt;reason&gt;)</code>. An agent you stopped is not announced. With <code>alerts</code> set to <code>notify</code>, each also goes to your notification channel (iTerm2, kitty, Ghostty or the bell).</p>
+
+<h2 id="settings">Settings</h2>
+<div class="table-wrapper stacked" aria-label="Settings">
+<table class="settings-table">
+<thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>costDisplay</code></td><td><code>dollars</code></td><td><code>dollars</code>: the session's cost. <code>rateLimit</code>: every limit the account reports (5-hour, 7-day, a spend limit as <code>$ n%</code>), falling back to dollars when there are none (an API key)</td></tr>
+<tr><td><code>alerts</code></td><td><code>toast</code></td><td><code>toast</code>, <code>notify</code> (toast plus a native notification) or <code>off</code></td></tr>
+<tr><td><code>stepReports</code></td><td><code>false</code></td><td>Registers the mod's <code>step</code> tool and adds one line to each new subagent's prompt (not Workflow or resumed agents) asking it to report its steps, so its row shows <code>done/total · note</code> and a coloured step bar. Off, or for an agent that never calls it, the bar shows its context fill in grey</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+    <li>The session cost is Claude Code's own figure; until Claude Code reports one, the agents' estimate shows as <code>≈$x</code>. An agent's cost is an estimate from its token use and a price table; an agent on a model the table does not know shows <code>$?</code>, and totals that include one show <code>+</code>.</li>
+    <li>An agent's context window is a guess (200K for Haiku 4 and Claude 3 models, 1M otherwise), so its context fill is approximate.</li>
+    <li>The panel's ↗ only works when you press it; Claude cannot open a transcript for you.</li>
+    <li>The 1-second clock ticks only while an agent runs or a plan is open.</li>
+    <li>Under an organisation MCP policy that blocks plugin tools (<code>allowedMcpServers (managed)</code>), the <code>progress</code> and <code>step</code> tools are not added. The bar and panel still follow todos, tasks, workflows and agents, and <code>stepReports</code> does nothing.</li>
+    <li>The bar only moves when Claude actually calls <code>TodoWrite</code> (or the task tools). A to-do list written as plain text in a reply is not a plan to the mod.</li>
+    <li>Plans, agents and figures live in memory and reset with the session. Only the <code>/rizz-progress on|off</code> setting is kept, in the mod's store on this machine.</li>
+    <li>Tests: <code>claude plugin test mods/rizz-progress</code> (94 tests).</li>
+</ul>
+
+<h2 id="source">Source</h2>
+<p><a class="source-link" href="https://github.com/aaronmedina-dev/claude-things/tree/main/mods/rizz-progress" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> mods/rizz-progress on GitHub</a></p>
+
+<nav class="mod-nav" aria-label="Previous and next mod">
+    <a class="prev" href="runbook-progress.html"><span class="mod-nav-label">Previous mod</span><span class="mod-nav-name">runbook-progress</span></a>
+</nav>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <span>claude-things by <a href="https://aaronmedina-dev.github.io/">Aaron Medina</a>. A personal project, not affiliated with or endorsed by Anthropic.</span>
+                    <div class="footer-links">
+                        <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/aaronmedina-dev/claude-things/issues" target="_blank" rel="noopener">Issues</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" type="button" aria-label="Scroll to top">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>session-monitor | claude-things</title>
+    <meta name="description" content="session-monitor is a Claude Code mod that shows every Claude Code session running on this machine, grouped by git repository and worktree, with a phase for each: need you, working or done.">
+    <meta name="author" content="Aaron Medina">
+    <meta name="theme-color" content="#0a0f1a">
+    <link rel="canonical" href="https://aaronmedina-dev.github.io/claude-things/session-monitor.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="claude-things">
+    <meta property="og:title" content="session-monitor | claude-things">
+    <meta property="og:description" content="session-monitor is a Claude Code mod that shows every Claude Code session running on this machine, grouped by git repository and worktree, with a phase for each: need you, working or done.">
+    <meta property="og:url" content="https://aaronmedina-dev.github.io/claude-things/session-monitor.html">
+    <meta property="og:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="session-monitor | claude-things">
+    <meta name="twitter:description" content="session-monitor is a Claude Code mod that shows every Claude Code session running on this machine, grouped by git repository and worktree, with a phase for each: need you, working or done.">
+    <meta name="twitter:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.svg" alt="" width="32" height="32">
+                    <span>claude-things</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Getting started</span>
+                    <a href="index.html" class="nav-item">Overview</a>
+                    <a href="what-are-mods.html" class="nav-item">What mods are</a>
+                    <a href="installation.html" class="nav-item">Installation</a>
+                    <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Mods</span>
+                    <a href="session-monitor.html" class="nav-item active" aria-current="page">session-monitor</a>
+                    <a href="history.html" class="nav-item">history</a>
+                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
+                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
+                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
+                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
+                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
+                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
+                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
+                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Reference</span>
+                    <a href="developing.html" class="nav-item">How a mod is built</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub repo
+                </a>
+                <a href="/">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Back to main site
+                </a>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-controls="sidebar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="https://github.com/aaronmedina-dev/claude-things" class="github-link" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+
+            <div class="content-container">
+                <div class="content">
+<div class="eyebrow"><a href="index.html#mods">Mods</a></div>
+<h1>session-monitor <span class="version-badge">v0.7.0</span></h1>
+<p class="lead">A master view of every Claude Code session running on this machine, grouped by git repository and worktree. It reads the session registry every 2 seconds and gives each live session a phase:</p>
+<ul>
+    <li><strong>need you</strong>: the session is waiting on a question or a permission prompt.</li>
+    <li><strong>working</strong>: Claude is busy, or the turn ended but a background shell is still running.</li>
+    <li><strong>done</strong>: everything else.</li>
+</ul>
+<p>Use it when you run several sessions at once and need to know which one is blocked on you, to see what each one is doing, or to answer a question in another session without switching windows.</p>
+<figure class="demo">
+    <img src="assets/images/gifs/session-monitor.gif" width="1220" height="700" alt="The status row changing as a session starts work, then the Sessions pane with three sessions in three repositories and one expanded" loading="lazy">
+    <figcaption>The status row changing as a session starts work, then the Sessions pane with three sessions in three repositories and one expanded</figcaption>
+</figure>
+
+<h2 id="install">Install</h2>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">/plugin install session-monitor --marketplace aaronmedina-dev/claude-things</div>
+</div>
+<p>Other ways to install, and how to remove a mod, are in the <a href="installation.html">installation guide</a>.</p>
+
+
+<h2 id="whats-new-in-0-7-0">What's new in 0.7.0</h2>
+<ul>
+    <li><strong>What a permission prompt is for, with remote approve off</strong>: no request file is written then, so a waiting session's card used to say only <code>needs you: permission prompt in its terminal</code>. The session's transcript already holds the call it is about to make (its <code>tool_use</code>, with its full input) before the dialog shows, so the card now reads <code>needs you: permission for</code>, then the preview of that call drawn exactly as a request card draws it (the <code>Edit</code> diff, the <code>Write</code> content, the <code>Bash</code> command, the red warnings, the hidden-character and truncation lines), then <code>Answer it in its terminal.</code> No <strong>Allow</strong> or <strong>Deny</strong> is offered. This shows in the transcript viewer and in the Sessions pane's expanded row; the expanded row reads the last 512 KB of the transcript once when you expand it (up to 8 MiB once, when 512 KB starts inside the record that may hold the call; if even that is cut, the card says the message is too large to read; again only if the file grows, or reuses an open viewer's rows), so nothing is read for rows you do not open.</li>
+    <li><strong>Several calls at once</strong>: when Claude made parallel calls that are all still running, every one is previewed with the line <code>n calls are running; one of these is asking (the transcript does not say which).</code> Their previews share 40,000 characters; an older one past that shows its name only.</li>
+    <li><strong>No call running</strong>: when nothing in the main conversation is running, the card says the prompt likely comes from a subagent or a hook, to answer in its terminal.</li>
+    <li><strong>Row and status row name the call</strong>: once the call is known (a viewer on screen, or the expanded row), the session's row reads <code>needs you: Edit icon.svg</code> instead of <code>permission prompt</code>, and the status row above the prompt adds <code>(&lt;session&gt; needs you: Edit icon.svg)</code> after the "need you" count.</li>
+    <li>A viewer now keeps each running call's input (capped as a request file caps it, at 200,000 characters) until the call settles, then lets it go.</li>
+</ul>
+<p>Known limits of these previews:</p>
+<ul>
+    <li>Which of several parallel calls is asking is not known; all are shown, except calls that started more than 30 seconds before the session began waiting while a newer one runs. If all are that old, they are shown as <code>maybe for</code>, and the row reads <code>maybe &lt;call&gt;</code>.</li>
+    <li>A subagent's prompt is not previewed: subagent lines are not read, and a running <code>Agent</code> call is never taken for the call that asks.</li>
+    <li>The preview is as of the session's last transcript write: it is the call as Claude wrote it, not the request file remote approve would write, so turn remote approve on when you need the exact request.</li>
+    <li>A session's row and the status row name the call only while its viewer tab is on screen or its row is expanded. A viewer hidden behind another tab, the Sessions pane included, stops naming it at the next 2-second refresh.</li>
+</ul>
+
+<h2 id="whats-new-in-0-6-0">What's new in 0.6.0</h2>
+<ul>
+    <li><strong>Permission previews</strong>: a pending permission in a transcript viewer or in the Sessions pane's expanded row now shows what the call would do, above <strong>Allow</strong> and <strong>Deny</strong>: an <code>Edit</code> as the diff of its old and new text (noting replace-all), a <code>MultiEdit</code> as one diff per edit, a <code>Write</code> as its path and new content, a <code>NotebookEdit</code> as its cell, mode and new source, a <code>Bash</code> call as its description and command, its title noting <code>in the background</code>, <code>sandbox DISABLED</code> and <code>timeout &lt;n&gt; ms</code> where set, with a red <code>Runs outside the sandbox (dangerouslyDisableSandbox)</code> line, a <code>WebFetch</code> as its URL and prompt, and any other tool as its input in JSON; any field a shaped preview does not draw follows as <code>Other input</code> JSON. Long lines wrap rather than being cut at the pane edge. Control and invisible characters are shown as symbols (<code>␛</code>, <code>␇</code>, <code>[U+202E]</code>), never dropped, with a red line saying the input holds them. A preview is cut at 200 lines or 20,000 characters (any line at 1,000 characters, any path, URL or description in a title at 300) with a line saying what was left out. When the request file itself holds a clipped input (over 200,000 characters), a red <code>Preview truncated - check the session's window before allowing</code> line sits above the buttons; <strong>Allow</strong> stays, so read that warning before using it.</li>
+    <li><strong>Remote approve is a setting, off by default</strong>: <code>remoteApprove</code> in <code>/config</code>. Off, the mod adds no <code>tool.check</code> hook at all, so a policy plugin no longer causes a "tool.check hook was skipped" notice on each permission prompt; the pane shows <code>Remote approve is off in /config (session-monitor.remoteApprove)</code> in place of the toggle, and request cards show the preview with "answer it in the session's window" instead of <strong>Allow</strong> and <strong>Deny</strong>. Answering questions (<code>AskUserQuestion</code>) from the monitor works either way.</li>
+    <li><strong>Bypass detection</strong>: with <code>remoteApprove</code> on, an <strong>Allow</strong> that never reaches this mod's <code>tool.check</code> (because another policy plugin answered the permission check itself) is recorded in <code>~/.claude/session-monitor/remote-approve-bypassed</code>, and that session shows the toast "Remote approve was bypassed by another plugin's permission check; answer in the session's window". For 24 hours after, every pane and viewer shows request cards without <strong>Allow</strong> and <strong>Deny</strong>, with a note saying why and how long ago; the pane's <strong>Offer Allow again</strong> button under the bypass line ends that early. An <strong>Allow</strong> whose re-run is refused before any permission check (another plugin's <code>tool.call</code> guard) is not counted as a bypass. The mod does not try to get past the policy plugin.</li>
+</ul>
+
+<h2 id="whats-new-in-0-5-0">What's new in 0.5.0</h2>
+<ul>
+    <li><strong>Repository and worktree tree</strong>: the Sessions pane groups sessions by git repository, then by worktree (branch, <code>[primary]</code> or <code>⑂ &lt;folder&gt;</code>, path), then session. Folders outside git get a group marked <code>(not a git repo)</code>. This replaces the old grouping by project folder.</li>
+    <li><strong>Model, age and spinner on each session row</strong>: a spinner while it works, a blinking <code>!</code> while it needs you, <code>●</code> when done, then its model (<code>opus-5.5</code>), how long it has been in its current state, and how long the session has been up.</li>
+    <li><strong>Fuller self-report</strong>: each session's <code>~/.claude/session-monitor/agents/&lt;session&gt;.json</code> now also holds its model, current directory and project root, git repository and worktree, and its last rate-limit and context reading. Reports from 0.1.0 still work.</li>
+    <li><strong>Status footer</strong>: the pane's last row shows each rate-limit window (<code>5h</code>, <code>7d</code>, <code>$</code>) with use and a reset countdown, this session's context fill, how many sessions are running a background shell, and how old the readings are. The status row above the prompt shows the rate limits too.</li>
+    <li><strong>Port count option</strong>: turn on <code>showPorts</code> to add the number of TCP ports the sessions and their child processes are listening on to the footer (checked every 30 seconds while the pane is shown).</li>
+    <li><strong>Transcript viewer tabs</strong>: open a session's live transcript in a tab of its own with <code>≡</code> beside its name or <kbd>v</kbd> in its expanded row. Close it with <strong>close</strong> or <kbd>x</kbd>. Scroll with the mouse wheel or arrow keys; scrolling up stops following, and <strong>end</strong> or <kbd>e</kbd> jumps back to the newest row. Click a tool or thinking line to open it; an edit shows its diff.</li>
+    <li><strong>Composer</strong>: a message box at the bottom of each viewer sends that session a message, and shows <strong>Allow</strong> (<kbd>a</kbd>) and <strong>Deny</strong> (<kbd>d</kbd>) for a pending permission when remote approve is on.</li>
+    <li><strong>No classic hooks</strong>: the old catch-all <code>classic.*</code> hook is gone. A policy plugin placed above your own plugins answers classic events without passing them on, so the engine printed <code>session-monitor: its classic.SessionStart hook was skipped</code> (and the same for <code>InstructionsLoaded</code>). The mod now reads everything from the engine on its 2-second refresh, and each session's permission mode from the last <code>permission-mode</code> record in its transcript.</li>
+</ul>
+<p>Known limits:</p>
+<ul>
+    <li>Viewers open as tabs, one shown at a time; panes cannot sit side by side.</li>
+    <li>Claude's replies appear block by block as the transcript records them, not word by word.</li>
+    <li>Model and permission mode are read-only for other sessions: the monitor shows them but cannot change them.</li>
+    <li>A single transcript line over 8 MiB (one huge tool result) is skipped by the viewer.</li>
+    <li><code>tool.check</code>, which remote approve needs, can still be passed by a policy plugin that answers permission checks itself; the session's own terminal then asks as well. From 0.6.0 the mod notices this and stops offering <strong>Allow</strong> and <strong>Deny</strong> for 24 hours (see What's new in 0.6.0). The pane's <strong>Offer Allow again</strong> button, or deleting <code>~/.claude/session-monitor/remote-approve-bypassed</code>, clears it sooner; a remote allow that then reaches the mod's <code>tool.check</code> keeps it cleared.</li>
+</ul>
+
+<h2 id="the-row-above-the-prompt">The row above the prompt</h2>
+<p>Every session shows one status row above the prompt. The "need you" count blinks while any session is waiting.</p>
+<figure class="shot">
+    <img src="assets/images/screenshots/session-monitor-band.png" width="1554" height="244" alt="session-monitor status row above the prompt" loading="lazy" onerror="this.closest('figure').style.display='none'">
+    <figcaption>session-monitor status row above the prompt</figcaption>
+</figure>
+
+<h2 id="the-sessions-pane">The Sessions pane</h2>
+<p>Run <code>/sessions</code> to open it.</p>
+<figure class="shot">
+    <img src="assets/images/screenshots/session-monitor-pane.png" width="1370" height="820" alt="Sessions pane with three repositories and one working session expanded" loading="lazy" onerror="this.closest('figure').style.display='none'">
+    <figcaption>Sessions pane with three repositories and one working session expanded</figcaption>
+</figure>
+<p>With more sessions, worktrees and the rate-limit footer, the pane reads like this:</p>
+<pre class="pane">▍acme-shop  ·  3 sessions
+  main  [primary]  ~/.claude
+    ▸ ⠹ Doc pipeline fixes  opus-5.5  working · 12m · up 1h
+    ▸ ● THIS  session-monitor plan  opus-5.5  done · 3m · up 2h
+  feat/orca-tree  ⑂ orca-tree  ~/.claude-wt/orca-tree
+    ▸ ! Tree grouping  sonnet-4.6  permission prompt · 41s · up 20m
+▍SCRATCH-NOTES  (not a git repo)  ·  1 session
+  ▸ ● Pre-render failure  opus-5.5  done · 2h · up 5h
+
+────────────────────────────────────────────────────────────────────────────
+5h 42% ↺2h48m · 7d 59% ↺4d6h · ctx 31% · 4 shells             as of 12s ago
+</pre>
+<ul>
+    <li><strong>Counts row</strong>: <code>● need you</code>, <code>◐ working</code>, <code>✓ done</code>, <code>◆ subagents working</code>.</li>
+    <li><strong>Remote approve</strong> toggle (key <kbd>r</kbd>): shown only when <code>remoteApprove</code> is on in <code>/config</code>; when the toggle is on, a permission prompt in any session can be answered from this pane. With the setting off, the toggle's place says so. After a recorded bypass, a yellow line under it says when, with an <strong>Offer Allow again</strong> button.</li>
+    <li><strong>One group per git repository</strong>, coloured by its most urgent session, ordered by most waiting, then most working, then name. Sessions in any subfolder of a repository land in it. A folder outside git is a group of its own, marked <code>(not a git repo)</code>. Repositories with the same name are labelled with as many parent folders as it takes to tell them apart. A session is grouped by the folder it is in now, so a session that changed directory moves to that folder's group.</li>
+    <li><strong>One row per worktree</strong> under a repository that has sessions in more than one worktree: its branch (<code>detached &lt;sha&gt;</code>, or <code>no commits</code> in a new repository), <code>[primary]</code> for the main checkout or <code>⑂ &lt;folder&gt;</code> for a linked worktree, and its path. The primary worktree comes first. A repository with one worktree shows its branch (and <code>⑂ &lt;folder&gt;</code> for a linked worktree) on the repository row instead, and its sessions sit right under it. Within a worktree, sessions that need you come first, then working, then done.</li>
+    <li><strong>One row per session</strong>: a spinner while it works, a blinking <code>!</code> while it needs you, <code>●</code> when done; its <code>/rename</code> title, else the name Claude Code gave it (a generated title, or one made from the folder such as <code>claude-17</code>), else its folder name; a <code>≡</code> that opens its transcript; its model (<code>opus-5.5</code>); what it is waiting for or doing and for how long; <code>· n agents</code> while subagents run; and how long the session has been up. <code>THIS</code> marks the session you are in. A row also shows:
+        <ul>
+            <li>the workflow being run, with phases as <code>[✓]</code>, <code>[◐]</code> and <code>[ ]</code>, <code>n of m phases done</code>, and the current phase's agents;</li>
+            <li>the session's task list (from TodoWrite in the main session, and the task tools in any agent), headed <code>x of y queued tasks done</code>, with up to 10 tasks; the oldest finished ones drop out first, and once every task is done only the count line remains;</li>
+            <li>running subagents, each with its type, description, tool-use count and age, then <code>↳ &lt;last call&gt;</code>.</li>
+        </ul>
+    </li>
+    <li><strong>Footer</strong> (the pane's last row):
+        <ul>
+            <li>each rate-limit window (<code>5h</code>, <code>7d</code>, and <code>$</code> for a gateway's spend limit) with how much is used and a countdown to its reset; yellow from 80%, red from 95%. Rate limits are the account's, so each window shows the newest reading any running session has measured. A window whose reset time has passed shows <code>--</code> until a session measures it again;</li>
+            <li><code>ctx</code>: how full this session's context window is;</li>
+            <li>how many sessions are running a background shell (each counts once, however many it runs);</li>
+            <li>with <code>showPorts</code> on, how many TCP ports the sessions, and the processes they started, are listening on;</li>
+            <li><code>as of</code>: the age of the oldest window reading shown. Sessions measure after each turn, or when a window moves a whole point, so a quiet machine shows an older reading. Before a session has measured, its own footer uses the engine's last reading dated from the session's start; that reading is never passed on to other sessions. A window the newest reading no longer lists is dropped once its last reading is 10 minutes old or its reset time has passed.</li>
+        </ul>
+    </li>
+    <li><strong>Status row</strong> above the prompt: also shows each rate-limit window's use, with its reset countdown once it is 80% used or more. In a narrow terminal it is cut at the end rather than wrapped.</li>
+</ul>
+
+<h2 id="transcript-viewers">Transcript viewers</h2>
+<p>Click <code>≡</code> beside a session's name, or press <kbd>v</kbd> in its expanded row, to open that session's live transcript in a pane tab of its own, titled <code>&lt;repository&gt; · &lt;session&gt;</code>. Each session gets one tab; the surface draws the tab row when several are open.</p>
+<pre class="pane">◐ Tree grouping  acme-shop · feat/orca-tree · sonnet-4.6 · default    terminal  following  close
+──────────────────────────────────────────────────────────────────────────────────────────────────
+… 12 earlier rows not shown
+╭────────────────────────────────────────╮
+│ Group the sidebar by repo and worktree │
+╰────────────────────────────────────────╯
+ ▸ Thinking
+ ● ▸ Read lib.ts
+ ● ▸ Edited lib.ts  +38 -12
+ ✗ ▸ Ran pnpm build
+     Exit code 1
+ I've replaced groupByProject with groupByRepo; tests pass.
+  Worked for 4s
+╭ Message from tax-rules ─────────────────╮
+│ ACME-412 fixed on branch tax-rules.     │
+╰─────────────────────────────────────────╯
+  ◐ Working…
+──────────────────────────────────────────────────────────────────────────────────────────────────
+╭ Message Tree grouping, Enter sends… ────────────────────────────────────────── Send ╮
+</pre>
+<ul>
+    <li><strong>Rows</strong>: your prompts and slash commands in a box, including ones typed while the session was busy; Claude's replies as Markdown; thinking as one dim line when the transcript kept its text (most transcripts keep only a signature, which gets no row); each tool call as one line (for example <code>Read</code>, <code>Edited</code> with lines added and removed, <code>Created</code>, <code>Wrote</code>, <code>Ran</code>, <code>Searched</code>, <code>Fetched</code>, <code>Started agent</code>, <code>Sent to</code>; <code>Reading</code>, <code>Running</code> and so on with a blue <code>◐</code> while it runs), red with its error when it failed; <code>Worked for</code> at each turn end; messages from other sessions as cards; background-task results (<code>Task completed: …</code>), <code>Conversation compacted</code> and other notices as dim lines, warnings and errors in yellow. Subagent work and the summary a compaction writes for the model are left out. Click a tool line or a thinking line to open it: an edit shows its diff.</li>
+    <li><strong>Header</strong>: phase, name, repository, branch, model and permission mode. <strong>terminal</strong> focuses the session's terminal, <strong>end</strong> (key <kbd>e</kbd>) jumps to the newest row and follows again, <strong>close</strong> (key <kbd>x</kbd>) closes the tab.</li>
+    <li><strong>Following</strong>: new rows scroll into view while you are at the end. Scroll up to read and it stops following until you press <strong>end</strong> or scroll back down. While you read, the row at the top of the screen stays put: new rows wait below (<code>… n newer rows below; press e for the end</code>) and the viewer keeps up to 400 rows instead of 200, so old rows are not dropped from under you.</li>
+    <li><strong>Message box</strong>: sends to the session as a message from another session, the same as the box in the Sessions pane. A pending permission shows its preview (the diff, file, command or input), then <strong>Allow</strong> (<kbd>a</kbd>) and <strong>Deny</strong> (<kbd>d</kbd>) when remote approve is on, or "answer it in the session's window" when it is off or bypassed; the card goes as soon as the request is answered anywhere. The preview's room is taken from the rows above it. A pending question points you to <code>/sessions</code> or its terminal. A message that was not delivered stays in the box to try again.</li>
+</ul>
+
+<h2 id="controls">Controls</h2>
+<ul>
+    <li>Click a session name to bring its terminal to the front. This works for iTerm2 and Terminal.app. For VS Code it raises the window, which needs Accessibility permission.</li>
+    <li>Click <code>▸</code> or <kbd>Tab</kbd> to a row to expand it. The expanded row shows:
+        <ul>
+            <li>its folder (<code>~/…</code>);</li>
+            <li>its model, with "(from its transcript)" when the session does not run this version of the mod, and the permission mode its transcript last recorded;</li>
+            <li><strong>Open in Finder/code</strong> (key <kbd>o</kbd>);</li>
+            <li><strong>View transcript</strong> (key <kbd>v</kbd>), the same as <code>≡</code> on the row;</li>
+            <li>the pending question with <strong>Send answer</strong> (<kbd>s</kbd>) and <strong>Decline</strong> (<kbd>d</kbd>), or the pending permission with its preview and <strong>Allow</strong> (<kbd>a</kbd>) and <strong>Deny</strong> (<kbd>d</kbd>) (or the note to answer it in the session's window when remote approve is off or bypassed);</li>
+            <li>a box to send that session a message (not for THIS session).</li>
+        </ul>
+    </li>
+    <li>Use the mouse wheel or the arrow keys to scroll. <kbd>Esc</kbd> returns you to the prompt.</li>
+</ul>
+
+<h2 id="settings">Settings</h2>
+<div class="table-wrapper " aria-label="Settings">
+<table class="settings-table">
+<thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>openFolderWith</code></td><td>empty (Finder)</td><td>Command used to open a folder, for example <code>code</code> or <code>cursor</code></td></tr>
+<tr><td><code>openOnStart</code></td><td><code>false</code></td><td>Open the pane at session start. The status row shows either way</td></tr>
+<tr><td><code>showPorts</code></td><td><code>false</code></td><td>Count listening TCP ports in the footer. Runs <code>ps</code> and <code>lsof</code> every 30 seconds while on and the Sessions pane is shown</td></tr>
+<tr><td><code>remoteApprove</code></td><td><code>false</code></td><td>Allow or deny other sessions' permission prompts from the monitor (then toggled with <kbd>r</kbd>). Off, the mod registers no <code>tool.check</code> hook and request cards only show the preview. Questions can be answered either way</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+    <li><strong>Panes open full width.</strong> <code>/sessions</code> and each transcript viewer ask to dock as wide as the terminal. In the fullscreen layout Claude Code gives the dock as much of that as its layout spares, and a width you dragged the dock to wins over the request. On the main screen (not fullscreen) a pane opens inline and already spans the full width.</li>
+    <li><strong>Remote approve is one switch for every session</strong>, once the <code>remoteApprove</code> setting is on. While it is on, every tool call that asks for permission writes its input to <code>~/.claude/session-monitor/requests/</code> so the pane can show it. Turn it off with <kbd>r</kbd> when you do not need it. Each session reads the switch at its 2-second refresh, so a toggle made in another session reaches it within that time. An approval from the monitor allows that one call only.</li>
+    <li><strong>The mod hooks no classic hook events.</strong> A policy plugin seated above your own plugins answers classic events itself and passes the plugins beneath it by, and the engine prints <code>session-monitor: its classic.&lt;Event&gt; hook was skipped</code> for each one. Everything the report holds is read from the engine on each refresh instead. The one hook such a plugin can still pass by is <code>tool.check</code>, which remote approve needs; while that plugin answers permission checks itself, an approval from the monitor may still raise the dialog in the session's own terminal. The mod then records the bypass and stops offering <strong>Allow</strong> for 24 hours. With <code>remoteApprove</code> off (the default) it has no <code>tool.check</code> hook to pass by.</li>
+    <li>Each session running the mod writes a report to <code>~/.claude/session-monitor/agents/&lt;session&gt;.json</code>, rewritten only when something in it changes. Besides its subagents and tasks, the report holds:
+        <ul>
+            <li>its model;</li>
+            <li>its directory and project root, read on each refresh, so a <code>cd</code> shows within 2 seconds;</li>
+            <li>its git worktree (repository, branch, primary or linked);</li>
+            <li>its last measured rate-limit and context reading.</li>
+        </ul>
+        <p>Reports from an older version of the mod lack these fields and still work. git runs at start, after a directory change, when a checkout rewrites <code>HEAD</code> (or, in a reftable repository, its table list), or when a <code>.git</code> appears in a directory that was outside git. A directory outside git and a repository with no commit yet are asked again every minute, so a <code>git init</code> in a parent folder or a first commit shows up; a repository git refuses (a <code>safe.directory</code> ownership check) is asked again too, rather than shown as outside git.</p>
+    </li>
+    <li><strong>Permission mode and fallback model come from transcripts.</strong> No engine call gives a session's permission mode, so one batched shell reads the last <code>permission-mode</code> record in the tail of each session's transcript, and, for sessions without this version of the mod, the last model line. It runs for a new session, or when a transcript has grown (at most every 10 seconds). A session without this version of the mod also gets its repository from <code>git rev-parse</code>, run per folder with its own 5-second limit, beside the refresh rather than in it, so a folder on a stalled network mount costs only its own answer. Their model is the last one the session replied with, so it lags a <code>/model</code> switch until the next reply.</li>
+    <li>The spinners turn only while the Sessions pane is the one on screen and a session is working, about twice a second, since each turn redraws the whole pane.</li>
+    <li><strong>A transcript viewer reads the file only while its tab is on screen.</strong> Showing it starts one <code>tail -F</code> on the session's JSONL; hiding it behind another tab or closing it ends that process, and showing it again picks up where it stopped. A viewer first reads the last 512 KB of the transcript; one whose transcript grew more than that while hidden starts again from the last 512 KB, with an <code>Earlier activity skipped while this viewer was hidden</code> notice. Colour codes and other control characters in another session's output are removed before they are drawn. It keeps the last 200 rows, each text clipped to 2,000 characters, and draws the newest rows that fit in about 60,000 characters, so a long session shows <code>… n earlier rows not shown</code>. The transcript format is the CLI's own and undocumented: record types the viewer does not know are skipped.</li>
+    <li><strong>The shell count counts sessions, not shells.</strong> A session the registry marks as running a background shell after its turn ended counts once. A working session counts none, since nothing outside a classic hook says how many shells it holds.</li>
+    <li><strong>The port count can miss servers.</strong> It covers processes that are still children of a session. A server started with <code>nohup</code>, <code>setsid</code> or <code>&amp;</code> and then left by its shell, or one started outside Claude, is not counted. Where <code>lsof</code> cannot be found the footer shows no port count rather than 0, and a count is dropped while the pane is hidden, so an old one is never shown as current. CPU and memory are left to the <a href="system-monitor.html">system-monitor</a> mod.</li>
+    <li>assumption-review marks a done session as "need you" while it has assumptions waiting for review.</li>
+    <li>When another session starts needing you, a toast says so (<code>&lt;name&gt; needs you (&lt;what&gt;)</code>).</li>
+    <li>A session's report file is deleted when the session ends.</li>
+    <li><strong>Messages from your web monitor</strong>: every 2 seconds each session reads <code>~/.claude/session-monitor/inbox/&lt;session id&gt;/*.json</code> (<code>{ "text": … }</code>), deletes each file and submits its text as your own prompt. Nothing in this repository writes there: it is a hook for a separate web monitor of your own, and it is unused until you build one. Anything that can write to <code>~/.claude</code> can already run code through hooks and mods, so this adds no new way in, but keep the web monitor itself on localhost unless it has proper authentication.</li>
+    <li>Focusing a terminal uses AppleScript, so it works on macOS only.</li>
+    <li>Tests: <code>claude plugin test mods/session-monitor</code> (133 tests).</li>
+</ul>
+
+<h2 id="source">Source</h2>
+<p><a class="source-link" href="https://github.com/aaronmedina-dev/claude-things/tree/main/mods/session-monitor" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> mods/session-monitor on GitHub</a></p>
+
+<nav class="mod-nav" aria-label="Previous and next mod">
+    <a class="next" href="history.html"><span class="mod-nav-label">Next mod</span><span class="mod-nav-name">history</span></a>
+</nav>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <span>claude-things by <a href="https://aaronmedina-dev.github.io/">Aaron Medina</a>. A personal project, not affiliated with or endorsed by Anthropic.</span>
+                    <div class="footer-links">
+                        <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/aaronmedina-dev/claude-things/issues" target="_blank" rel="noopener">Issues</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" type="button" aria-label="Scroll to top">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

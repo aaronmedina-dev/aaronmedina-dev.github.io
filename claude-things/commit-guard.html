@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>commit-guard | claude-things</title>
+    <meta name="description" content="commit-guard is a Claude Code mod that scans what a git commit or gh pr create would publish, and holds the command in a Commit check pane when it flags secrets, personal information or style problems.">
+    <meta name="author" content="Aaron Medina">
+    <meta name="theme-color" content="#0a0f1a">
+    <link rel="canonical" href="https://aaronmedina-dev.github.io/claude-things/commit-guard.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="claude-things">
+    <meta property="og:title" content="commit-guard | claude-things">
+    <meta property="og:description" content="commit-guard is a Claude Code mod that scans what a git commit or gh pr create would publish, and holds the command in a Commit check pane when it flags secrets, personal information or style problems.">
+    <meta property="og:url" content="https://aaronmedina-dev.github.io/claude-things/commit-guard.html">
+    <meta property="og:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="commit-guard | claude-things">
+    <meta name="twitter:description" content="commit-guard is a Claude Code mod that scans what a git commit or gh pr create would publish, and holds the command in a Commit check pane when it flags secrets, personal information or style problems.">
+    <meta name="twitter:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.svg" alt="" width="32" height="32">
+                    <span>claude-things</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Getting started</span>
+                    <a href="index.html" class="nav-item">Overview</a>
+                    <a href="what-are-mods.html" class="nav-item">What mods are</a>
+                    <a href="installation.html" class="nav-item">Installation</a>
+                    <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Mods</span>
+                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
+                    <a href="history.html" class="nav-item">history</a>
+                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
+                    <a href="commit-guard.html" class="nav-item active" aria-current="page">commit-guard</a>
+                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
+                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
+                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
+                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
+                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
+                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Reference</span>
+                    <a href="developing.html" class="nav-item">How a mod is built</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub repo
+                </a>
+                <a href="/">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Back to main site
+                </a>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-controls="sidebar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="https://github.com/aaronmedina-dev/claude-things" class="github-link" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+
+            <div class="content-container">
+                <div class="content">
+<div class="eyebrow"><a href="index.html#mods">Mods</a></div>
+<h1>commit-guard <span class="version-badge">v0.1.0</span></h1>
+<p class="lead">Before a <code>git commit</code> or <code>gh pr create|edit</code> that Claude runs goes ahead, commit-guard scans what it would publish. If nothing is flagged the command runs, and for a commit a short note confirms the check (a clean PR just runs). If something is flagged, the command is held and the Commit check pane opens, so you decide. If the pane cannot open, or another review is already open, you are asked in Claude Code's question dialog instead.</p>
+<figure class="demo">
+    <img src="assets/images/gifs/commit-guard.gif" width="1220" height="615" alt="Commit check holding a commit for an AI co-author trailer and personal details in a config file, then Claude committing the clean file" loading="lazy">
+    <figcaption>Commit check holding a commit for an AI co-author trailer and personal details in a config file, then Claude committing the clean file</figcaption>
+</figure>
+
+<h2 id="install">Install</h2>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">/plugin install commit-guard --marketplace aaronmedina-dev/claude-things</div>
+</div>
+<p>Other ways to install, and how to remove a mod, are in the <a href="installation.html">installation guide</a>.</p>
+
+<h2 id="what-it-looks-like">What it looks like</h2>
+<p>It runs on every commit Claude makes. It matters most in public repositories; the pane shows the repository's visibility at the top.</p>
+<p>Every PR Claude opens starts as a draft: commit-guard adds <code>--draft</code> to a <code>gh pr create</code> that lacks it before the PR is checked (<code>draftPrs</code>). The same rule can hold without the mod: this repository also ships <a href="https://github.com/aaronmedina-dev/claude-things/blob/main/scripts/require-draft-pr.sh" target="_blank" rel="noopener"><code>scripts/require-draft-pr.sh</code></a>, a classic <code>PreToolUse</code> hook that refuses a non-draft <code>gh pr create</code>. Wiring it into <code>settings.json</code> is covered in the <a href="installation.html#draft-pr-hook">installation guide</a>.</p>
+<figure class="shot">
+    <img src="assets/images/screenshots/commit-guard-pane.png" width="1554" height="944" alt="Commit check holding a commit with personal information, the file marked Fix first with a note for Claude" loading="lazy" onerror="this.closest('figure').style.display='none'">
+    <figcaption>Commit check holding a commit with personal information, the file marked Fix first with a note for Claude</figcaption>
+</figure>
+<p>The pane uses your theme's background. Each flagged file is a card bordered in the colour of its decision (yellow until decided, green Include, red Leave out, amber Fix first). The chosen decision's label takes that colour, and code lines are fixed-width. Press a card's file name to fold it.</p>
+
+<h2 id="what-it-checks">What it checks</h2>
+<p><strong>In the files being committed</strong> (only the added lines; new files in full; up to 400 files):</p>
+<div class="table-wrapper stacked" aria-label="Checks on files">
+<table>
+<thead><tr><th scope="col">Badge</th><th scope="col">Examples</th></tr></thead>
+<tbody>
+<tr><td>config file</td><td><code>.env</code> files (not <code>.env.example</code>), private keys and certificates, <code>auth.json</code>, <code>wp-config.php</code>, Magento <code>env.php</code>, <code>.npmrc</code>, <code>.netrc</code>, cloud credential files, Terraform state, kubeconfig, <code>.claude/settings.local.json</code>, SQL dumps</td></tr>
+<tr><td>secret</td><td>Private key blocks; AWS, GitHub, Slack, Stripe live, Google and AI provider keys; JWTs; passwords inside connection URLs; hard-coded values assigned to names like <code>password</code>, <code>api_key</code> or <code>client_secret</code> (placeholders are ignored)</td></tr>
+<tr><td>personal info</td><td>Email addresses (example, test and noreply addresses are allowed), phone numbers, payment card numbers</td></tr>
+</tbody>
+</table>
+</div>
+<p>Lockfiles, minified files, source maps and SVGs have their contents skipped. A line containing <code>commit-guard: allow</code> is skipped.</p>
+<p><strong>In the commit message or PR text:</strong></p>
+<div class="table-wrapper stacked" aria-label="Checks on messages">
+<table>
+<thead><tr><th scope="col">Badge</th><th scope="col">Examples</th></tr></thead>
+<tbody>
+<tr><td>AI trace</td><td>AI co-author trailers, "generated with" lines, "As an AI", robot emoji and claude.ai or claude.com links, which are flagged in every repo. Mentions of AI tools by name, which are flagged outside the repos in <code>aiTopicRepos</code></td></tr>
+<tr><td>style</td><td>Em and en dashes, curly quotes, the ellipsis character, arrow characters, emoji, bold labels, checkbox lists, template headings in PRs, stock AI wording</td></tr>
+<tr><td>length</td><td>A body much longer than the change warrants, or no body on a large change</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="deciding">Deciding</h2>
+<ul>
+    <li>For each file choose <strong>Include</strong>, <strong>Leave out</strong> or <strong>Fix first</strong>. For the message choose <strong>Keep as is</strong> or <strong>Rewrite</strong>. <strong>Include all</strong> (<kbd>i</kbd>) includes every file and keeps the message as is. <strong>Leave all out</strong> (<kbd>l</kbd>) leaves every file out; the message still needs Keep as is or Rewrite. With only a message held, the one bulk button is <strong>Keep as is</strong> (<kbd>i</kbd>).</li>
+    <li>Each card and the whole commit take an optional note for Claude.</li>
+    <li><strong>Commit</strong> / <strong>Go ahead</strong> (<kbd>c</kbd>) appears when everything is included, and runs the command.</li>
+    <li><strong>Send to Claude</strong> (<kbd>s</kbd>) appears when everything is decided but something is not included. Claude gets your decisions and notes and tries again. The new attempt is checked again.</li>
+    <li><strong>Cancel commit</strong> / <strong>Cancel PR</strong> (<kbd>x</kbd>) stops it, and Claude is told what you decided so far. Closing the pane or interrupting the turn cancels too.</li>
+</ul>
+<p>After a cancel, Claude asks how you want to proceed:</p>
+<figure class="shot">
+    <img src="assets/images/screenshots/commit-guard-follow-up.png" width="1554" height="446" alt="Claude's follow-up after a cancelled commit" loading="lazy" onerror="this.closest('figure').style.display='none'">
+    <figcaption>Claude's follow-up after a cancelled commit</figcaption>
+</figure>
+
+<h2 id="settings">Settings</h2>
+<div class="table-wrapper stacked" aria-label="Settings">
+<table class="settings-table">
+<thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td>Check every <code>git commit</code> and <code>gh pr create|edit</code> Claude runs. Off turns off every check except <code>draftPrs</code></td></tr>
+<tr><td><code>allowedEmailDomains</code></td><td>empty</td><td>Comma-separated domains whose addresses are never flagged, for example your company's</td></tr>
+<tr><td><code>ignorePaths</code></td><td>empty</td><td>Comma-separated globs never scanned (<code>fixtures/**, *.snap</code>). A glob without a slash matches the file name in any folder; one with a slash must match the whole path from the repo root (write <code>fixtures/**</code>, not <code>fixtures/</code>)</td></tr>
+<tr><td><code>checkMessages</code></td><td><code>true</code></td><td>Check commit messages and PR text. Off also turns off PR checks</td></tr>
+<tr><td><code>draftPrs</code></td><td><code>true</code></td><td>Add <code>--draft</code> to every <code>gh pr create</code> that lacks it, and refuse <code>--draft=false</code>. Independent of <code>enabled</code> and <code>checkMessages</code>; <code>--web</code> is left alone</td></tr>
+<tr><td><code>aiTopicRepos</code></td><td><code>~/.claude</code></td><td>Repos where messages may name AI tools. Attribution is flagged everywhere</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+    <li>Only commands Claude runs through its Bash tool are checked. Commits you make in your own terminal are not.</li>
+    <li>Only the first <code>git commit</code> in a command is checked, and a command that commits is not also PR-checked.</li>
+    <li>A flagged value in a file is shown in the pane but never sent back to Claude. Claude is told the file, line and kind of finding. Message findings quote the flagged words, since Claude wrote them.</li>
+    <li>Message checks are skipped when there is no message to read in the command: an editor commit, a message from stdin, or a reused message (<code>-C</code>, <code>-c</code>, <code>--no-edit</code>); a PR with no title or body given. The length check runs for commits and <code>gh pr create</code>, not <code>gh pr edit</code>.</li>
+    <li>If the scan fails, you are asked whether to retry, commit unchecked or cancel. If the hook itself fails, the command is blocked rather than let through.</li>
+    <li>If a command would commit, or run <code>gh pr create|edit</code>, from a folder that does not exist yet, it is refused with a note to create the folder first and run it with an absolute path. Paths built from shell variables (<code>git -C $DIR</code>) are read literally and refused the same way.</li>
+    <li>Tests: <code>claude plugin test mods/commit-guard</code> (44 tests).</li>
+</ul>
+
+<h2 id="source">Source</h2>
+<p><a class="source-link" href="https://github.com/aaronmedina-dev/claude-things/tree/main/mods/commit-guard" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> mods/commit-guard on GitHub</a></p>
+
+<nav class="mod-nav" aria-label="Previous and next mod">
+    <a class="prev" href="assumption-review.html"><span class="mod-nav-label">Previous mod</span><span class="mod-nav-name">assumption-review</span></a>
+    <a class="next" href="idea-jar.html"><span class="mod-nav-label">Next mod</span><span class="mod-nav-name">idea-jar</span></a>
+</nav>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <span>claude-things by <a href="https://aaronmedina-dev.github.io/">Aaron Medina</a>. A personal project, not affiliated with or endorsed by Anthropic.</span>
+                    <div class="footer-links">
+                        <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/aaronmedina-dev/claude-things/issues" target="_blank" rel="noopener">Issues</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" type="button" aria-label="Scroll to top">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
