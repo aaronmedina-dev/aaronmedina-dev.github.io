@@ -138,6 +138,41 @@ export const register: Register = on =&gt; {
 </div>
 <p>The module runs in an environment of its own, with no DOM and no Node. Everything outside it is reached through <code>$</code>. The same mod draws in the terminal, the desktop app and VS Code, because it describes its interface with the elements each surface provides.</p>
 
+<h2 id="why-a-mod">Why a mod, when you could just tell Claude?</h2>
+<p>You can write "always open pull requests as drafts" in a prompt or in <code>CLAUDE.md</code>, and most of the time Claude will do it. A mod makes it happen every time. The difference is who carries the rule out.</p>
+<p>An instruction is text the model reads. It is one consideration among everything else in the conversation, and following it is a judgement the model makes afresh on each turn. A mod's hook is code the engine runs when the event happens. The model is not asked, so it cannot forget the rule, misread it or be talked out of it.</p>
+<div class="table-wrapper stacked" aria-label="An instruction compared with a mod">
+<table>
+<thead><tr><th scope="col"></th><th scope="col">An instruction in a prompt or <code>CLAUDE.md</code></th><th scope="col">A mod</th></tr></thead>
+<tbody>
+<tr><th scope="row">Who carries it out</th><td>The model, each time it judges that the instruction applies</td><td>Claude Code's engine, on every event the hook matches</td></tr>
+<tr><th scope="row">When it can be missed</th><td>A long session where it has faded, an instruction given mid-conversation and lost when the conversation is compacted, a later instruction that conflicts with it, a case the wording did not foresee</td><td>The mod is not loaded, its hook fails, or another plugin answers the event first (the limits are below)</td></tr>
+<tr><th scope="row">Can later text override it</th><td>Yes: a later prompt, or text in a file or web page Claude reads, can argue against it</td><td>No. Text cannot change what code does</td></tr>
+<tr><th scope="row">What it costs</th><td>Its words sit in the context and are paid for on every turn</td><td>Nothing per turn, unless the mod itself calls the model</td></tr>
+<tr><th scope="row">How you know it works</th><td>By watching what Claude does</td><td>By tests: <code>claude plugin test</code> runs the hook against the engine</td></tr>
+<tr><th scope="row">What it is good at</th><td>Judgement, taste, anything that depends on context</td><td>Rules with a yes or no answer, and anything to show, count or remember</td></tr>
+</tbody>
+</table>
+</div>
+<p>The same rule, both ways:</p>
+<ul>
+    <li><strong>"Open every pull request as a draft."</strong> As an instruction, Claude adds <code>--draft</code> when it remembers to. commit-guard adds it to every <code>gh pr create</code> before the command runs.</li>
+    <li><strong>"Never commit secrets."</strong> As an instruction, Claude has to notice the secret. commit-guard scans the added lines of every commit Claude runs and holds the commit until you decide.</li>
+    <li><strong>"Tell me what you assumed."</strong> As an instruction, you get a list when Claude thinks to give one. assumption-review asks after every task.</li>
+</ul>
+
+<h3 id="every-time-has-limits">"Every time" has limits</h3>
+<p>A mod is more dependable than an instruction. It is not infallible.</p>
+<ul>
+    <li><strong>It has to be loaded.</strong> A mod that is not installed, was added after the session started, or is blocked by an organisation's policy does nothing.</li>
+    <li><strong>A hook that fails is skipped.</strong> If a hook throws or answers in the wrong shape, the engine skips it and carries on as if it were not there. A hook that guards something should end with a <code>.catch</code> handler that refuses, as the example above does. commit-guard does: if its own hook fails, the command is blocked.</li>
+    <li><strong>Another plugin can answer first.</strong> Hooks form a chain. A plugin higher in the chain, such as an organisation's policy plugin, can answer an event without passing it on, and the hooks beneath it never run.</li>
+    <li><strong>A hook sees only what it hooks.</strong> commit-guard checks the commits Claude runs through its Bash tool. A commit you type in your own terminal never passes through Claude Code, so nothing checks it.</li>
+    <li><strong>A mod that calls the model keeps the model's judgement for that part.</strong> assumption-review always asks, but the list that comes back is still a model's answer.</li>
+    <li><strong>The API is early access.</strong> A Claude Code update can change an event, and a mod can stop working until it is updated.</li>
+</ul>
+<p>None of this makes instructions the wrong tool. Most of what you want from Claude is judgement, and only an instruction can ask for that. Use an instruction or a skill for how to think about a task, and a mod for the few rules that must hold whatever happens and for anything you want to see.</p>
+
 <h2 id="compared">Mods, skills, commands and classic hooks</h2>
 <p>They are easy to mix up because all four customise Claude Code. They work at different layers.</p>
 

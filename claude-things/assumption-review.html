@@ -98,7 +98,7 @@
             <div class="content-container">
                 <div class="content">
 <div class="eyebrow"><a href="index.html#mods">Mods</a></div>
-<h1>assumption-review <span class="version-badge">v0.1.0</span></h1>
+<h1>assumption-review <span class="version-badge">v0.1.1</span></h1>
 <p class="lead">When Claude finishes a task, this mod asks a copy of the session (with the full context) to list up to 8 assumptions it made that you did not state, and that would have changed the work. If there are any, the Assumptions pane opens. You mark each one Correct or Wrong and type the right answer for the wrong ones. Submitting sends Claude a prompt to redo the affected steps with your corrections.</p>
 <figure class="demo">
     <img src="assets/images/gifs/assumption-review.gif" width="1220" height="632" alt="The Assumptions pane after a task: one assumption marked Wrong with a correction, then Submit and rerun" loading="lazy">
@@ -131,6 +131,7 @@
     <li>Every item must be tagged before you submit. The line above <strong>Submit</strong> says what it will do: confirm all, rerun with your corrections, or first ask you about items marked Wrong without one.</li>
     <li>Press <strong>Submit</strong> (<kbd>s</kbd>), or <strong>Submit and rerun</strong> when anything is marked Wrong. <strong>Dismiss</strong> throws the review away.</li>
     <li><code>/review-assumptions off</code> turns the check off for this session (and dismisses an open review), and <code>on</code> turns it back on. With no argument it shows the current state.</li>
+    <li>After a task that changed files, Claude Code's own diff panel (headed <code>1 file changed</code>, toggled with <code>/diff</code>) may be in the pane's place. While it is open the review waits out of sight behind it, because a mod cannot move a pane in front of that panel. A toast tells you so instead: <code>2 assumptions to review, but not on screen. If the "files changed" panel is in the way, run /diff.</code> Run <code>/diff</code>, or click the panel's <code>✕</code>, and the review is there. <code>/assumptions</code> says the same when the pane did not come to the front, and plain <code>2 assumptions to review.</code> when it did.</li>
 </ul>
 <figure class="shot">
     <img src="assets/images/screenshots/review-assumptions-command.png" width="1554" height="272" alt="The /review-assumptions command in the menu" loading="lazy" onerror="this.closest('figure').style.display='none'">
@@ -153,7 +154,7 @@
     <li>A rerun is a new task, so it is checked again. The rerun prompt is sent as if you typed it.</li>
     <li>A newer task's review replaces one you have not submitted; a newer task with no assumptions clears it.</li>
     <li>While a review is open, <a href="session-monitor.html">session-monitor</a> lists the session as needing you.</li>
-    <li>Tests: <code>claude plugin test mods/assumption-review</code> (9 tests).</li>
+    <li>Tests: <code>claude plugin test mods/assumption-review</code> (11 tests).</li>
 </ul>
 
 <h2 id="source">Source</h2>

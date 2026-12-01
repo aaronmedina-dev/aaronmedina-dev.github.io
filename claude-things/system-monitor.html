@@ -99,7 +99,7 @@
                 <div class="content">
 <div class="eyebrow"><a href="index.html#mods">Mods</a></div>
 <h1>system-monitor <span class="version-badge">v0.1.0</span></h1>
-<p class="lead">A small panel above the prompt with this Mac's CPU load, memory use and internet connection. It sits at the right of the band, beside Clawd, and refreshes every 5 seconds. When you load both mods from folders, list system-monitor before clawd-wave: the other way round the panel can stack under Clawd and be cut off.</p>
+<p class="lead">A small panel above the prompt with this Mac's CPU load, memory use and internet connection. It sits at the right of the band, beside Clawd, and refreshes every 5 seconds. It does not matter which of system-monitor and clawd-wave is listed first.</p>
 <figure class="demo">
     <img src="assets/images/gifs/system-monitor.gif" width="1220" height="394" alt="The CPU, RAM and NET panel beside Clawd, with readings changing and one dropped connection that recovers" loading="lazy">
     <figcaption>The CPU, RAM and NET panel beside Clawd, with readings changing and one dropped connection that recovers</figcaption>
@@ -155,8 +155,10 @@ NET ● online 12ms</pre>
     <li>It draws nothing until the first reading lands, and steps aside while a survey holds the band.</li>
     <li>Every session draws the panel but they share one reading: a reading another session took in the last 4 seconds is reused from <code>~/.claude/system-monitor/sample.json</code> (this machine only), so several sessions do not each run the commands.</li>
     <li>A failed reading leaves the last one on screen until the next.</li>
+    <li>On newer Claude Code builds (seen on 2.1.325) each mod's row in the band is drawn on a line of its own, so the panel sits above or below Clawd there, not beside it.</li>
+    <li>On 2.1.304 the panel is beside Clawd whichever of the two mods loads first. One arrangement still stacks it under Clawd: clawd-wave listed first, system-monitor last, and another mod that draws in the band (session-monitor, for example) between them.</li>
     <li>Each reading sends one ping to 1.1.1.1 and, if that fails, one HTTP request to captive.apple.com.</li>
-    <li>Tests: <code>claude plugin test mods/system-monitor</code> (7 tests).</li>
+    <li>Tests: <code>claude plugin test mods/system-monitor</code> (9 tests).</li>
 </ul>
 
 <h2 id="source">Source</h2>

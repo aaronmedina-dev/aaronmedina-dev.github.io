@@ -98,7 +98,7 @@
             <div class="content-container">
                 <div class="content">
 <div class="eyebrow"><a href="index.html#mods">Mods</a></div>
-<h1>idea-jar <span class="version-badge">v0.1.0</span></h1>
+<h1>idea-jar <span class="version-badge">v0.1.1</span></h1>
 <p class="lead">A jar of ideas shared by every session. Drop an idea in mid-task without interrupting Claude, then review the list when you have time.</p>
 <figure class="demo">
     <img src="assets/images/gifs/idea-jar.gif" width="1220" height="632" alt="Three ideas added with /idea, the jar opened, one idea opened and marked done, then the Done tab" loading="lazy">
@@ -125,7 +125,7 @@
 <ul>
     <li><code>/idea &lt;title&gt;</code> or <code>/idea &lt;title&gt; | &lt;details&gt;</code> adds an idea straight away, even while Claude is working.</li>
     <li><code>/idea</code> with nothing after it opens the jar on the List tab.</li>
-    <li>The tabs are <strong>List</strong>, <strong>Done</strong>, <strong>Archived</strong> and <strong>Trash</strong>. Click a tab to switch.</li>
+    <li>The tabs are <strong>List</strong>, <strong>Done</strong>, <strong>Archived</strong> and <strong>Trash</strong>. Click a tab to switch. In a pane too narrow for all four, whole tabs move to a second row.</li>
     <li>On the List tab, type in <strong>New idea</strong> (<code>title</code>, or <code>title | details</code>) and press <kbd>Enter</kbd>.</li>
     <li>Click an idea, or <kbd>Tab</kbd> to it and press <kbd>Enter</kbd>, to see its details and actions:
         <ul>
@@ -141,7 +141,7 @@
 <p>None.</p>
 
 <h2 id="good-to-know">Good to know</h2>
-<p>Ideas are stored in <code>~/.claude/idea-jar/ideas.json</code>. If you keep your Claude Code config in git, track that file to share the jar across machines, and keep secrets and personal details out of ideas. Two sessions changing the jar at the same moment can lose one of the changes. Changes from other sessions show up within 3 seconds. Tests: <code>claude plugin test mods/idea-jar</code> (9 tests).</p>
+<p>Ideas are stored in <code>~/.claude/idea-jar/ideas.json</code>. If you keep your Claude Code config in git, track that file to share the jar across machines, and keep secrets and personal details out of ideas. Two sessions changing the jar at the same moment can lose one of the changes. Changes from other sessions show up within 3 seconds. Tests: <code>claude plugin test mods/idea-jar</code> (10 tests).</p>
 
 <h2 id="source">Source</h2>
 <p><a class="source-link" href="https://github.com/aaronmedina-dev/claude-things/tree/main/mods/idea-jar" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> mods/idea-jar on GitHub</a></p>

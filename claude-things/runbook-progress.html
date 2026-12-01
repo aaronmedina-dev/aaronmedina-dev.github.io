@@ -98,7 +98,7 @@
             <div class="content-container">
                 <div class="content">
 <div class="eyebrow"><a href="index.html#mods">Mods</a></div>
-<h1>runbook-progress <span class="version-badge">v0.1.0</span></h1>
+<h1>runbook-progress <span class="version-badge">v0.1.1</span></h1>
 <p class="lead">A Runbook pane for the runbook <code>/runbook</code> is working through: a deployment, a migration, an incident fix or any other runbook. It reads the runbook's <strong>Run status</strong> table itself, every time the file is saved, so the pane always matches the <code>.md</code> file, including after an interruption, a resume or a compaction. It shows the run at a glance; the runbook keeps the detail.</p>
 <figure class="demo">
     <img src="assets/images/gifs/runbook-progress.gif" width="1220" height="632" alt="The Runbook pane following a demo runbook: as the Run status table changes on disk, steps go from pending to in progress to done" loading="lazy">
@@ -124,10 +124,10 @@
 
 <h2 id="what-it-shows">What it shows</h2>
 <ul>
-    <li>On top, the runbook's file name as a link that opens it in VS Code; under it the runbook's title, <code>done of total</code>, the steps under way, blocked or failed steps and open issues, and a bar for the whole run.</li>
+    <li>On top, the runbook's file name, which opens it in VS Code when clicked; under it the runbook's title, <code>done of total</code>, the steps under way, blocked or failed steps and open issues, and a bar for the whole run.</li>
     <li>Each <code>##</code> phase as a coloured circle (green done, blinking blue under way, red when a step in it is blocked or failed, an empty yellow ring before it starts) and <code>done/total</code>, with its steps listed under it.</li>
     <li>Each step: <code>✓</code> done, a blinking blue <code>●</code> under way (several at once when steps run concurrently), <code>○</code> pending, <code>◆</code> blocked, <code>✗</code> failed, <code>–</code> skipped. A step under way also shows how long it has run and a bar: filled when Claude reports a figure through the mod's <code>step</code> tool (<code>9 of 14 · AMI build running</code>), moving otherwise.</li>
-    <li><strong>Click a step's or a phase's name</strong> (drawn as a link) to open the runbook in VS Code at its heading (a step without its own <code>### &lt;id&gt;</code> heading opens at the top of the file and is listed under <strong>Other steps</strong>). <strong>Run status table</strong> opens it at the Run status heading; <strong>Issues log (n)</strong>, shown while issues are open, at the Issues log. The pane draws no buttons.</li>
+    <li><strong>Click a step's or a phase's name</strong> to open the runbook in VS Code at its heading (a step without its own <code>### &lt;id&gt;</code> heading opens at the top of the file and is listed under <strong>Other steps</strong>). <strong>Run status table</strong> opens it at the Run status heading; <strong>Issues log (n)</strong>, shown while issues are open, at the Issues log. In the terminal each name is a plain button (its label alone, no frame): click it, or focus the pane, <kbd>Tab</kbd> to it and press <kbd>Enter</kbd>. The pane reads the same whether or not the terminal supports hyperlinks. The desktop app and VS Code draw the names as links.</li>
     <li>The Run status section's "Current step… Progress:" line, above the links. The header reads <code>Complete · …</code> when the run is done, and the run bar is red while a step is blocked or failed.</li>
     <li>A toast when a step turns blocked or failed, and when the last step is done.</li>
 </ul>
@@ -164,7 +164,7 @@
     <li>A step's elapsed time comes from its When cell (<code>YYYY-MM-DD HH:MM</code>, read as local time), otherwise from when the pane first saw it under way.</li>
     <li>The <code>step</code> tool takes <code>step</code> (the table's id), <code>done</code>, <code>total</code>, <code>note</code> (up to 80 characters) and <code>runbook</code>. A report on a step that is not under way is accepted with a note, and is dropped once its step leaves <code>in progress</code>.</li>
     <li>On a host whose UI has no <code>Progress</code> element (older Claude Code builds), the bars are drawn in text instead.</li>
-    <li>Tests: <code>claude plugin test mods/runbook-progress</code> (17 tests).</li>
+    <li>Tests: <code>claude plugin test mods/runbook-progress</code> (18 tests).</li>
 </ul>
 
 <h2 id="source">Source</h2>
