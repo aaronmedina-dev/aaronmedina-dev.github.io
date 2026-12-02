@@ -98,7 +98,7 @@
             <div class="content-container">
                 <div class="content">
 <div class="eyebrow"><a href="index.html#mods">Mods</a></div>
-<h1>rizz-progress <span class="version-badge">v0.1.0</span></h1>
+<h1>rizz-progress <span class="version-badge">v0.1.1</span></h1>
 <p class="lead">A progress bar above the prompt, and a Progress panel listing the plan, the main session and every agent. Use it to see how far a multi-step task has got, which agents are working on what, and what the session has cost so far.</p>
 <figure class="demo">
     <img src="assets/images/gifs/rizz-progress.gif" width="1220" height="632" alt="A four-step plan ticking from 0 of 4 to done, on the bar above the prompt and in the Progress panel" loading="lazy">
@@ -161,6 +161,7 @@
     <li><strong>Main session</strong>: its model and effort, how full its context is, and how many agents it ran with their estimated cost.</li>
     <li><strong>Plan</strong>: a <code>Plan · done/total</code> heading (a workflow adds <code>so far</code> and its phases, <code>a → b</code>), then each item with a mark: green <code>✓</code> done (struck through), blinking blue <code>●</code> under way, yellow <code>○</code> pending. The marks are text, so every editor shows them. An item an agent is working on shows that agent's crab (a coloured <code>▣</code> in the terminal). For a <code>progress</code> plan the link is the task number at the start of the agent's description (<code>3: Wire the CLI</code>); for a workflow, each item is an agent.</li>
     <li><strong>Running</strong>: each agent, with subagents indented under the agent that started them. A row shows its description, costume, model, effort, <code>background</code> when it runs in the background, its context fill, tokens, estimated cost and time.</li>
+    <li><strong>Waiting on background work</strong>: an agent that has answered and reported back, but left a shell or other background work of its own running. Claude Code keeps such an agent waiting, for hours if a shell never returns, and starts it again for one more turn when the shell ends or is stopped. Its row has a <code>‖</code> mark and its time stays where its turn ended. It does not count as live, and it does not keep the bar above the prompt up. Once started again it is back under Running, then Finished.</li>
     <li><strong>Finished</strong>: <strong>Hide</strong> / <strong>Show</strong> beside <code>Finished · n</code> folds the list. A failed agent shows why (<code>failed: error</code>, <code>failed: refused</code>).</li>
     <li><strong>↗</strong> on an agent shows its transcript in the main view, in the terminal and the desktop app. Workflow agents have none, since Claude Code cannot show them there, and neither does the VS Code panel, which has no main view to switch. If any other view refuses once, the buttons are hidden for the rest of the session.</li>
 </ul>
@@ -205,11 +206,13 @@
     <li>The session cost is Claude Code's own figure; until Claude Code reports one, the agents' estimate shows as <code>≈$x</code>. An agent's cost is an estimate from its token use and a price table; an agent on a model the table does not know shows <code>$?</code>, and totals that include one show <code>+</code>.</li>
     <li>An agent's context window is a guess (200K for Haiku 4 and Claude 3 models, 1M otherwise), so its context fill is approximate.</li>
     <li>The panel's ↗ only works when you press it; Claude cannot open a transcript for you.</li>
-    <li>The 1-second clock ticks only while an agent runs or a plan is open.</li>
+    <li>The 1-second clock ticks only while an agent runs or a plan is open. While an agent waits on background work, the mod still asks Claude Code for its status once a second, with no clock moving.</li>
+    <li>A row still shown at work for an agent Claude Code has stopped listing is moved to Finished after five seconds. That covers an ending the mod did not see, such as one that happened while the mod was reloading. A workflow's agents are never listed, so this does not apply to them.</li>
+    <li>The mod cannot see what an agent left running, only that Claude Code lists it as waiting after its turn ended, so the panel says background work, not which shell.</li>
     <li>Under an organisation MCP policy that blocks plugin tools (<code>allowedMcpServers (managed)</code>), the <code>progress</code> and <code>step</code> tools are not added. The bar and panel still follow todos, tasks, workflows and agents, and <code>stepReports</code> does nothing.</li>
     <li>The bar only moves when Claude actually calls <code>TodoWrite</code> (or the task tools). A to-do list written as plain text in a reply is not a plan to the mod.</li>
     <li>Plans, agents and figures live in memory and reset with the session. Only the <code>/rizz-progress on|off</code> setting is kept, in the mod's store on this machine.</li>
-    <li>Tests: <code>claude plugin test mods/rizz-progress</code> (94 tests).</li>
+    <li>Tests: <code>claude plugin test mods/rizz-progress</code> (113 tests).</li>
 </ul>
 
 <h2 id="source">Source</h2>
