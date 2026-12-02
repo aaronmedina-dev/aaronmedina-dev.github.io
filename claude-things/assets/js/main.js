@@ -216,6 +216,72 @@ function initLightbox() {
     });
 }
 
+// ==================== Mod grid: filter by goal, play a demo on hover ====================
+
+function initModGrid() {
+    const grid = document.querySelector('.mod-grid');
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll('.mod-card'));
+    const buttons = Array.from(document.querySelectorAll('.mod-filter-btn'));
+
+    buttons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            const filter = button.dataset.filter;
+            buttons.forEach(function(other) {
+                const isOn = other === button;
+                other.classList.toggle('active', isOn);
+                other.setAttribute('aria-pressed', String(isOn));
+            });
+            cards.forEach(function(card) {
+                const tags = (card.dataset.tags || '').split(' ');
+                card.hidden = filter !== 'all' && !tags.includes(filter);
+            });
+        });
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    cards.forEach(function(card) {
+        const demo = card.dataset.demo;
+        const thumb = card.querySelector('.mod-card-thumb');
+        const img = thumb ? thumb.querySelector('img') : null;
+        if (!demo || !img) return;
+
+        const still = img.getAttribute('src');
+        let preloaded = null;
+        let isWanted = false;
+
+        function show() {
+            if (!isWanted) return;
+            img.src = demo;
+            thumb.classList.add('playing');
+        }
+
+        function play() {
+            isWanted = true;
+            if (!preloaded) {
+                preloaded = new Image();
+                preloaded.addEventListener('load', show);
+                preloaded.src = demo;
+            } else if (preloaded.complete) {
+                show();
+            }
+        }
+
+        function stop() {
+            isWanted = false;
+            img.src = still;
+            thumb.classList.remove('playing');
+        }
+
+        card.addEventListener('mouseenter', play);
+        card.addEventListener('focus', play);
+        card.addEventListener('mouseleave', stop);
+        card.addEventListener('blur', stop);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     initCopyButtons();
     initSidebar();
@@ -223,4 +289,5 @@ document.addEventListener('DOMContentLoaded', function() {
     initAnchors();
     initTableWrappers();
     initLightbox();
+    initModGrid();
 });
