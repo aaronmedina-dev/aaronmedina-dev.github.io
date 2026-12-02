@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261202">
 </head>
 <body>
     <div class="docs-layout">
@@ -63,7 +63,7 @@
 
                 <div class="nav-section">
                     <span class="nav-section-title">Reference</span>
-                    <a href="developing.html" class="nav-item">How a mod is built</a>
+                    <a href="developing.html" class="nav-item">Make your own mod</a>
                 </div>
             </nav>
 
@@ -100,19 +100,51 @@
                 <div class="content">
 <div class="eyebrow">Claude Code mods</div>
 <h1>claude-things</h1>
-<p class="lead">Things I built for Claude Code. For now that means <strong>mods</strong>: small plugins that add panes, status rows, slash commands and safety checks to Claude Code itself, or change how Claude writes to you.</p>
+<p class="lead">Add-ons for Claude Code that you install with one command. Each one is a <strong>mod</strong>: a small plugin that gives Claude Code something it does not have out of the box, such as a live progress panel, a check before every commit, or answers written for a beginner.</p>
 
 <div class="hero-actions">
-    <a class="repo-link" href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> View the repository on GitHub</a>
-    <a class="link-secondary" href="#install">Quick install</a>
+    <a class="repo-link" href="#start">New here? Start in 3 steps</a>
+    <a class="link-secondary" href="#mods">Browse the 11 mods</a>
+    <a class="link-secondary link-icon" href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
 </div>
 
-<figure class="shot">
-    <img src="assets/images/screenshots/rizz-progress-panel.png" width="1554" height="944" alt="Progress panel with a plan and two agents at work, and the plan&#x27;s bar above the prompt" loading="lazy" onerror="this.closest('figure').style.display='none'">
-    <figcaption>Progress panel with a plan and two agents at work, and the plan's bar above the prompt</figcaption>
+<figure class="demo">
+    <img src="assets/images/gifs/commit-guard.gif" width="1220" height="615" alt="Commit check holding a commit for an AI co-author trailer and personal details in a config file, then Claude committing the clean file" onerror="this.closest('figure').style.display='none'">
+    <figcaption>One of the mods at work: commit-guard stops a commit that holds personal details, and lets the clean one through</figcaption>
 </figure>
 
+<h2 id="start">New to Claude Code? Start here</h2>
+<p>Claude Code is Anthropic's coding assistant. It runs in your terminal, in VS Code or in the desktop app: you ask for something in plain words, and it reads, edits and runs things in your project. A mod adds to Claude Code itself, the way an extension adds to a web browser.</p>
+<ol class="start-steps">
+    <li>
+        <span class="start-step-title">Get Claude Code</span>
+        <p>Follow Anthropic's <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">setup guide</a>. Mods need release 2.1.287 or later, and <code>claude --version</code> tells you yours.</p>
+    </li>
+    <li>
+        <span class="start-step-title">Install your first mod</span>
+        <p>Paste this at the Claude Code prompt, then start a new session.</p>
+        <div class="code-block">
+            <div class="code-header">
+                <span class="code-label">Claude Code prompt</span>
+                <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="code-content wrap">/plugin install clawd-wave --marketplace aaronmedina-dev/claude-things</div>
+        </div>
+    </li>
+    <li>
+        <span class="start-step-title">Try it</span>
+        <p>Clawd waves hello above the prompt. Type <code>/clawd-wave</code> to see it again. Every mod's page has a "Try it" prompt like this one.</p>
+    </li>
+</ol>
+<p>Three good first mods:</p>
+<ul class="pick-list">
+    <li><a href="clawd-wave.html">clawd-wave</a><span>Instant and harmless. If Clawd waves, your mods are working.</span></li>
+    <li><a href="junior-mode.html">junior-mode</a><span>Explanations at your level, for when Claude's answers assume too much.</span></li>
+    <li><a href="idea-jar.html">idea-jar</a><span>One command to save an idea, from any session.</span></li>
+</ul>
+
 <h2 id="what-is-a-mod">What is a mod?</h2>
+<p>In short: a skill or a command changes what Claude is told. A mod changes the app Claude runs in, so it can show you things and stop things, the same way every time.</p>
 <p>A mod is a program of <strong>function hooks</strong> that runs inside Claude Code. A skill or a command gives Claude instructions. A mod changes the app Claude runs in: it can draw a pane beside the chat, put a row above the prompt, answer a slash command without a model call, or hold a tool call until you decide.</p>
 
 <div class="table-wrapper wide" aria-label="Mod, skill and command compared">
@@ -131,8 +163,17 @@
 
 <h2 id="mods">The mods</h2>
 <p>Each mod has its own page with a demo, screenshots, controls, settings and limits. The screenshots and animations are real captures of Claude Code running these mods on made-up demo projects. Most were recorded in a sandbox with a placeholder account, and the animations have idle time trimmed.</p>
+<div class="mod-filter" role="group" aria-label="Show mods by what you want">
+    <button type="button" class="mod-filter-btn active" data-filter="all" aria-pressed="true">All 11</button>
+    <button type="button" class="mod-filter-btn" data-filter="first" aria-pressed="false">Good first mods</button>
+    <button type="button" class="mod-filter-btn" data-filter="watch" aria-pressed="false">See what Claude is doing</button>
+    <button type="button" class="mod-filter-btn" data-filter="control" aria-pressed="false">Stay in control</button>
+    <button type="button" class="mod-filter-btn" data-filter="understand" aria-pressed="false">Understand more</button>
+    <button type="button" class="mod-filter-btn" data-filter="keep" aria-pressed="false">Find and keep things</button>
+</div>
+<p class="mod-filter-hint">Hover a card to play its demo.</p>
 <div class="mod-grid">
-<a class="mod-card" href="session-monitor.html">
+<a class="mod-card" href="session-monitor.html" data-tags="watch" data-demo="assets/images/gifs/session-monitor.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/session-monitor-pane.png" width="1370" height="820" alt="Sessions pane with three repositories and one working session expanded" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -141,7 +182,7 @@
         <div class="mod-card-cmds"><code>/sessions</code></div>
     </div>
 </a>
-<a class="mod-card" href="history.html">
+<a class="mod-card" href="history.html" data-tags="keep" data-demo="assets/images/gifs/history.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/history-pane.png" width="1370" height="820" alt="History pane grouped by day, with one session open showing its last prompt and resume command" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -150,7 +191,7 @@
         <div class="mod-card-cmds"><code>/history [words]</code></div>
     </div>
 </a>
-<a class="mod-card" href="assumption-review.html">
+<a class="mod-card" href="assumption-review.html" data-tags="control understand" data-demo="assets/images/gifs/assumption-review.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/git-status-and-assumptions.png" width="1554" height="944" alt="Assumptions pane after /git-status: the assumption marked Wrong, with its correction" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -159,7 +200,7 @@
         <div class="mod-card-cmds"><code>/assumptions</code><code>/review-assumptions [on|off]</code></div>
     </div>
 </a>
-<a class="mod-card" href="commit-guard.html">
+<a class="mod-card" href="commit-guard.html" data-tags="control" data-demo="assets/images/gifs/commit-guard.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/commit-guard-pane.png" width="1554" height="944" alt="Commit check holding a commit with personal information, the file marked Fix first with a note for Claude" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -168,16 +209,17 @@
         <div class="mod-card-cmds"><span class="no-cmd">No slash command</span></div>
     </div>
 </a>
-<a class="mod-card" href="idea-jar.html">
+<a class="mod-card" href="idea-jar.html" data-tags="first keep" data-demo="assets/images/gifs/idea-jar.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/idea-jar-pane.png" width="1554" height="944" alt="Idea jar with one idea open" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
+    <span class="mod-card-badge">Good first mod</span>
     <div class="mod-card-body">
         <div class="mod-card-head"><span class="mod-card-name">idea-jar</span><span class="mod-card-version">v0.1.1</span></div>
         <p>One list of ideas shared by every session.</p>
         <div class="mod-card-cmds"><code>/idea [title | details]</code></div>
     </div>
 </a>
-<a class="mod-card" href="approval-stats.html">
+<a class="mod-card" href="approval-stats.html" data-tags="watch" data-demo="assets/images/gifs/approval-stats.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/approval-stats-week.png" width="1554" height="944" alt="Approval stats, weekly view with demo data" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -186,7 +228,7 @@
         <div class="mod-card-cmds"><code>/approval-stats [show|hide|demo]</code></div>
     </div>
 </a>
-<a class="mod-card" href="system-monitor.html">
+<a class="mod-card" href="system-monitor.html" data-tags="watch" data-demo="assets/images/gifs/system-monitor.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/system-monitor-band.png" width="1554" height="944" alt="System monitor at the right of the band above the prompt, with CPU, RAM and network" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -195,16 +237,17 @@
         <div class="mod-card-cmds"><code>/system-monitor [on|off]</code></div>
     </div>
 </a>
-<a class="mod-card" href="clawd-wave.html">
+<a class="mod-card" href="clawd-wave.html" data-tags="first" data-demo="assets/images/gifs/clawd-wave.gif">
     <div class="mod-card-thumb band"><img src="assets/images/screenshots/clawd-wave-greeting.png" width="1554" height="244" alt="Clawd greeting at session start" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
+    <span class="mod-card-badge">Good first mod</span>
     <div class="mod-card-body">
         <div class="mod-card-head"><span class="mod-card-name">clawd-wave</span><span class="mod-card-version">v0.1.1</span></div>
         <p>An animated Clawd above the prompt.</p>
         <div class="mod-card-cmds"><code>/clawd-wave [on|off]</code></div>
     </div>
 </a>
-<a class="mod-card" href="runbook-progress.html">
+<a class="mod-card" href="runbook-progress.html" data-tags="watch" data-demo="assets/images/gifs/runbook-progress.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/runbook-progress-pane.png" width="1554" height="944" alt="Runbook pane following a demo runbook at 6 of 10 steps, with step 2.3 under way" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -213,7 +256,7 @@
         <div class="mod-card-cmds"><code>/runbook-progress [runbook.md|stop]</code></div>
     </div>
 </a>
-<a class="mod-card" href="rizz-progress.html">
+<a class="mod-card" href="rizz-progress.html" data-tags="watch" data-demo="assets/images/gifs/rizz-progress.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/rizz-progress-panel.png" width="1554" height="944" alt="Progress panel with a plan and two agents at work, and the plan&#x27;s bar above the prompt" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -222,9 +265,10 @@
         <div class="mod-card-cmds"><code>/rizz-progress [on|off]</code></div>
     </div>
 </a>
-<a class="mod-card" href="junior-mode.html">
+<a class="mod-card" href="junior-mode.html" data-tags="first understand">
     <div class="mod-card-thumb band"><img src="assets/images/screenshots/junior-mode-levels.svg" width="1600" height="900" alt="A scale from off through five reader levels, 1 (new to tech) to 5 (strong junior), with level 3 selected" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
+    <span class="mod-card-badge">Good first mod</span>
     <div class="mod-card-body">
         <div class="mod-card-head"><span class="mod-card-name">junior-mode</span><span class="mod-card-version">v0.1.0</span></div>
         <p>Claude explains, asks and writes documentation for a junior technical reader, at a level from 1 to 5.</p>
@@ -232,6 +276,17 @@
     </div>
 </a>
 </div>
+
+<h2 id="make-your-own">Want one that is not here? Ask Claude to make it</h2>
+<p>You do not need to write code to have a mod of your own. Claude Code 2.1.287 or later can write one from a sentence, for example:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">make a mod that shows the current git branch above the prompt</div>
+</div>
+<p><a href="developing.html">Make your own mod</a> has the steps, and links to Anthropic's guides and sample mods.</p>
 
 <h2 id="install">Quick install</h2>
 <p>One mod, at the prompt of a Claude Code session:</p>
@@ -285,6 +340,6 @@
         </svg>
     </button>
 
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=20261202"></script>
 </body>
 </html>

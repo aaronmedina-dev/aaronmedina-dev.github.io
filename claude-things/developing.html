@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How a mod is built | claude-things</title>
-    <meta name="description" content="How a claude-things mod folder is laid out, how to run it from the folder, test and validate it, and add a new mod to the repository.">
+    <title>Make your own mod | claude-things</title>
+    <meta name="description" content="Make your own Claude Code mod by asking Claude, with links to Anthropic's guides and sample mods, then how the claude-things mods are laid out, run, tested and validated.">
     <meta name="author" content="Aaron Medina">
     <meta name="theme-color" content="#0a0f1a">
     <link rel="canonical" href="https://aaronmedina-dev.github.io/claude-things/developing.html">
@@ -12,19 +12,19 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="claude-things">
-    <meta property="og:title" content="How a mod is built | claude-things">
-    <meta property="og:description" content="How a claude-things mod folder is laid out, how to run it from the folder, test and validate it, and add a new mod to the repository.">
+    <meta property="og:title" content="Make your own mod | claude-things">
+    <meta property="og:description" content="Make your own Claude Code mod by asking Claude, with links to Anthropic's guides and sample mods, then how the claude-things mods are laid out, run, tested and validated.">
     <meta property="og:url" content="https://aaronmedina-dev.github.io/claude-things/developing.html">
     <meta property="og:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How a mod is built | claude-things">
-    <meta name="twitter:description" content="How a claude-things mod folder is laid out, how to run it from the folder, test and validate it, and add a new mod to the repository.">
+    <meta name="twitter:title" content="Make your own mod | claude-things">
+    <meta name="twitter:description" content="Make your own Claude Code mod by asking Claude, with links to Anthropic's guides and sample mods, then how the claude-things mods are laid out, run, tested and validated.">
     <meta name="twitter:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261202">
 </head>
 <body>
     <div class="docs-layout">
@@ -63,7 +63,7 @@
 
                 <div class="nav-section">
                     <span class="nav-section-title">Reference</span>
-                    <a href="developing.html" class="nav-item active" aria-current="page">How a mod is built</a>
+                    <a href="developing.html" class="nav-item active" aria-current="page">Make your own mod</a>
                 </div>
             </nav>
 
@@ -99,10 +99,75 @@
             <div class="content-container">
                 <div class="content">
 <div class="eyebrow"><a href="index.html">Overview</a><span class="sep">/</span><span>Reference</span></div>
-<h1>How a mod is built</h1>
-<p class="lead">For reading, changing or forking the mods here. To write a new mod from nothing, ask Claude Code: it has a built-in skill for authoring mods, and the API types it writes into each mod folder are the reference.</p>
+<h1>Make your own mod</h1>
+<p class="lead">Two ways in. To make a mod of your own, ask Claude Code: recent releases write mods for you. To read, change or fork the mods here, the second half of this page shows how one is put together.</p>
 
-<h2 id="folder">What a mod folder holds</h2>
+<h2 id="ask-claude">Ask Claude to write it</h2>
+<p>You do not have to write the code. Claude Code 2.1.287 or later (released 1 October 2026) can write a mod for you. It has a built-in skill named <code>plugin-authoring</code>, which tells Claude where to write the mod, which events and methods your release has, and how the mod gets loaded. You describe what you want in plain words.</p>
+<div class="callout">
+    <span class="callout-title">Check your release</span>
+    <p>Check your release with <code>claude --version</code>. If it is older than 2.1.287, update Claude Code first: the <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">setup guide</a> has the steps.</p>
+</div>
+<ol class="steps">
+    <li>Start a Claude Code session and ask for the mod in your own words. The example below is the one Anthropic's guide uses.
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">make a mod that shows the current git branch above the prompt</div>
+</div>
+    </li>
+    <li>Claude writes the mod in a folder of its own under <code>~/.claude/dev-mods/</code>. When it saves the first file, Claude Code asks whether to turn on the mods written in this session. Choose <strong>Turn them on</strong>, and the mod loads when the turn ends.</li>
+    <li>Try it, then ask for changes in the same session ("make the branch name blue"). The mod reloads at the end of each turn that changes it.</li>
+    <li>When you are happy with it, ask Claude how to keep it or share it. The skill gives the one command another person runs to install your mod.</li>
+</ol>
+<p>Claude loads the skill by itself when you ask for a mod. To load it yourself, type <code>/plugin-authoring</code> at the prompt.</p>
+<p>More to ask for:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">make a mod that plays a sound when a turn takes longer than two minutes</div>
+</div>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">make a mod with a /standup command that lists what changed in this repository since yesterday</div>
+</div>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">make a mod that asks me before Claude deletes any file</div>
+</div>
+
+<h2 id="anthropic">Learn more from Anthropic</h2>
+<p>These are Anthropic's own pages and repositories, for when you want to know how mods work underneath or see more examples than the eleven here.</p>
+<div class="table-wrapper stacked" aria-label="Anthropic resources on mods">
+<table>
+<thead><tr><th scope="col">Resource</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><td><a href="https://code.claude.com/docs/en/plugins/mods/overview" target="_blank" rel="noopener">Mods overview</a></td><td>Anthropic's documentation: what a mod can do, how to decide whether to trust one, the mods built into Claude Code, and how mods compare with settings hooks, skills and MCP servers</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/plugins/mods/create" target="_blank" rel="noopener">Create a mod</a></td><td>Asking Claude for a mod step by step, and a tutorial for writing one by hand. No Node.js, bundler or build step is needed</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/plugins/mods/reference" target="_blank" rel="noopener">Mods reference</a></td><td>The files a mod is made of, the events, the places a mod can draw, and the limits</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods" target="_blank" rel="noopener">Sample mods</a></td><td>Three complete mods from Anthropic, each with a README on how it was built: token-weather (a forecast of your context window above the prompt), blast-radius (holds a risky shell command and shows what it would change) and replay-theater (a <code>/replay</code> command that steps through the last turn's edits). Shared as they are, without support</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-code/tree/main/mods" target="_blank" rel="noopener">Source of built-in mods</a></td><td>Some of Claude Code's own features are mods, and their source is public: diff (the <code>/diff</code> pane), agents-md, sec-default and telemetry, each with its hooks module and tests</td></tr>
+<tr><td><a href="https://github.com/anthropics/claude-code/blob/main/mods/types/claude-code.d.ts" target="_blank" rel="noopener">The API types</a></td><td>Every event, every method and every element a mod can draw, with doc comments. Claude Code also writes this file into each mod folder it loads</td></tr>
+<tr><td><a href="https://claude.com/blog/claude-code-mods" target="_blank" rel="noopener">The announcement</a></td><td>"Customize Claude Code with mods in TypeScript", 1 October 2026</td></tr>
+<tr><td><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog</a></td><td>What changed for mods in each Claude Code release. Mods first appear in 2.1.287</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="built">How the mods here are built</h2>
+<p>For reading, changing or forking the mods in the repository. The API types Claude Code writes into each mod folder are the reference.</p>
+
+<h3 id="folder">What a mod folder holds</h3>
 <div class="code-block">
     <div class="code-header">
         <span class="code-label">text</span>
@@ -121,7 +186,7 @@
 </div>
 <p><code>.claude-plugin/types/</code> appears the first time Claude Code loads the mod. Until then an editor shows unresolved imports from <code>'claude-code'</code>. That is expected.</p>
 
-<h2 id="run">Run a mod from its folder</h2>
+<h3 id="run">Run a mod from its folder</h3>
 <div class="code-block">
     <div class="code-header">
         <span class="code-label">Shell</span>
@@ -131,7 +196,7 @@
 </div>
 <p>The folder is watched. Save a file and Claude Code reloads the module: <code>register</code> and <code>session.start</code> run again, the mod's stored values and session state stay, and the module's own variables start over.</p>
 
-<h2 id="test">Test and validate</h2>
+<h3 id="test">Test and validate</h3>
 <div class="table-wrapper stacked" aria-label="Test and validate commands">
 <table>
 <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
@@ -151,10 +216,10 @@
     <div class="code-content">for mod in mods/*/; do claude plugin test "$mod" || break; done</div>
 </div>
 
-<h2 id="debug">Find out why a mod did nothing</h2>
+<h3 id="debug">Find out why a mod did nothing</h3>
 <p>Run <code>claude --debug</code>. A hook that fails is skipped, and the debug log has a line for every hook the engine skipped or refused, with the reason. While a mod runs from a watched folder, the transcript also shows one dim line naming the mod, the event and the reason.</p>
 
-<h2 id="add">Add a mod to this repository</h2>
+<h3 id="add">Add a mod to this repository</h3>
 <ol>
     <li>Create <code>mods/&lt;name&gt;/</code> with the layout above.</li>
     <li>Add an entry to <code>.claude-plugin/marketplace.json</code>: <code>{ "name": "&lt;name&gt;", "source": "./mods/&lt;name&gt;" }</code>.</li>
@@ -165,8 +230,8 @@
 
 <h2 id="more">More</h2>
 <ul>
-    <li><a href="what-are-mods.html">What mods are</a>, for the concepts behind function hooks</li>
-    <li><a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">The repository on GitHub</a></li>
+    <li><a href="what-are-mods.html">What mods are</a>, for the concepts behind function hooks, with a complete small mod to read</li>
+    <li><a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">The repository on GitHub</a>, to read or fork any of the eleven mods</li>
 </ul>
                 </div>
             </div>
@@ -190,6 +255,6 @@
         </svg>
     </button>
 
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=20261202"></script>
 </body>
 </html>
