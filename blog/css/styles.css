@@ -493,6 +493,125 @@ body {
     margin: 24px 0;
 }
 
+/* Zoomable images: any article image with more detail than its column shows */
+.zoom-wrap {
+    position: relative;
+    display: block;
+}
+
+.article-body img.zoomable {
+    cursor: zoom-in;
+    transition: border-color 1.2s ease;
+}
+
+.article-body img.zoomable:hover,
+.article-body img.zoomable:focus-visible {
+    border-color: var(--accent);
+    outline: none;
+}
+
+.zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 36px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(10, 15, 26, 0.9);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+}
+
+.zoom-wrap:hover .zoom-hint,
+.zoom-wrap:focus-within .zoom-hint {
+    opacity: 1;
+}
+
+.zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    background: rgba(5, 8, 15, 0.96);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.zoom-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.zoom-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-primary);
+}
+
+.zoom-toolbar .zoom-level {
+    min-width: 56px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.zoom-toolbar button {
+    min-width: 40px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 1.2s ease;
+}
+
+.zoom-toolbar button:hover,
+.zoom-toolbar button:focus-visible {
+    border-color: var(--accent);
+    outline: none;
+}
+
+.zoom-stage {
+    flex: 1;
+    display: grid;
+    overflow: auto;
+    padding: 16px;
+    cursor: grab;
+    overscroll-behavior: contain;
+}
+
+.zoom-stage.dragging {
+    cursor: grabbing;
+}
+
+.zoom-stage img {
+    margin: auto;
+    max-width: none;
+    border-radius: 4px;
+    background: #ffffff;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+body.zoom-open {
+    overflow: hidden;
+}
+
 .article-body hr {
     border: none;
     border-top: 1px solid var(--border);

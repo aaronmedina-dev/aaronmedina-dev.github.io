@@ -26,6 +26,10 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.ignores.add("whatthepatch/README.md");
     eleventyConfig.ignores.add("IGNORE/");
 
+    // A stamp that changes on every build, added to stylesheet links so a browser never pairs a
+    // new page with a stylesheet it cached from an earlier build
+    eleventyConfig.addGlobalData("buildId", String(Date.now()));
+
     // Blog posts collection sorted newest-first
     eleventyConfig.addCollection("posts", function (collectionApi) {
         return collectionApi

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" fill="none" role="img" aria-label="Layered e-commerce architecture: edge, cache, application and data tiers across two availability zones">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="780" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a0f1a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="spike" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="780" height="400" fill="url(#bg)"/>
+
+  <!-- Traffic: flat, then a sale -->
+  <path d="M40 330 H250 C290 330 300 250 330 250 H520 C550 250 560 330 600 330 H740 V370 H40 Z" fill="url(#spike)"/>
+  <path d="M40 330 H250 C290 330 300 250 330 250 H520 C550 250 560 330 600 330 H740" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="425" y="240" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#60a5fa">sale season</text>
+  <text x="145" y="350" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6b7280">an ordinary week</text>
+
+  <!-- Tiers -->
+  <g font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <rect x="60" y="56" width="140" height="52" rx="10" fill="#111827" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="130" y="79" fill="#f3f4f6">Edge</text>
+    <text x="130" y="96" font-size="10.5" font-weight="400" fill="#9ca3af">DNS, CDN, WAF</text>
+
+    <rect x="232" y="56" width="140" height="52" rx="10" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="302" y="79" fill="#f3f4f6">Cache</text>
+    <text x="302" y="96" font-size="10.5" font-weight="400" fill="#9ca3af">full-page HTTP</text>
+
+    <rect x="404" y="56" width="140" height="52" rx="10" fill="#111827" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="474" y="79" fill="#f3f4f6">Application</text>
+    <text x="474" y="96" font-size="10.5" font-weight="400" fill="#9ca3af">containers, 2 zones</text>
+
+    <rect x="576" y="56" width="140" height="52" rx="10" fill="#111827" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="646" y="79" fill="#f3f4f6">Data</text>
+    <text x="646" y="96" font-size="10.5" font-weight="400" fill="#9ca3af">SQL, search, Redis</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M204 82 H228 M222 77 L228 82 L222 87"/>
+    <path d="M376 82 H400 M394 77 L400 82 L394 87"/>
+    <path d="M548 82 H572 M566 77 L572 82 L566 87"/>
+  </g>
+
+  <text x="60" y="160" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="700" fill="#f3f4f6">E-commerce on AWS</text>
+  <text x="60" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9ca3af">Sized for the ordinary day, planned for the extraordinary one</text>
+</svg>
