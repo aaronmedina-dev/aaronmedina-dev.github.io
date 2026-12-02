@@ -26,8 +26,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/global.css">
-    <link rel="stylesheet" href="/blog/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/global.css?v={{ buildId }}">
+    <link rel="stylesheet" href="/blog/css/styles.css?v={{ buildId }}">
 </head>
 <body>
     <canvas class="grid-canvas" id="gridCanvas"></canvas>
@@ -147,6 +147,156 @@
                 }, 2000);
             });
         });
+    });
+    </script>
+    <script>
+    // Image viewer: an article image holding more detail than its column shows opens in an overlay
+    // where it can be zoomed (buttons, wheel, + and -) and dragged around.
+    const ZOOM_MAX = 3;
+    const ZOOM_STEP = 1.25;
+    let zoomOverlay = null;
+    let zoomStage = null;
+    let zoomImage = null;
+    let zoomLevel = null;
+    let zoomScale = 1;
+    let zoomFit = 1;
+    let zoomOpener = null;
+
+    function fitScale() {
+        const room = zoomStage.getBoundingClientRect();
+        const wide = (room.width - 32) / zoomImage.naturalWidth;
+        const tall = (room.height - 32) / zoomImage.naturalHeight;
+        return Math.min(wide, tall, 1);
+    }
+
+    // Keeps the point under (x, y) in the stage where it is while the scale changes.
+    function setZoom(scale, x, y) {
+        const next = Math.max(zoomFit, Math.min(ZOOM_MAX, scale));
+        const box = zoomStage.getBoundingClientRect();
+        const atX = x === undefined ? box.width / 2 : x - box.left;
+        const atY = y === undefined ? box.height / 2 : y - box.top;
+        const imageX = (zoomStage.scrollLeft + atX) / zoomScale;
+        const imageY = (zoomStage.scrollTop + atY) / zoomScale;
+        zoomScale = next;
+        zoomImage.style.width = Math.round(zoomImage.naturalWidth * next) + 'px';
+        zoomImage.style.height = 'auto';
+        zoomStage.scrollLeft = imageX * next - atX;
+        zoomStage.scrollTop = imageY * next - atY;
+        zoomLevel.textContent = Math.round(next * 100) + '%';
+    }
+
+    function closeZoom() {
+        zoomOverlay.classList.remove('open');
+        document.body.classList.remove('zoom-open');
+        if (zoomOpener) zoomOpener.focus();
+    }
+
+    function buildZoomOverlay() {
+        zoomOverlay = document.createElement('div');
+        zoomOverlay.className = 'zoom-overlay';
+        zoomOverlay.setAttribute('role', 'dialog');
+        zoomOverlay.setAttribute('aria-modal', 'true');
+        zoomOverlay.setAttribute('aria-label', 'Image viewer');
+        zoomOverlay.innerHTML =
+            '<div class="zoom-toolbar">' +
+            '<button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>' +
+            '<span class="zoom-level" aria-live="polite"></span>' +
+            '<button type="button" data-zoom="in" aria-label="Zoom in">+</button>' +
+            '<button type="button" data-zoom="fit">Fit</button>' +
+            '<button type="button" data-zoom="close">Close</button>' +
+            '</div><div class="zoom-stage"><img alt=""></div>';
+        document.body.appendChild(zoomOverlay);
+        zoomStage = zoomOverlay.querySelector('.zoom-stage');
+        zoomImage = zoomStage.querySelector('img');
+        zoomLevel = zoomOverlay.querySelector('.zoom-level');
+
+        zoomOverlay.querySelector('.zoom-toolbar').addEventListener('click', function(e) {
+            const action = e.target.getAttribute('data-zoom');
+            if (action === 'in') setZoom(zoomScale * ZOOM_STEP);
+            if (action === 'out') setZoom(zoomScale / ZOOM_STEP);
+            if (action === 'fit') setZoom(zoomFit);
+            if (action === 'close') closeZoom();
+        });
+        zoomStage.addEventListener('wheel', function(e) {
+            e.preventDefault();
+            setZoom(zoomScale * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX, e.clientY);
+        }, { passive: false });
+
+        let drag = null;
+        zoomStage.addEventListener('pointerdown', function(e) {
+            if (e.pointerType === 'touch') return;
+            drag = { x: e.clientX, y: e.clientY, left: zoomStage.scrollLeft, top: zoomStage.scrollTop, moved: false };
+            zoomStage.setPointerCapture(e.pointerId);
+            zoomStage.classList.add('dragging');
+        });
+        zoomStage.addEventListener('pointermove', function(e) {
+            if (!drag) return;
+            if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) drag.moved = true;
+            zoomStage.scrollLeft = drag.left - (e.clientX - drag.x);
+            zoomStage.scrollTop = drag.top - (e.clientY - drag.y);
+        });
+        zoomStage.addEventListener('pointerup', function(e) {
+            const wasClick = drag && !drag.moved;
+            drag = null;
+            zoomStage.classList.remove('dragging');
+            // A plain click on the backdrop closes; a click on the picture zooms in on that spot.
+            if (!wasClick) return;
+            if (e.target === zoomImage) setZoom(zoomScale * ZOOM_STEP, e.clientX, e.clientY);
+            else closeZoom();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (!zoomOverlay.classList.contains('open')) return;
+            if (e.key === 'Escape') closeZoom();
+            if (e.key === '+' || e.key === '=') setZoom(zoomScale * ZOOM_STEP);
+            if (e.key === '-') setZoom(zoomScale / ZOOM_STEP);
+            if (e.key === '0') setZoom(zoomFit);
+        });
+        window.addEventListener('resize', function() {
+            if (!zoomOverlay.classList.contains('open')) return;
+            zoomFit = fitScale();
+            setZoom(zoomScale);
+        });
+    }
+
+    function openZoom(img) {
+        if (!zoomOverlay) buildZoomOverlay();
+        zoomOpener = img;
+        zoomImage.src = img.currentSrc || img.src;
+        zoomImage.alt = img.alt;
+        zoomOverlay.classList.add('open');
+        document.body.classList.add('zoom-open');
+        zoomFit = fitScale();
+        zoomScale = zoomFit;
+        setZoom(zoomFit);
+        zoomOverlay.querySelector('[data-zoom="close"]').focus();
+    }
+
+    function makeZoomable(img) {
+        if (img.classList.contains('zoomable') || img.naturalWidth < img.clientWidth * 1.3) return;
+        const wrap = document.createElement('span');
+        wrap.className = 'zoom-wrap';
+        img.parentNode.insertBefore(wrap, img);
+        wrap.appendChild(img);
+        const hint = document.createElement('span');
+        hint.className = 'zoom-hint';
+        hint.textContent = 'Click to zoom';
+        wrap.appendChild(hint);
+        img.classList.add('zoomable');
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', (img.alt ? img.alt + '. ' : '') + 'Open in the image viewer');
+        img.addEventListener('click', function() { openZoom(img); });
+        img.addEventListener('keydown', function(e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            openZoom(img);
+        });
+    }
+
+    // The author's photo in the footer is not part of the article.
+    document.querySelectorAll('.article-body img:not(.article-footer img)').forEach(function(img) {
+        if (img.complete && img.naturalWidth > 0) makeZoomable(img);
+        else img.addEventListener('load', function() { makeZoomable(img); });
     });
     </script>
 </body>
