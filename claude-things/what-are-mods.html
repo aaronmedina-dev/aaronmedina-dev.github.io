@@ -58,6 +58,7 @@
                     <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
                     <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
                     <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                    <a href="junior-mode.html" class="nav-item">junior-mode</a>
                 </div>
 
                 <div class="nav-section">
@@ -131,6 +132,7 @@ export const register: Register = on =&gt; {
 <tr><td>A slash command answered at once, without a model call</td><td>A registered command and a <code>command.run</code> hook (<code>/idea</code>, <code>/sessions</code>)</td></tr>
 <tr><td>A check before a tool call runs</td><td>A <code>tool.call</code> hook that can refuse, rewrite or hold the call (commit-guard)</td></tr>
 <tr><td>A tool the model can call</td><td>A registered tool (the <code>progress</code> tool in rizz-progress)</td></tr>
+<tr><td>An instruction the model reads beside every prompt, and every agent's task</td><td>A <code>prompt.submit</code> hook that attaches context, and an <code>agent.spawn</code> hook that adds to the task (junior-mode)</td></tr>
 <tr><td>Work on a timer, files, child processes, a model call</td><td>The engine interface: <code>$.clock</code>, <code>$.fs</code>, <code>$.process</code>, <code>$.model</code></td></tr>
 <tr><td>Settings the person can change</td><td><code>userConfig</code> fields in the manifest, shown as rows in <code>/config</code></td></tr>
 </tbody>

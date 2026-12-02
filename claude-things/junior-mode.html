@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>junior-mode | claude-things</title>
+    <meta name="description" content="junior-mode is a Claude Code mod with one command: Claude explains, asks its questions and writes documentation for a junior technical reader, at a level from 1 to 5, for the session.">
+    <meta name="author" content="Aaron Medina">
+    <meta name="theme-color" content="#0a0f1a">
+    <link rel="canonical" href="https://aaronmedina-dev.github.io/claude-things/junior-mode.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="claude-things">
+    <meta property="og:title" content="junior-mode | claude-things">
+    <meta property="og:description" content="junior-mode is a Claude Code mod with one command: Claude explains, asks its questions and writes documentation for a junior technical reader, at a level from 1 to 5, for the session.">
+    <meta property="og:url" content="https://aaronmedina-dev.github.io/claude-things/junior-mode.html">
+    <meta property="og:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="junior-mode | claude-things">
+    <meta name="twitter:description" content="junior-mode is a Claude Code mod with one command: Claude explains, asks its questions and writes documentation for a junior technical reader, at a level from 1 to 5, for the session.">
+    <meta name="twitter:image" content="https://aaronmedina-dev.github.io/claude-things/assets/images/screenshots/rizz-progress-panel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.svg" alt="" width="32" height="32">
+                    <span>claude-things</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Getting started</span>
+                    <a href="index.html" class="nav-item">Overview</a>
+                    <a href="what-are-mods.html" class="nav-item">What mods are</a>
+                    <a href="installation.html" class="nav-item">Installation</a>
+                    <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Mods</span>
+                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
+                    <a href="history.html" class="nav-item">history</a>
+                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
+                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
+                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
+                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
+                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
+                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
+                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
+                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                    <a href="junior-mode.html" class="nav-item active" aria-current="page">junior-mode</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Reference</span>
+                    <a href="developing.html" class="nav-item">How a mod is built</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub repo
+                </a>
+                <a href="/">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Back to main site
+                </a>
+            </div>
+        </aside>
+        <div class="sidebar-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-controls="sidebar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="https://github.com/aaronmedina-dev/claude-things" class="github-link" target="_blank" rel="noopener">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+
+            <div class="content-container">
+                <div class="content">
+<div class="eyebrow"><a href="index.html#mods">Mods</a></div>
+<h1>junior-mode <span class="version-badge">v0.1.0</span></h1>
+<p class="lead">One command that changes who Claude writes for. With junior mode on, Claude explains things, asks its questions and writes documentation for a junior technical reader, at a level from 1 to 5 that you pick. It has no pane: it works on the words, not on the interface.</p>
+<figure class="shot">
+    <img src="assets/images/screenshots/junior-mode-levels.svg" width="1600" height="900" alt="A scale from off (normal Claude) through five reader levels, 1 (new to tech) to 5 (strong junior), with level 3 selected by the command /junior-mode 3" loading="lazy" onerror="this.closest('figure').style.display='none'">
+    <figcaption>Off and the five levels, with level 3 picked. A diagram, not a screen capture</figcaption>
+</figure>
+
+<h2 id="install">Install</h2>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content">/plugin install junior-mode --marketplace aaronmedina-dev/claude-things</div>
+</div>
+<p>Other ways to install, and how to remove a mod, are in the <a href="installation.html">installation guide</a>.</p>
+
+<h2 id="try-it">Try it</h2>
+<p>A quick way to see it working once it is installed. In any session, ask a question three times: with the mode off, at level 1 and at level 5.</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Step 1</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">What is a webhook, and when would I use one?</div>
+</div>
+<p><strong>You should see:</strong> a normal answer, to compare against.</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Step 2</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">/junior-mode 1</div>
+</div>
+<p><strong>You should see:</strong> "Junior mode on at level 1 of 5 (new to tech)", and <code>junior mode 1 · new to tech</code> on the status line. Ask the same question again: everyday words, a comparison, no acronyms.</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Step 3</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">/junior-mode 5</div>
+</div>
+<p><strong>You should see:</strong> the status line changes to <code>junior mode 5 · strong junior</code>. Ask the question once more: technical language, with no step skipped. <code>/junior-mode off</code> goes back to normal.</p>
+
+<h2 id="when-to-use-it">When to use it</h2>
+<p>Use it when an explanation is going over your head, when you are gathering requirements from someone less technical, or when the documentation you are writing is for people newer than you.</p>
+<pre class="pane">/junior-mode 2
+Junior mode on at level 2 of 5 (knows the basic terms), from your next message until this session
+ends. /junior-mode off turns it off.</pre>
+
+<h2 id="the-levels">The levels</h2>
+<div class="table-wrapper wide" aria-label="Levels">
+<table>
+<thead><tr><th scope="col">Level</th><th scope="col">The reader</th><th scope="col">What Claude does</th></tr></thead>
+<tbody>
+<tr><th scope="row">Off</th><td>No reader is set</td><td>Writes as it normally does: short, and assuming you know the terms it uses</td></tr>
+<tr><th scope="row">1</th><td>New to technical work, has not programmed</td><td>Everyday words, no acronyms, an everyday comparison for each new concept, one idea at a time</td></tr>
+<tr><th scope="row">2</th><td>Knows the basic terms, little hands-on experience</td><td>Defines every technical term on first use, spells out each step, says why before how</td></tr>
+<tr><th scope="row">3</th><td>A junior developer who reads code</td><td>Assumes common programming terms, explains what is specific to the stack or the business, says what each command does</td></tr>
+<tr><th scope="row">4</th><td>A junior who already works on this stack</td><td>Assumes the stack's terms, gives the reason and the trade-off for each decision, says what can go wrong</td></tr>
+<tr><th scope="row">5</th><td>A strong junior, close to mid-level</td><td>Normal technical language, with no skipped steps and no unexplained shorthand</td></tr>
+</tbody>
+</table>
+</div>
+<p>The same question with the mode off and at three levels (an illustration of the difference, not captured output):</p>
+<pre class="pane">What is a webhook?
+
+Off      An HTTP callback: the provider POSTs event payloads to an endpoint you expose. Verify the
+         signature, return a 2xx fast and keep the handler idempotent.
+
+Level 1  A webhook is a way for one app to tell another app that something happened, without being
+         asked. Think of a doorbell: you do not keep opening the door to check for visitors, the
+         bell tells you when one arrives.
+
+Level 3  A webhook is an HTTP request that another service sends to your app when an event happens,
+         for example when a payment succeeds. You give the service a URL, it sends a POST request
+         with a JSON body to that URL, and your code handles it.
+
+Level 5  A webhook is an event callback over HTTP: the provider POSTs a signed JSON payload to an
+         endpoint you register. Verify the signature, answer with a 2xx quickly and do the work
+         afterwards, because providers retry on a timeout, so the handler must be safe to run twice.</pre>
+<p>Off and level 5 are not the same. Level 5 still uses technical language, but it leaves no step out and explains its shorthand, where a normal answer assumes you can fill the gaps.</p>
+
+<h2 id="how-to-use-it">How to use it</h2>
+<div class="table-wrapper" aria-label="Commands">
+<table>
+<thead><tr><th scope="col">You type</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><td><code>/junior-mode on</code></td><td>Turns it on at the level last used in this session, or at the default level (3)</td></tr>
+<tr><td><code>/junior-mode 1</code> to <code>/junior-mode 5</code></td><td>Turns it on at that level, or changes the level. <code>/junior-mode on 4</code> and <code>/junior-mode level 4</code> do the same</td></tr>
+<tr><td><code>/junior-mode off</code></td><td>Turns it off and tells Claude the earlier level no longer applies</td></tr>
+<tr><td><code>/junior-mode</code></td><td>Says whether it is on, at which level, and lists the levels</td></tr>
+</tbody>
+</table>
+</div>
+<p>While it is on, the status line under the prompt reads <code>junior mode 3 · junior developer</code>.</p>
+
+<h2 id="what-it-changes">What it changes, and what it leaves alone</h2>
+<div class="table-wrapper" aria-label="What is written at the level and what is not">
+<table>
+<thead><tr><th scope="col">Written at the level</th><th scope="col">Left as it is</th></tr></thead>
+<tbody>
+<tr><td>What Claude explains or reports to you</td><td>Code, identifiers and commands</td></tr>
+<tr><td>The questions Claude asks you: requirements, clarifications, choices</td><td>Commit messages and pull request descriptions</td></tr>
+<tr><td>Documentation Claude writes or edits: READMEs, guides, doc pages</td><td>A piece whose audience you name ("write this for the security team")</td></tr>
+</tbody>
+</table>
+</div>
+<p>Simpler wording never means less information: Claude is told to keep every fact, step and warning, and not to talk down to the reader.</p>
+
+<h2 id="subagents">Subagents get the level too</h2>
+<p>An agent Claude starts while the mode is on (through the Agent tool or a workflow) has the level added to the end of its task, so documentation written by an agent comes out at the same level. The agent's own report back to Claude stays in normal technical language, because Claude reads it, not the reader.</p>
+
+<h2 id="settings">Settings</h2>
+<div class="table-wrapper stacked" aria-label="Settings">
+<table class="settings-table">
+<thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>defaultLevel</code></td><td><code>3</code></td><td>The level <code>/junior-mode on</code> starts at when you have not picked one in this session. One of <code>1</code> to <code>5</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Change it with <code>/config junior-mode.defaultLevel=2</code>.</p>
+
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+    <li>It lasts for the session. Every new session starts with it off, so you turn it on each time you want it.</li>
+    <li>It takes effect from your next message. The mod attaches a short hidden note (about 180 words) to every prompt while it is on, which you never see in the transcript. That costs roughly 250 tokens per prompt.</li>
+    <li>The mod makes sure Claude is told on every prompt. How well the writing matches the level is still up to the model, as with any instruction. Repeating the note on every prompt is what keeps it from fading in a long session.</li>
+    <li>Turning it off does not rewrite what was already said. Claude is told the earlier notes are over and writes normally from the next message.</li>
+    <li>A fork of the conversation already carries the notes and is not given another. A resumed agent keeps the task it started with.</li>
+    <li>An agent that was already running when you turned the mode on does not get the level.</li>
+    <li>Claude Code's output styles also change how Claude answers, as a setting that stays until you change it. This mod is for switching by the session, with levels, from one command.</li>
+    <li>Tests: <code>claude plugin test mods/junior-mode</code> (19 tests).</li>
+</ul>
+
+<h2 id="source">Source</h2>
+<p><a class="source-link" href="https://github.com/aaronmedina-dev/claude-things/tree/main/mods/junior-mode" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> mods/junior-mode on GitHub</a></p>
+
+<nav class="mod-nav" aria-label="Previous and next mod">
+    <a class="prev" href="rizz-progress.html"><span class="mod-nav-label">Previous mod</span><span class="mod-nav-name">rizz-progress</span></a>
+</nav>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <span>claude-things by <a href="https://aaronmedina-dev.github.io/">Aaron Medina</a>. A personal project, not affiliated with or endorsed by Anthropic.</span>
+                    <div class="footer-links">
+                        <a href="https://github.com/aaronmedina-dev/claude-things" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/aaronmedina-dev/claude-things/issues" target="_blank" rel="noopener">Issues</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" type="button" aria-label="Scroll to top">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

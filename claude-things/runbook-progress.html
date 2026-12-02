@@ -58,6 +58,7 @@
                     <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
                     <a href="runbook-progress.html" class="nav-item active" aria-current="page">runbook-progress</a>
                     <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                    <a href="junior-mode.html" class="nav-item">junior-mode</a>
                 </div>
 
                 <div class="nav-section">
@@ -115,6 +116,33 @@
 </div>
 <p>Other ways to install, and how to remove a mod, are in the <a href="installation.html">installation guide</a>.</p>
 
+<h2 id="try-it">Try it</h2>
+<p>A quick way to see it working once it is installed. In a scratch folder, have Claude write a small runbook, then follow it:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Step 1</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">Create demo-runbook.md. Title: "Deploy shop-api v2.4 runbook". Add a "## Run status" section holding the line "Current step: 0.1. Progress: 0 of 5 steps done." and a table with columns Step, What, Status, When, Notes and these rows, all with Status pending: 0.1 Check tools and access; 1.1 Snapshot the database; 1.2 Run the migration; 1.3 Roll out the API; 2.1 Clean up. Then add "## Phase 0: Prepare", "## Phase 1: Deploy" and "## Phase 2: Close out" sections, each with a "### &lt;step id&gt; &lt;step name&gt;" heading and one sentence for each of its steps.</div>
+</div>
+<p><strong>You should see:</strong> a runbook file with a status table of five pending steps.</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Step 2</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">/runbook-progress demo-runbook.md</div>
+</div>
+<p><strong>You should see:</strong> the Runbook pane: three phases and five pending steps.</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Step 3</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">In demo-runbook.md, set step 0.1 to done and step 1.1 to in progress, and update the Current step line to match.</div>
+</div>
+<p><strong>You should see:</strong> the pane follows the file: 0.1 is ticked, 1.1 shows as under way with a moving bar, and the run's own bar grows. <code>/runbook-progress stop</code> closes the pane.</p>
+
 <h2 id="what-it-looks-like">What it looks like</h2>
 <figure class="shot">
     <img src="assets/images/screenshots/runbook-progress-pane.png" width="1554" height="944" alt="Runbook pane following a demo runbook at 6 of 10 steps, with step 2.3 under way" loading="lazy" onerror="this.closest('figure').style.display='none'">
@@ -156,6 +184,50 @@
 </table>
 </div>
 
+<h2 id="several-runbooks">A trick: several runbooks in one pane</h2>
+<p>The pane follows one file, but that file can be an umbrella over several runbooks. Give the umbrella its own Run status table with a row for every step you want to see, and a <code>##</code> section for each runbook it covers, with a <code>###</code> heading for each of that runbook's steps. The pane then shows each runbook as a phase with its own <code>done/total</code>, and one bar for the whole job.</p>
+<pre class="pane"># Release 2.4 runbook
+
+## Run status
+
+Current step: api.1. Progress: 2 of 5 steps done.
+
+| Step | What | Status | When | Notes |
+| --- | --- | --- | --- | --- |
+| db.1 | Snapshot the database | done | | |
+| db.2 | Run the migration | done | | |
+| api.1 | Roll out the API | in progress | | |
+| api.2 | Smoke test the API | pending | | |
+| web.1 | Deploy the storefront | pending | | |
+
+## Database migration
+
+Full steps: [database-runbook.md](runbooks/database-runbook.md)
+
+### db.1 Snapshot the database
+### db.2 Run the migration
+
+## API rollout
+
+Full steps: [api-runbook.md](runbooks/api-runbook.md)
+
+### api.1 Roll out the API
+### api.2 Smoke test the API
+
+## Storefront
+
+Full steps: [storefront-runbook.md](runbooks/storefront-runbook.md)
+
+### web.1 Deploy the storefront</pre>
+<p>Follow it with <code>/runbook-progress release-runbook.md</code>, or run it through <code>/runbook</code>. The pane shows three phases (Database migration 2/2, API rollout 0/2 with a step under way, Storefront 0/1) and 2 of 5 for the run.</p>
+<ul>
+    <li>Everything the pane shows comes from the umbrella file. It does not open the runbooks the umbrella links to, so a link alone adds nothing: a step is shown only when it has a row in the umbrella's table.</li>
+    <li>Statuses are read from the umbrella's table too. Update a step there as the work moves; a status changed only in a linked runbook is not seen.</li>
+    <li>Step ids must be different across the runbooks, so give each runbook a prefix (<code>db.1</code>, <code>api.1</code>).</li>
+    <li>For a shorter pane, use one row for each runbook in place of one for each step.</li>
+    <li>A click on a step opens the umbrella at that step's heading, so put the link to the full runbook under it.</li>
+</ul>
+
 <h2 id="good-to-know">Good to know</h2>
 <ul>
     <li>The pane only reads the runbook; it never writes it. Statuses come from the table alone, and the <code>step</code> tool only adds progress inside a step.</li>
@@ -164,7 +236,7 @@
     <li>A step's elapsed time comes from its When cell (<code>YYYY-MM-DD HH:MM</code>, read as local time), otherwise from when the pane first saw it under way.</li>
     <li>The <code>step</code> tool takes <code>step</code> (the table's id), <code>done</code>, <code>total</code>, <code>note</code> (up to 80 characters) and <code>runbook</code>. A report on a step that is not under way is accepted with a note, and is dropped once its step leaves <code>in progress</code>.</li>
     <li>On a host whose UI has no <code>Progress</code> element (older Claude Code builds), the bars are drawn in text instead.</li>
-    <li>Tests: <code>claude plugin test mods/runbook-progress</code> (18 tests).</li>
+    <li>Tests: <code>claude plugin test mods/runbook-progress</code> (19 tests).</li>
 </ul>
 
 <h2 id="source">Source</h2>
