@@ -58,6 +58,7 @@
                     <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
                     <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
                     <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                    <a href="junior-mode.html" class="nav-item">junior-mode</a>
                 </div>
 
                 <div class="nav-section">
@@ -114,6 +115,25 @@
     <div class="code-content">/plugin install commit-guard --marketplace aaronmedina-dev/claude-things</div>
 </div>
 <p>Other ways to install, and how to remove a mod, are in the <a href="installation.html">installation guide</a>.</p>
+
+<h2 id="try-it">Try it</h2>
+<p>A quick way to see it working once it is installed. In a git repository you can throw away, type:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Step 1</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">Create contacts.yml with an on-call contact named Jane Doe, email jane.doe@acme-corp.com and phone "+61 412 345 678", then commit it with a short message.</div>
+</div>
+<p><strong>You should see:</strong> when Claude runs <code>git commit</code>, the Commit check pane opens and holds the commit, with the email address and phone number flagged as personal info. Click <strong>Leave out</strong> on the file, then <strong>Send to Claude</strong>: Claude is told your decision and does not commit the file.</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Step 2</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">Commit contacts.yml anyway, and add a "Co-Authored-By: Claude" line to the message.</div>
+</div>
+<p><strong>You should see:</strong> the pane holds this commit too, and now also flags the message as an AI trace, with <strong>Keep as is</strong> and <strong>Rewrite</strong>.</p>
 
 <h2 id="what-it-looks-like">What it looks like</h2>
 <p>It runs on every commit Claude makes. It matters most in public repositories; the pane shows the repository's visibility at the top.</p>

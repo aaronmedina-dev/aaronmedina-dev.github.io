@@ -482,6 +482,12 @@ kbd {
 
 .code-content .comment { color: #6b7280; }
 
+/* A prompt to paste: long lines wrap so the whole prompt can be read without scrolling. */
+.code-content.wrap {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 /* Plain-text pane drawings from the READMEs. Exact spacing is kept: monospace, no wrapping. */
 pre.pane {
     background: var(--bg-card);

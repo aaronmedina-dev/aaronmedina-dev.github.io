@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+<title id="t">junior-mode: off and the five levels</title>
+<desc id="d">A scale from off (normal Claude) through five reader levels, 1 (new to tech) to 5 (strong junior), with level 3 selected by the command /junior-mode 3</desc>
+<rect width="1600" height="900" fill="#0a0f1a"/>
+<rect x="60" y="60" width="1480" height="780" rx="24" fill="#111827" stroke="#1f2937" stroke-width="2"/>
+<rect x="120" y="120" width="620" height="96" rx="14" fill="#0a0f1a" stroke="#374151" stroke-width="2"/>
+<text x="156" y="184" font-family="Monaco, Menlo, monospace" font-size="44" fill="#9ca3af">&gt; <tspan fill="#f3f4f6">/junior-mode 3</tspan></text>
+<line x1="200" y1="430" x2="440" y2="430" stroke="#374151" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 16"/>
+<line x1="440" y1="430" x2="1400" y2="430" stroke="#374151" stroke-width="6" stroke-linecap="round"/>
+<circle cx="200" cy="430" r="46" fill="#111827" stroke="#374151" stroke-width="5" stroke-dasharray="10 9"/>
+<text x="200" y="440" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#9ca3af">off</text>
+<text x="200" y="560" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">normal</text>
+<text x="200" y="604" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">Claude</text>
+<circle cx="440" cy="430" r="46" fill="#111827" stroke="#374151" stroke-width="5"/>
+<text x="440" y="448" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700" fill="#f3f4f6">1</text>
+<text x="440" y="560" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">new to</text>
+<text x="440" y="604" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">tech</text>
+<circle cx="680" cy="430" r="46" fill="#111827" stroke="#374151" stroke-width="5"/>
+<text x="680" y="448" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700" fill="#f3f4f6">2</text>
+<text x="680" y="560" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">knows the</text>
+<text x="680" y="604" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">basic terms</text>
+<circle cx="920" cy="430" r="58" fill="#3b82f6" stroke="#3b82f6" stroke-width="5"/>
+<text x="920" y="448" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700" fill="#ffffff">3</text>
+<text x="920" y="560" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="600" fill="#f3f4f6">junior</text>
+<text x="920" y="604" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="600" fill="#f3f4f6">developer</text>
+<circle cx="1160" cy="430" r="46" fill="#111827" stroke="#374151" stroke-width="5"/>
+<text x="1160" y="448" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700" fill="#f3f4f6">4</text>
+<text x="1160" y="560" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">junior on</text>
+<text x="1160" y="604" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">this stack</text>
+<circle cx="1400" cy="430" r="46" fill="#111827" stroke="#374151" stroke-width="5"/>
+<text x="1400" y="448" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700" fill="#f3f4f6">5</text>
+<text x="1400" y="560" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">strong</text>
+<text x="1400" y="604" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="500" fill="#9ca3af">junior</text>
+<text x="440" y="330" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" fill="#9ca3af">least technical</text>
+<text x="1400" y="330" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" fill="#9ca3af">most technical</text>
+<line x1="120" y1="716" x2="1480" y2="716" stroke="#1f2937" stroke-width="2"/>
+<text x="120" y="784" font-family="Monaco, Menlo, monospace" font-size="36" fill="#9ca3af">junior mode 3 · junior developer</text>
+</svg>

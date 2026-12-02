@@ -58,6 +58,7 @@
                     <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
                     <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
                     <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
+                    <a href="junior-mode.html" class="nav-item">junior-mode</a>
                 </div>
 
                 <div class="nav-section">
@@ -114,6 +115,17 @@
     <div class="code-content">/plugin install assumption-review --marketplace aaronmedina-dev/claude-things</div>
 </div>
 <p>Other ways to install, and how to remove a mod, are in the <a href="installation.html">installation guide</a>.</p>
+
+<h2 id="try-it">Try it</h2>
+<p>A quick way to see it working once it is installed. In a scratch folder (in a terminal, make it about 144 columns wide), ask for something that leaves choices open:</p>
+<div class="code-block">
+    <div class="code-header">
+        <span class="code-label">Claude Code prompt</span>
+        <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="code-content wrap">Create orders.js with a formatTotal(order) function that returns the order's total as display text.</div>
+</div>
+<p><strong>You should see:</strong> claude writes the file. A moment after it finishes, the Assumptions pane opens with what it assumed, such as the currency and the number format. Click <strong>Wrong</strong> on one and type the correction (<code>Prices are in Australian dollars</code>), then <strong>Rest correct</strong> and <strong>Submit and rerun</strong>: Claude redoes the work with your correction.</p>
 
 <h2 id="what-it-looks-like">What it looks like</h2>
 <p>Each assumption is a card: a yellow <code>○</code> until you tag it, a green <code>✓</code> when Correct (the sentence dims), a red <code>✗</code> and a red border when Wrong. The pane uses your theme's background.</p>
