@@ -207,11 +207,12 @@
     <li>An agent's context window is a guess (200K for Haiku 4 and Claude 3 models, 1M otherwise), so its context fill is approximate.</li>
     <li>The panel's ↗ only works when you press it; Claude cannot open a transcript for you.</li>
     <li>The 1-second clock ticks only while an agent runs or a plan is open. While an agent waits on background work, the mod still asks Claude Code for its status once a second, with no clock moving.</li>
+    <li>A row still shown at work for an agent Claude Code has stopped listing is moved to Finished after five seconds. That covers an ending the mod did not see, such as one that happened while the mod was reloading. A workflow's agents are never listed, so this does not apply to them.</li>
     <li>The mod cannot see what an agent left running, only that Claude Code lists it as waiting after its turn ended, so the panel says background work, not which shell.</li>
     <li>Under an organisation MCP policy that blocks plugin tools (<code>allowedMcpServers (managed)</code>), the <code>progress</code> and <code>step</code> tools are not added. The bar and panel still follow todos, tasks, workflows and agents, and <code>stepReports</code> does nothing.</li>
     <li>The bar only moves when Claude actually calls <code>TodoWrite</code> (or the task tools). A to-do list written as plain text in a reply is not a plan to the mod.</li>
     <li>Plans, agents and figures live in memory and reset with the session. Only the <code>/rizz-progress on|off</code> setting is kept, in the mod's store on this machine.</li>
-    <li>Tests: <code>claude plugin test mods/rizz-progress</code> (107 tests).</li>
+    <li>Tests: <code>claude plugin test mods/rizz-progress</code> (113 tests).</li>
 </ul>
 
 <h2 id="source">Source</h2>
