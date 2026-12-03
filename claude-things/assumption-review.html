@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261202">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203">
 </head>
 <body>
     <div class="docs-layout">
@@ -46,19 +46,26 @@
                     <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
                 </div>
 
-                <div class="nav-section">
-                    <span class="nav-section-title">Mods</span>
-                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
-                    <a href="history.html" class="nav-item">history</a>
-                    <a href="assumption-review.html" class="nav-item active" aria-current="page">assumption-review</a>
-                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
-                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
-                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
-                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
-                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
-                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
-                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
-                    <a href="junior-mode.html" class="nav-item">junior-mode</a>
+                <div class="nav-section nav-group" data-nav-group="mods">
+                    <button type="button" class="nav-section-title nav-group-toggle" aria-expanded="true" aria-controls="nav-mods">
+                        <span>Mods</span>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="nav-group-body" id="nav-mods">
+                        <div class="nav-group-items">
+                            <a href="session-monitor.html" class="nav-item"><span class="nav-cmd">session-monitor</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="history.html" class="nav-item"><span class="nav-cmd">history</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="assumption-review.html" class="nav-item active" aria-current="page"><span class="nav-cmd">assumption-review</span></a>
+                            <a href="commit-guard.html" class="nav-item"><span class="nav-cmd nav-cmd-plain">commit-guard</span></a>
+                            <a href="idea-jar.html" class="nav-item"><span class="nav-cmd">idea-jar</span></a>
+                            <a href="approval-stats.html" class="nav-item"><span class="nav-cmd">approval-stats</span></a>
+                            <a href="system-monitor.html" class="nav-item"><span class="nav-cmd">system-monitor</span></a>
+                            <a href="clawd-wave.html" class="nav-item"><span class="nav-cmd">clawd-wave</span></a>
+                            <a href="runbook-progress.html" class="nav-item"><span class="nav-cmd">runbook-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="rizz-progress.html" class="nav-item"><span class="nav-cmd">rizz-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="junior-mode.html" class="nav-item"><span class="nav-cmd">junior-mode</span></a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="nav-section">
@@ -99,7 +106,7 @@
             <div class="content-container">
                 <div class="content">
 <div class="eyebrow"><a href="index.html#mods">Mods</a></div>
-<h1>assumption-review <span class="version-badge">v0.1.1</span></h1>
+<h1>assumption-review <span class="version-badge">v0.2.0</span></h1>
 <p class="lead">When Claude finishes a task, this mod asks a copy of the session (with the full context) to list up to 8 assumptions it made that you did not state, and that would have changed the work. If there are any, the Assumptions pane opens. You mark each one Correct or Wrong and type the right answer for the wrong ones. Submitting sends Claude a prompt to redo the affected steps with your corrections.</p>
 <figure class="demo">
     <img src="assets/images/gifs/assumption-review.gif" width="1220" height="632" alt="The Assumptions pane after a task: one assumption marked Wrong with a correction, then Submit and rerun" loading="lazy">
@@ -137,25 +144,21 @@
 
 <h2 id="how-to-use-it">How to use it</h2>
 <ul>
-    <li>Wait for the pane after a task, or run <code>/assumptions</code> to open it.</li>
+    <li>Wait for the pane after a task, or run <code>/assumption-review</code> to open it.</li>
     <li>Press <strong>All correct</strong> (<kbd>a</kbd>) to confirm everything. Once anything is marked Wrong, the button becomes <strong>Rest correct</strong>, and it never changes an item marked Wrong. It shows while anything is still untagged.</li>
     <li>Mark an item <strong>Wrong</strong> (the chosen button turns red; <strong>Correct</strong> turns green) and a three-line box opens for the correction. Save it and the card shows it with an <strong>Edit</strong> button. Leave the box empty and Claude asks you instead.</li>
     <li>Every item must be tagged before you submit. The line above <strong>Submit</strong> says what it will do: confirm all, rerun with your corrections, or first ask you about items marked Wrong without one.</li>
     <li>Press <strong>Submit</strong> (<kbd>s</kbd>), or <strong>Submit and rerun</strong> when anything is marked Wrong. <strong>Dismiss</strong> throws the review away.</li>
-    <li><code>/review-assumptions off</code> turns the check off for this session (and dismisses an open review), and <code>on</code> turns it back on. With no argument it shows the current state.</li>
-    <li>After a task that changed files, Claude Code's own diff panel (headed <code>1 file changed</code>, toggled with <code>/diff</code>) may be in the pane's place. While it is open the review waits out of sight behind it, because a mod cannot move a pane in front of that panel. A toast tells you so instead: <code>2 assumptions to review, but not on screen. If the "files changed" panel is in the way, run /diff.</code> Run <code>/diff</code>, or click the panel's <code>✕</code>, and the review is there. <code>/assumptions</code> says the same when the pane did not come to the front, and plain <code>2 assumptions to review.</code> when it did.</li>
+    <li><code>/assumption-review off</code> turns the check off for this session (and dismisses an open review), and <code>/assumption-review on</code> turns it back on. With no review waiting, <code>/assumption-review</code> says whether the check is on.</li>
+    <li>After a task that changed files, Claude Code's own diff panel (headed <code>1 file changed</code>, toggled with <code>/diff</code>) may be in the pane's place. While it is open the review waits out of sight behind it, because a mod cannot move a pane in front of that panel. A toast tells you so instead: <code>2 assumptions to review, but not on screen. If the "files changed" panel is in the way, run /diff.</code> Run <code>/diff</code>, or click the panel's <code>✕</code>, and the review is there. <code>/assumption-review</code> says the same when the pane did not come to the front, and plain <code>2 assumptions to review.</code> when it did.</li>
 </ul>
-<figure class="shot">
-    <img src="assets/images/screenshots/review-assumptions-command.png" width="1554" height="272" alt="The /review-assumptions command in the menu" loading="lazy" onerror="this.closest('figure').style.display='none'">
-    <figcaption>The /review-assumptions command in the menu</figcaption>
-</figure>
 
 <h2 id="settings">Settings</h2>
 <div class="table-wrapper stacked" aria-label="Settings">
 <table class="settings-table">
 <thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
 <tbody>
-<tr><td><code>enabled</code></td><td><code>true</code></td><td>Check every finished task. <code>/review-assumptions</code> changes it for one session only</td></tr>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td>Check every finished task. <code>/assumption-review on</code> or <code>off</code> changes it for one session only</td></tr>
 </tbody>
 </table>
 </div>
@@ -166,7 +169,7 @@
     <li>A rerun is a new task, so it is checked again. The rerun prompt is sent as if you typed it.</li>
     <li>A newer task's review replaces one you have not submitted; a newer task with no assumptions clears it.</li>
     <li>While a review is open, <a href="session-monitor.html">session-monitor</a> lists the session as needing you.</li>
-    <li>Tests: <code>claude plugin test mods/assumption-review</code> (11 tests).</li>
+    <li>Tests: <code>claude plugin test mods/assumption-review</code> (13 tests).</li>
 </ul>
 
 <h2 id="source">Source</h2>
@@ -198,6 +201,6 @@
         </svg>
     </button>
 
-    <script src="assets/js/main.js?v=20261202"></script>
+    <script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>

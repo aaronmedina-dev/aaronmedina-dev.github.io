@@ -160,6 +160,89 @@ a:hover {
     flex-shrink: 0;
 }
 
+/* A sidebar group that folds away: its title is the button, its links sit in a row that shrinks to nothing. */
+
+.nav-group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--t-fast);
+}
+
+.nav-group-toggle:hover {
+    color: var(--text-primary);
+}
+
+.nav-group-toggle:focus-visible {
+    outline-offset: -2px;
+}
+
+.nav-group-chevron {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    transition: transform var(--t-medium) ease;
+}
+
+.nav-group-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--t-medium) ease, visibility 0s;
+}
+
+.nav-group-items {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.nav-group.collapsed .nav-group-chevron {
+    transform: rotate(-90deg);
+}
+
+/* Hidden once folded, so the links leave the tab order; the delay lets the fold finish first. */
+.nav-group.collapsed .nav-group-body {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows var(--t-medium) ease, visibility 0s var(--t-medium);
+}
+
+.nav-group.no-transition .nav-group-body,
+.nav-group.no-transition .nav-group-chevron {
+    transition: none;
+}
+
+/* A mod's name, which is also the slash command it adds. The slash is drawn, not part of the link's text. */
+
+.nav-cmd {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+.nav-cmd::before {
+    content: "/";
+    content: "/" / "";
+    margin-right: 1px;
+    opacity: 0.55;
+}
+
+/* A mod with no command of its own: the slash keeps its room, so the names stay in one column. */
+.nav-cmd-plain::before {
+    visibility: hidden;
+}
+
+.nav-item .nav-fav {
+    width: 13px;
+    height: 13px;
+    opacity: 1;
+    fill: var(--yellow);
+}
+
 .sidebar-footer {
     padding: 12px 20px;
     border-top: 1px solid var(--border);
@@ -789,6 +872,14 @@ figcaption {
     color: var(--text-secondary);
     cursor: pointer;
     transition: border-color var(--t-medium) ease, color var(--t-medium) ease, background var(--t-medium) ease;
+}
+
+.mod-filter-btn svg {
+    width: 13px;
+    height: 13px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    fill: var(--yellow);
 }
 
 .mod-filter-btn:hover {

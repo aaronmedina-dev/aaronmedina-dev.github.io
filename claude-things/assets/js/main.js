@@ -113,6 +113,59 @@ function initSidebar() {
     });
 }
 
+// ==================== Sidebar groups that fold ====================
+
+const NAV_GROUP_KEY = 'claude-things:nav-group:';
+
+// Browser storage can be missing or blocked (a private window, cleared site data): the group then
+// starts unfolded on every page, which is also what a first visit gets.
+function readNavGroupFolded(name) {
+    try {
+        return window.localStorage.getItem(NAV_GROUP_KEY + name) === 'folded';
+    } catch (err) {
+        return false;
+    }
+}
+
+function writeNavGroupFolded(name, isFolded) {
+    try {
+        if (isFolded) {
+            window.localStorage.setItem(NAV_GROUP_KEY + name, 'folded');
+        } else {
+            window.localStorage.removeItem(NAV_GROUP_KEY + name);
+        }
+    } catch (err) {
+        return;
+    }
+}
+
+function initNavGroups() {
+    document.querySelectorAll('.nav-group').forEach(function(group) {
+        const toggle = group.querySelector('.nav-group-toggle');
+        const name = group.dataset.navGroup;
+        if (!toggle || !name) return;
+
+        function setFolded(isFolded) {
+            group.classList.toggle('collapsed', isFolded);
+            toggle.setAttribute('aria-expanded', String(!isFolded));
+        }
+
+        // The choice carries from page to page, so it is applied before the first paint, without the fold animation.
+        if (readNavGroupFolded(name)) {
+            group.classList.add('no-transition');
+            setFolded(true);
+            void group.offsetHeight;
+            group.classList.remove('no-transition');
+        }
+
+        toggle.addEventListener('click', function() {
+            const isFolded = !group.classList.contains('collapsed');
+            setFolded(isFolded);
+            writeNavGroupFolded(name, isFolded);
+        });
+    });
+}
+
 // ==================== Scroll to top ====================
 
 function initScrollTop() {
@@ -285,6 +338,7 @@ function initModGrid() {
 document.addEventListener('DOMContentLoaded', function() {
     initCopyButtons();
     initSidebar();
+    initNavGroups();
     initScrollTop();
     initAnchors();
     initTableWrappers();

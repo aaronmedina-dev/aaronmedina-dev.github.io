@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261202">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203">
 </head>
 <body>
     <div class="docs-layout">
@@ -46,19 +46,26 @@
                     <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
                 </div>
 
-                <div class="nav-section">
-                    <span class="nav-section-title">Mods</span>
-                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
-                    <a href="history.html" class="nav-item">history</a>
-                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
-                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
-                    <a href="idea-jar.html" class="nav-item active" aria-current="page">idea-jar</a>
-                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
-                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
-                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
-                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
-                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
-                    <a href="junior-mode.html" class="nav-item">junior-mode</a>
+                <div class="nav-section nav-group" data-nav-group="mods">
+                    <button type="button" class="nav-section-title nav-group-toggle" aria-expanded="true" aria-controls="nav-mods">
+                        <span>Mods</span>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="nav-group-body" id="nav-mods">
+                        <div class="nav-group-items">
+                            <a href="session-monitor.html" class="nav-item"><span class="nav-cmd">session-monitor</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="history.html" class="nav-item"><span class="nav-cmd">history</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="assumption-review.html" class="nav-item"><span class="nav-cmd">assumption-review</span></a>
+                            <a href="commit-guard.html" class="nav-item"><span class="nav-cmd nav-cmd-plain">commit-guard</span></a>
+                            <a href="idea-jar.html" class="nav-item active" aria-current="page"><span class="nav-cmd">idea-jar</span></a>
+                            <a href="approval-stats.html" class="nav-item"><span class="nav-cmd">approval-stats</span></a>
+                            <a href="system-monitor.html" class="nav-item"><span class="nav-cmd">system-monitor</span></a>
+                            <a href="clawd-wave.html" class="nav-item"><span class="nav-cmd">clawd-wave</span></a>
+                            <a href="runbook-progress.html" class="nav-item"><span class="nav-cmd">runbook-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="rizz-progress.html" class="nav-item"><span class="nav-cmd">rizz-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="junior-mode.html" class="nav-item"><span class="nav-cmd">junior-mode</span></a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="nav-section">
@@ -99,11 +106,11 @@
             <div class="content-container">
                 <div class="content">
 <div class="eyebrow"><a href="index.html#mods">Mods</a></div>
-<h1>idea-jar <span class="version-badge">v0.1.1</span></h1>
+<h1>idea-jar <span class="version-badge">v0.2.0</span></h1>
 <p class="lead">A jar of ideas shared by every session. Drop an idea in mid-task without interrupting Claude, then review the list when you have time.</p>
 <figure class="demo">
-    <img src="assets/images/gifs/idea-jar.gif" width="1220" height="632" alt="Three ideas added with /idea, the jar opened, one idea opened and marked done, then the Done tab" loading="lazy">
-    <figcaption>Three ideas added with /idea, the jar opened, one idea opened and marked done, then the Done tab</figcaption>
+    <img src="assets/images/gifs/idea-jar.gif" width="1220" height="632" alt="Three ideas added with /idea-jar, the jar opened, one idea opened and marked done, then the Done tab" loading="lazy">
+    <figcaption>Three ideas added with /idea-jar, the jar opened, one idea opened and marked done, then the Done tab</figcaption>
 </figure>
 
 <h2 id="install">Install</h2>
@@ -123,7 +130,7 @@
         <span class="code-label">Step 1</span>
         <button class="copy-btn" type="button">Copy</button>
     </div>
-    <div class="code-content wrap">/idea Dark mode for the dashboard | Follow the system setting, remember the choice per user.</div>
+    <div class="code-content wrap">/idea-jar Dark mode for the dashboard | Follow the system setting, remember the choice per user.</div>
 </div>
 <p><strong>You should see:</strong> "Into the jar". The part before the bar is the title and the part after it is the details.</p>
 <div class="code-block">
@@ -131,9 +138,9 @@
         <span class="code-label">Step 2</span>
         <button class="copy-btn" type="button">Copy</button>
     </div>
-    <div class="code-content wrap">/idea</div>
+    <div class="code-content wrap">/idea-jar</div>
 </div>
-<p><strong>You should see:</strong> the Idea jar pane with your idea in it. Click the idea, then <strong>Done</strong>, and it moves out of the list. Open another session and type <code>/idea</code> there: it is the same jar. Trash the demo idea when you are finished.</p>
+<p><strong>You should see:</strong> the Idea jar pane with your idea in it. Click the idea, then <strong>Done</strong>, and it moves out of the list. Open another session and type <code>/idea-jar</code> there: it is the same jar. Trash the demo idea when you are finished.</p>
 
 <h2 id="what-it-looks-like">What it looks like</h2>
 <figure class="shot">
@@ -143,8 +150,8 @@
 
 <h2 id="how-to-use-it">How to use it</h2>
 <ul>
-    <li><code>/idea &lt;title&gt;</code> or <code>/idea &lt;title&gt; | &lt;details&gt;</code> adds an idea straight away, even while Claude is working.</li>
-    <li><code>/idea</code> with nothing after it opens the jar on the List tab.</li>
+    <li><code>/idea-jar &lt;title&gt;</code> or <code>/idea-jar &lt;title&gt; | &lt;details&gt;</code> adds an idea straight away, even while Claude is working.</li>
+    <li><code>/idea-jar</code> with nothing after it opens the jar on the List tab.</li>
     <li>The tabs are <strong>List</strong>, <strong>Done</strong>, <strong>Archived</strong> and <strong>Trash</strong>. Click a tab to switch. In a pane too narrow for all four, whole tabs move to a second row.</li>
     <li>On the List tab, type in <strong>New idea</strong> (<code>title</code>, or <code>title | details</code>) and press <kbd>Enter</kbd>.</li>
     <li>Click an idea, or <kbd>Tab</kbd> to it and press <kbd>Enter</kbd>, to see its details and actions:
@@ -192,6 +199,6 @@
         </svg>
     </button>
 
-    <script src="assets/js/main.js?v=20261202"></script>
+    <script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261202">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203">
 </head>
 <body>
     <div class="docs-layout">
@@ -46,19 +46,26 @@
                     <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
                 </div>
 
-                <div class="nav-section">
-                    <span class="nav-section-title">Mods</span>
-                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
-                    <a href="history.html" class="nav-item">history</a>
-                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
-                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
-                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
-                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
-                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
-                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
-                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
-                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
-                    <a href="junior-mode.html" class="nav-item">junior-mode</a>
+                <div class="nav-section nav-group" data-nav-group="mods">
+                    <button type="button" class="nav-section-title nav-group-toggle" aria-expanded="true" aria-controls="nav-mods">
+                        <span>Mods</span>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="nav-group-body" id="nav-mods">
+                        <div class="nav-group-items">
+                            <a href="session-monitor.html" class="nav-item"><span class="nav-cmd">session-monitor</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="history.html" class="nav-item"><span class="nav-cmd">history</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="assumption-review.html" class="nav-item"><span class="nav-cmd">assumption-review</span></a>
+                            <a href="commit-guard.html" class="nav-item"><span class="nav-cmd nav-cmd-plain">commit-guard</span></a>
+                            <a href="idea-jar.html" class="nav-item"><span class="nav-cmd">idea-jar</span></a>
+                            <a href="approval-stats.html" class="nav-item"><span class="nav-cmd">approval-stats</span></a>
+                            <a href="system-monitor.html" class="nav-item"><span class="nav-cmd">system-monitor</span></a>
+                            <a href="clawd-wave.html" class="nav-item"><span class="nav-cmd">clawd-wave</span></a>
+                            <a href="runbook-progress.html" class="nav-item"><span class="nav-cmd">runbook-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="rizz-progress.html" class="nav-item"><span class="nav-cmd">rizz-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="junior-mode.html" class="nav-item"><span class="nav-cmd">junior-mode</span></a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="nav-section">
@@ -166,6 +173,7 @@
 <div class="mod-filter" role="group" aria-label="Show mods by what you want">
     <button type="button" class="mod-filter-btn active" data-filter="all" aria-pressed="true">All 11</button>
     <button type="button" class="mod-filter-btn" data-filter="first" aria-pressed="false">Good first mods</button>
+    <button type="button" class="mod-filter-btn" data-filter="fav" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>My fav mods</button>
     <button type="button" class="mod-filter-btn" data-filter="watch" aria-pressed="false">See what Claude is doing</button>
     <button type="button" class="mod-filter-btn" data-filter="control" aria-pressed="false">Stay in control</button>
     <button type="button" class="mod-filter-btn" data-filter="understand" aria-pressed="false">Understand more</button>
@@ -173,16 +181,16 @@
 </div>
 <p class="mod-filter-hint">Hover a card to play its demo.</p>
 <div class="mod-grid">
-<a class="mod-card" href="session-monitor.html" data-tags="watch" data-demo="assets/images/gifs/session-monitor.gif">
+<a class="mod-card" href="session-monitor.html" data-tags="watch fav" data-demo="assets/images/gifs/session-monitor.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/session-monitor-pane.png" width="1370" height="820" alt="Sessions pane with three repositories and one working session expanded" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
-        <div class="mod-card-head"><span class="mod-card-name">session-monitor</span><span class="mod-card-version">v0.7.1</span></div>
+        <div class="mod-card-head"><span class="mod-card-name">session-monitor</span><span class="mod-card-version">v0.8.0</span></div>
         <p>Every running session on this machine, by repository and worktree: who needs you, who is working, who is done, with a live transcript tab for each.</p>
-        <div class="mod-card-cmds"><code>/sessions</code></div>
+        <div class="mod-card-cmds"><code>/session-monitor</code></div>
     </div>
 </a>
-<a class="mod-card" href="history.html" data-tags="keep" data-demo="assets/images/gifs/history.gif">
+<a class="mod-card" href="history.html" data-tags="keep fav" data-demo="assets/images/gifs/history.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/history-pane.png" width="1370" height="820" alt="History pane grouped by day, with one session open showing its last prompt and resume command" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -195,9 +203,9 @@
     <div class="mod-card-thumb"><img src="assets/images/screenshots/git-status-and-assumptions.png" width="1554" height="944" alt="Assumptions pane after /git-status: the assumption marked Wrong, with its correction" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
-        <div class="mod-card-head"><span class="mod-card-name">assumption-review</span><span class="mod-card-version">v0.1.1</span></div>
+        <div class="mod-card-head"><span class="mod-card-name">assumption-review</span><span class="mod-card-version">v0.2.0</span></div>
         <p>After each task, the assumptions Claude made, for you to confirm or correct.</p>
-        <div class="mod-card-cmds"><code>/assumptions</code><code>/review-assumptions [on|off]</code></div>
+        <div class="mod-card-cmds"><code>/assumption-review [on|off]</code></div>
     </div>
 </a>
 <a class="mod-card" href="commit-guard.html" data-tags="control" data-demo="assets/images/gifs/commit-guard.gif">
@@ -214,9 +222,9 @@
     <span class="mod-card-open">Open page</span>
     <span class="mod-card-badge">Good first mod</span>
     <div class="mod-card-body">
-        <div class="mod-card-head"><span class="mod-card-name">idea-jar</span><span class="mod-card-version">v0.1.1</span></div>
+        <div class="mod-card-head"><span class="mod-card-name">idea-jar</span><span class="mod-card-version">v0.2.0</span></div>
         <p>One list of ideas shared by every session.</p>
-        <div class="mod-card-cmds"><code>/idea [title | details]</code></div>
+        <div class="mod-card-cmds"><code>/idea-jar [title | details]</code></div>
     </div>
 </a>
 <a class="mod-card" href="approval-stats.html" data-tags="watch" data-demo="assets/images/gifs/approval-stats.gif">
@@ -247,7 +255,7 @@
         <div class="mod-card-cmds"><code>/clawd-wave [on|off]</code></div>
     </div>
 </a>
-<a class="mod-card" href="runbook-progress.html" data-tags="watch" data-demo="assets/images/gifs/runbook-progress.gif">
+<a class="mod-card" href="runbook-progress.html" data-tags="watch fav" data-demo="assets/images/gifs/runbook-progress.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/runbook-progress-pane.png" width="1554" height="944" alt="Runbook pane following a demo runbook at 6 of 10 steps, with step 2.3 under way" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
@@ -256,11 +264,11 @@
         <div class="mod-card-cmds"><code>/runbook-progress [runbook.md|stop]</code></div>
     </div>
 </a>
-<a class="mod-card" href="rizz-progress.html" data-tags="watch" data-demo="assets/images/gifs/rizz-progress.gif">
+<a class="mod-card" href="rizz-progress.html" data-tags="watch fav" data-demo="assets/images/gifs/rizz-progress.gif">
     <div class="mod-card-thumb"><img src="assets/images/screenshots/rizz-progress-panel.png" width="1554" height="944" alt="Progress panel with a plan and two agents at work, and the plan&#x27;s bar above the prompt" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
     <span class="mod-card-open">Open page</span>
     <div class="mod-card-body">
-        <div class="mod-card-head"><span class="mod-card-name">rizz-progress</span><span class="mod-card-version">v0.1.1</span></div>
+        <div class="mod-card-head"><span class="mod-card-name">rizz-progress</span><span class="mod-card-version">v0.1.2</span></div>
         <p>A progress bar above the prompt for the session's plan, and a panel of every agent with its model, context, cost and time.</p>
         <div class="mod-card-cmds"><code>/rizz-progress [on|off]</code></div>
     </div>
@@ -340,6 +348,6 @@
         </svg>
     </button>
 
-    <script src="assets/js/main.js?v=20261202"></script>
+    <script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>
