@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261202">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203">
 </head>
 <body>
     <div class="docs-layout">
@@ -46,19 +46,26 @@
                     <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
                 </div>
 
-                <div class="nav-section">
-                    <span class="nav-section-title">Mods</span>
-                    <a href="session-monitor.html" class="nav-item active" aria-current="page">session-monitor</a>
-                    <a href="history.html" class="nav-item">history</a>
-                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
-                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
-                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
-                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
-                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
-                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
-                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
-                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
-                    <a href="junior-mode.html" class="nav-item">junior-mode</a>
+                <div class="nav-section nav-group" data-nav-group="mods">
+                    <button type="button" class="nav-section-title nav-group-toggle" aria-expanded="true" aria-controls="nav-mods">
+                        <span>Mods</span>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="nav-group-body" id="nav-mods">
+                        <div class="nav-group-items">
+                            <a href="session-monitor.html" class="nav-item active" aria-current="page"><span class="nav-cmd">session-monitor</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="history.html" class="nav-item"><span class="nav-cmd">history</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="assumption-review.html" class="nav-item"><span class="nav-cmd">assumption-review</span></a>
+                            <a href="commit-guard.html" class="nav-item"><span class="nav-cmd nav-cmd-plain">commit-guard</span></a>
+                            <a href="idea-jar.html" class="nav-item"><span class="nav-cmd">idea-jar</span></a>
+                            <a href="approval-stats.html" class="nav-item"><span class="nav-cmd">approval-stats</span></a>
+                            <a href="system-monitor.html" class="nav-item"><span class="nav-cmd">system-monitor</span></a>
+                            <a href="clawd-wave.html" class="nav-item"><span class="nav-cmd">clawd-wave</span></a>
+                            <a href="runbook-progress.html" class="nav-item"><span class="nav-cmd">runbook-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="rizz-progress.html" class="nav-item"><span class="nav-cmd">rizz-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="junior-mode.html" class="nav-item"><span class="nav-cmd">junior-mode</span></a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="nav-section">
@@ -99,7 +106,7 @@
             <div class="content-container">
                 <div class="content">
 <div class="eyebrow"><a href="index.html#mods">Mods</a></div>
-<h1>session-monitor <span class="version-badge">v0.7.1</span></h1>
+<h1>session-monitor <span class="version-badge">v0.8.0</span></h1>
 <p class="lead">A master view of every Claude Code session running on this machine, grouped by git repository and worktree. It reads the session registry every 2 seconds and gives each live session a phase:</p>
 <ul>
     <li><strong>need you</strong>: the session is waiting on a question or a permission prompt.</li>
@@ -129,7 +136,7 @@
         <span class="code-label">Claude Code prompt</span>
         <button class="copy-btn" type="button">Copy</button>
     </div>
-    <div class="code-content wrap">/sessions</div>
+    <div class="code-content wrap">/session-monitor</div>
 </div>
 <p><strong>You should see:</strong> the Sessions pane, with every running session grouped by repository and marked as needing you, working or done. Click the arrow beside a session for its folder and model, then <strong>View transcript</strong> to watch it live in a tab of its own.</p>
 
@@ -185,7 +192,7 @@
 </figure>
 
 <h2 id="the-sessions-pane">The Sessions pane</h2>
-<p>Run <code>/sessions</code> to open it.</p>
+<p>Run <code>/session-monitor</code> to open it.</p>
 <figure class="shot">
     <img src="assets/images/screenshots/session-monitor-pane.png" width="1370" height="820" alt="Sessions pane with three repositories and one working session expanded" loading="lazy" onerror="this.closest('figure').style.display='none'">
     <figcaption>Sessions pane with three repositories and one working session expanded</figcaption>
@@ -253,7 +260,7 @@
     <li><strong>Rows</strong>: your prompts and slash commands in a box, including ones typed while the session was busy; Claude's replies as Markdown; thinking as one dim line when the transcript kept its text (most transcripts keep only a signature, which gets no row); each tool call as one line (for example <code>Read</code>, <code>Edited</code> with lines added and removed, <code>Created</code>, <code>Wrote</code>, <code>Ran</code>, <code>Searched</code>, <code>Fetched</code>, <code>Started agent</code>, <code>Sent to</code>; <code>Reading</code>, <code>Running</code> and so on with a blue <code>◐</code> while it runs), red with its error when it failed; <code>Worked for</code> at each turn end; messages from other sessions as cards; background-task results (<code>Task completed: …</code>), <code>Conversation compacted</code> and other notices as dim lines, warnings and errors in yellow. Subagent work and the summary a compaction writes for the model are left out. Click a tool line or a thinking line to open it: an edit shows its diff.</li>
     <li><strong>Header</strong>: phase, name, repository, branch, model and permission mode. <strong>terminal</strong> focuses the session's terminal, <strong>end</strong> (key <kbd>e</kbd>) jumps to the newest row and follows again, <strong>close</strong> (key <kbd>x</kbd>) closes the tab. In a pane too narrow for one line, the controls wrap onto rows under the name.</li>
     <li><strong>Following</strong>: new rows scroll into view while you are at the end. Scroll up to read and it stops following until you press <strong>end</strong> or scroll back down. While you read, the row at the top of the screen stays put: new rows wait below (<code>… n newer rows below; press e for the end</code>) and the viewer keeps up to 400 rows instead of 200, so old rows are not dropped from under you.</li>
-    <li><strong>Message box</strong>: sends to the session as a message from another session, the same as the box in the Sessions pane. A pending permission shows its preview (the diff, file, command or input), then <strong>Allow</strong> (<kbd>a</kbd>) and <strong>Deny</strong> (<kbd>d</kbd>) when remote approve is on, or "answer it in the session's window" when it is off or bypassed; the card goes as soon as the request is answered anywhere. The preview's room is taken from the rows above it. A pending question points you to <code>/sessions</code> or its terminal. A message that was not delivered stays in the box to try again.</li>
+    <li><strong>Message box</strong>: sends to the session as a message from another session, the same as the box in the Sessions pane. A pending permission shows its preview (the diff, file, command or input), then <strong>Allow</strong> (<kbd>a</kbd>) and <strong>Deny</strong> (<kbd>d</kbd>) when remote approve is on, or "answer it in the session's window" when it is off or bypassed; the card goes as soon as the request is answered anywhere. The preview's room is taken from the rows above it. A pending question points you to <code>/session-monitor</code> or its terminal. A message that was not delivered stays in the box to try again.</li>
 </ul>
 
 <h2 id="controls">Controls</h2>
@@ -287,7 +294,7 @@
 
 <h2 id="good-to-know">Good to know</h2>
 <ul>
-    <li><strong>Panes open full width.</strong> <code>/sessions</code> and each transcript viewer ask to dock as wide as the terminal. In the fullscreen layout Claude Code gives the dock as much of that as its layout spares, and a width you dragged the dock to wins over the request. On the main screen (not fullscreen) a pane opens inline and already spans the full width. The terminal's width is read when you run <code>/sessions</code>: after widening the terminal, run <code>/sessions</code> again and the pane, and each viewer you open after that, asks for the new width.</li>
+    <li><strong>Panes open full width.</strong> <code>/session-monitor</code> and each transcript viewer ask to dock as wide as the terminal. In the fullscreen layout Claude Code gives the dock as much of that as its layout spares, and a width you dragged the dock to wins over the request. On the main screen (not fullscreen) a pane opens inline and already spans the full width. The terminal's width is read when you run <code>/session-monitor</code>: after widening the terminal, run <code>/session-monitor</code> again and the pane, and each viewer you open after that, asks for the new width.</li>
     <li><strong>Remote approve is one switch for every session</strong>, once the <code>remoteApprove</code> setting is on. While it is on, every tool call that asks for permission writes its input to <code>~/.claude/session-monitor/requests/</code> so the pane can show it. Turn it off with <kbd>r</kbd> when you do not need it. Each session reads the switch at its 2-second refresh, so a toggle made in another session reaches it within that time. An approval from the monitor allows that one call only.</li>
     <li><strong>The mod hooks no classic hook events.</strong> A policy plugin seated above your own plugins answers classic events itself and passes the plugins beneath it by, and the engine prints <code>session-monitor: its classic.&lt;Event&gt; hook was skipped</code> for each one. Everything the report holds is read from the engine on each refresh instead. The one hook such a plugin can still pass by is <code>tool.check</code>, which remote approve needs; while that plugin answers permission checks itself, an approval from the monitor may still raise the dialog in the session's own terminal. The mod then records the bypass and stops offering <strong>Allow</strong> for 24 hours. With <code>remoteApprove</code> off (the default) it has no <code>tool.check</code> hook to pass by.</li>
     <li>Each session running the mod writes a report to <code>~/.claude/session-monitor/agents/&lt;session&gt;.json</code>, rewritten only when something in it changes. Besides its subagents and tasks, the report holds:
@@ -340,6 +347,6 @@
         </svg>
     </button>
 
-    <script src="assets/js/main.js?v=20261202"></script>
+    <script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>

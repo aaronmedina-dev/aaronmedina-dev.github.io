@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261202">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261203">
 </head>
 <body>
     <div class="docs-layout">
@@ -46,19 +46,26 @@
                     <a href="troubleshooting.html" class="nav-item">Troubleshooting</a>
                 </div>
 
-                <div class="nav-section">
-                    <span class="nav-section-title">Mods</span>
-                    <a href="session-monitor.html" class="nav-item">session-monitor</a>
-                    <a href="history.html" class="nav-item active" aria-current="page">history</a>
-                    <a href="assumption-review.html" class="nav-item">assumption-review</a>
-                    <a href="commit-guard.html" class="nav-item">commit-guard</a>
-                    <a href="idea-jar.html" class="nav-item">idea-jar</a>
-                    <a href="approval-stats.html" class="nav-item">approval-stats</a>
-                    <a href="system-monitor.html" class="nav-item">system-monitor</a>
-                    <a href="clawd-wave.html" class="nav-item">clawd-wave</a>
-                    <a href="runbook-progress.html" class="nav-item">runbook-progress</a>
-                    <a href="rizz-progress.html" class="nav-item">rizz-progress</a>
-                    <a href="junior-mode.html" class="nav-item">junior-mode</a>
+                <div class="nav-section nav-group" data-nav-group="mods">
+                    <button type="button" class="nav-section-title nav-group-toggle" aria-expanded="true" aria-controls="nav-mods">
+                        <span>Mods</span>
+                        <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="nav-group-body" id="nav-mods">
+                        <div class="nav-group-items">
+                            <a href="session-monitor.html" class="nav-item"><span class="nav-cmd">session-monitor</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="history.html" class="nav-item active" aria-current="page"><span class="nav-cmd">history</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="assumption-review.html" class="nav-item"><span class="nav-cmd">assumption-review</span></a>
+                            <a href="commit-guard.html" class="nav-item"><span class="nav-cmd nav-cmd-plain">commit-guard</span></a>
+                            <a href="idea-jar.html" class="nav-item"><span class="nav-cmd">idea-jar</span></a>
+                            <a href="approval-stats.html" class="nav-item"><span class="nav-cmd">approval-stats</span></a>
+                            <a href="system-monitor.html" class="nav-item"><span class="nav-cmd">system-monitor</span></a>
+                            <a href="clawd-wave.html" class="nav-item"><span class="nav-cmd">clawd-wave</span></a>
+                            <a href="runbook-progress.html" class="nav-item"><span class="nav-cmd">runbook-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="rizz-progress.html" class="nav-item"><span class="nav-cmd">rizz-progress</span><svg class="nav-fav" viewBox="0 0 24 24" role="img" aria-label="One of my favourites"><title>One of my favourites</title><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></a>
+                            <a href="junior-mode.html" class="nav-item"><span class="nav-cmd">junior-mode</span></a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="nav-section">
@@ -194,6 +201,6 @@
         </svg>
     </button>
 
-    <script src="assets/js/main.js?v=20261202"></script>
+    <script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>
