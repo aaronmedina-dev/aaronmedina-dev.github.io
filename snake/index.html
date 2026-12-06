@@ -6,6 +6,8 @@
     <meta name="description" content="Snake game - a classic arcade game built with HTML5 Canvas.">
     <meta name="author" content="Aaron Medina">
     <meta name="theme-color" content="#0a0f1a">
+    <!-- Sets the light or dark theme before the page paints -->
+    <script src="/assets/js/theme.js"></script>
     <link rel="canonical" href="https://aaronmedina-dev.github.io/snake/">
 
     <!-- Open Graph -->
@@ -33,6 +35,35 @@
             --accent-hover: #2563eb;
             --border: #1f2937;
             --border-light: #374151;
+            --overlay: rgba(10, 15, 26, 0.85);
+            --row-tint: rgba(26, 34, 52, 0.5);
+            --touch-bg: rgba(26, 34, 52, 0.8);
+            --touch-bg-active: rgba(55, 65, 81, 0.9);
+            --rank-1: #fbbf24;
+            --rank-2: #d1d5db;
+            --rank-3: #d97706;
+            color-scheme: dark;
+        }
+
+        /* Light theme, set by /assets/js/theme.js. The values match the site's shared light palette. */
+        :root[data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border: #e2e8f0;
+            --border-light: #cbd5e1;
+            --overlay: rgba(248, 250, 252, 0.88);
+            --row-tint: rgba(226, 232, 240, 0.6);
+            --touch-bg: rgba(255, 255, 255, 0.85);
+            --touch-bg-active: rgba(203, 213, 225, 0.9);
+            --rank-1: #b45309;
+            --rank-2: #64748b;
+            --rank-3: #c2410c;
+            color-scheme: light;
         }
 
         html, body {
@@ -107,6 +138,40 @@
             color: var(--text-primary);
         }
 
+        /* Theme switch: the sun offers the light theme, the moon the dark one. theme.js fills and unhides it. */
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+        }
+
+        .theme-toggle[hidden] {
+            display: none;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .theme-toggle .theme-icon-moon,
+        :root[data-theme="light"] .theme-toggle .theme-icon-sun {
+            display: none;
+        }
+
+        :root[data-theme="light"] .theme-toggle .theme-icon-moon {
+            display: block;
+        }
+
         .score-current {
             color: var(--accent);
         }
@@ -118,7 +183,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: rgba(10, 15, 26, 0.85);
+            background: var(--overlay);
             backdrop-filter: blur(6px);
             gap: 16px;
             z-index: 20;
@@ -254,7 +319,7 @@
         }
 
         .leaderboard-list li:nth-child(odd) {
-            background: rgba(26, 34, 52, 0.5);
+            background: var(--row-tint);
         }
 
         .leaderboard-list li.lb-self {
@@ -270,9 +335,9 @@
             flex-shrink: 0;
         }
 
-        .lb-rank-1 { color: #fbbf24; }
-        .lb-rank-2 { color: #d1d5db; }
-        .lb-rank-3 { color: #d97706; }
+        .lb-rank-1 { color: var(--rank-1); }
+        .lb-rank-2 { color: var(--rank-2); }
+        .lb-rank-3 { color: var(--rank-3); }
 
         .lb-name {
             flex: 1;
@@ -315,7 +380,7 @@
         .touch-btn {
             width: 60px;
             height: 60px;
-            background: rgba(26, 34, 52, 0.8);
+            background: var(--touch-bg);
             border: 1px solid var(--border-light);
             border-radius: 10px;
             color: var(--text-primary);
@@ -331,7 +396,7 @@
         }
 
         .touch-btn:active {
-            background: rgba(55, 65, 81, 0.9);
+            background: var(--touch-bg-active);
         }
 
         .touch-spacer {
@@ -385,6 +450,7 @@
         <div class="score-item score-current">
             <span id="score">0</span>
         </div>
+        <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
     </div>
 </div>
 
@@ -889,6 +955,14 @@ function startGame() {
     init();
     draw();
     gameLoop = setInterval(update, speed);
+}
+
+// The theme switch hands the keyboard back once clicked, so Enter starts a game instead of pressing it again.
+var themeToggle = document.querySelector('[data-theme-toggle]');
+if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+        themeToggle.blur();
+    });
 }
 
 // Keyboard controls

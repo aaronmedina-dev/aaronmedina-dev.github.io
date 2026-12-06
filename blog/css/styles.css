@@ -731,3 +731,35 @@ body.zoom-open {
         gap: 12px;
     }
 }
+
+/* ==================== Theme switch and light theme ==================== */
+
+/* The switch sits in the top right corner, level with the back link. */
+.blog-container > .theme-toggle,
+.article-container > .theme-toggle {
+    position: absolute;
+    top: 32px;
+    right: 24px;
+}
+
+/* Code blocks keep their dark editor colours in both themes. These are the parts that follow the page. */
+:root[data-theme="light"] .article-body strong,
+:root[data-theme="light"] .article-body b {
+    color: #b45309;
+}
+
+:root[data-theme="light"] .zoom-hint {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+:root[data-theme="light"] .post-card:hover {
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+@media (max-width: 768px) {
+    .blog-container > .theme-toggle,
+    .article-container > .theme-toggle {
+        top: 16px;
+        right: 16px;
+    }
+}

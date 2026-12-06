@@ -6,6 +6,8 @@
     <meta name="description" content="{{ description }}">
     <meta name="author" content="{{ site.author }}">
     <meta name="theme-color" content="#0a0f1a">
+    <!-- Sets the light or dark theme before the page paints -->
+    <script src="/assets/js/theme.js?v={{ buildId }}"></script>
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
     <meta property="og:type" content="article">
@@ -33,6 +35,7 @@
     <canvas class="grid-canvas" id="gridCanvas"></canvas>
     <div class="mobile-dots"></div>
     <div class="article-container">
+        <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
         <a href="/blog/" class="back-link">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M19 12H5M12 19l-7-7 7-7"/>
@@ -115,21 +118,42 @@
 
         <section class="comments-section">
             <h2>Comments</h2>
-            <script src="https://giscus.app/client.js"
-                data-repo="aaronmedina-dev/aaronmedina-dev.github.io"
-                data-repo-id="R_kgDONPzFbg"
-                data-category="Announcements"
-                data-category-id="DIC_kwDONPzFbs4C2Frm"
-                data-mapping="pathname"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="0"
-                data-input-position="top"
-                data-theme="dark"
-                data-lang="en"
-                data-loading="lazy"
-                crossorigin="anonymous"
-                async>
+            <div class="giscus"></div>
+            <script>
+            // The comments load in the page's theme and follow it when it changes.
+            (function() {
+                function giscusTheme() {
+                    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+                }
+                var attrs = {
+                    'data-repo': 'aaronmedina-dev/aaronmedina-dev.github.io',
+                    'data-repo-id': 'R_kgDONPzFbg',
+                    'data-category': 'Announcements',
+                    'data-category-id': 'DIC_kwDONPzFbs4C2Frm',
+                    'data-mapping': 'pathname',
+                    'data-strict': '0',
+                    'data-reactions-enabled': '1',
+                    'data-emit-metadata': '0',
+                    'data-input-position': 'top',
+                    'data-theme': giscusTheme(),
+                    'data-lang': 'en',
+                    'data-loading': 'lazy'
+                };
+                var script = document.createElement('script');
+                script.src = 'https://giscus.app/client.js';
+                script.crossOrigin = 'anonymous';
+                script.async = true;
+                Object.keys(attrs).forEach(function(name) {
+                    script.setAttribute(name, attrs[name]);
+                });
+                document.querySelector('.comments-section').appendChild(script);
+
+                document.addEventListener('themechange', function() {
+                    var frame = document.querySelector('iframe.giscus-frame');
+                    if (!frame || !frame.contentWindow) return;
+                    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, 'https://giscus.app');
+                });
+            })();
             </script>
         </section>
     </div>

@@ -6,6 +6,8 @@
     <meta name="description" content="Aaron Medina - DevOps Engineer specializing in AWS, CI/CD, and cloud infrastructure. Building scalable solutions for e-commerce platforms.">
     <meta name="author" content="Aaron Medina">
     <meta name="theme-color" content="#0a0f1a">
+    <!-- Sets the light or dark theme before the page paints -->
+    <script src="/assets/js/theme.js"></script>
     <link rel="canonical" href="https://aaronmedina-dev.github.io/">
 
     <!-- Open Graph -->
@@ -44,6 +46,26 @@
             --accent-hover: #2563eb;
             --border: #1f2937;
             --border-light: #374151;
+            --nav-bg: rgba(10, 15, 26, 0.9);
+            --nav-bg-solid: rgba(10, 15, 26, 0.98);
+            color-scheme: dark;
+        }
+
+        /* Light theme. /assets/js/theme.js sets data-theme on <html> from the visitor's choice, or the
+           browser's setting. The rules that follow it are at the end of this stylesheet. */
+        :root[data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border: #e2e8f0;
+            --border-light: #cbd5e1;
+            --nav-bg: rgba(248, 250, 252, 0.9);
+            --nav-bg-solid: rgba(248, 250, 252, 0.98);
+            color-scheme: light;
         }
 
         html {
@@ -64,7 +86,7 @@
             top: 0;
             left: 0;
             right: 0;
-            background: rgba(10, 15, 26, 0.9);
+            background: var(--nav-bg);
             backdrop-filter: blur(10px);
             z-index: 1000;
             padding: 16px 0;
@@ -1254,7 +1276,7 @@
                 left: 0;
                 right: 0;
                 flex-direction: column;
-                background: rgba(10, 15, 26, 0.98);
+                background: var(--nav-bg-solid);
                 padding: 16px 24px;
                 gap: 16px;
                 border-bottom: 1px solid var(--border);
@@ -1707,6 +1729,93 @@
             .skill-item { padding: 12px 6px; gap: 6px; }
             .skill-icon-fallback { font-size: 0.55rem; }
         }
+
+        /* =========================================================
+         * Theme switch
+         * ========================================================= */
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+        }
+        .theme-toggle[hidden] { display: none; }
+        .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+        .theme-toggle .theme-icon-moon,
+        :root[data-theme="light"] .theme-toggle .theme-icon-sun { display: none; }
+        :root[data-theme="light"] .theme-toggle .theme-icon-moon { display: block; }
+
+        /* In the nav the switch follows the links, and stays beside the menu button on a phone. */
+        .nav-links { margin-left: auto; }
+        .nav-container .theme-toggle { margin-left: 24px; flex-shrink: 0; }
+        @media (max-width: 768px) {
+            .nav-container .theme-toggle { margin-left: auto; }
+            .mobile-menu-btn { margin-left: 12px; }
+        }
+
+        /* =========================================================
+         * Light theme: the parts the palette alone does not cover
+         * ========================================================= */
+
+        /* The hero's code window and the project thumbnails stay dark, like a terminal on a light desk. */
+        :root[data-theme="light"] .code-block {
+            --bg-secondary: #111827;
+            --bg-card: #1a2234;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent: #3b82f6;
+            --border: #1f2937;
+            --border-light: #374151;
+            color: var(--text-primary);
+        }
+
+        /* Deeper stops, so the gradient name reads on a light page. */
+        :root[data-theme="light"] .hero-text h1 .highlight {
+            background-image: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+        }
+
+        :root[data-theme="light"] .project-card,
+        :root[data-theme="light"] .contact-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.25);
+        }
+        :root[data-theme="light"] .project-card:hover {
+            border-color: rgba(37, 99, 235, 0.45);
+            box-shadow:
+                0 24px 48px -20px rgba(37, 99, 235, 0.28),
+                0 10px 28px -18px rgba(15, 23, 42, 0.2);
+        }
+
+        :root[data-theme="light"] .skill-card,
+        :root[data-theme="light"] .blog-card { border-bottom-color: var(--border); }
+        :root[data-theme="light"] .blog-card:hover {
+            border-bottom-color: rgba(37, 99, 235, 0.5);
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+        }
+        /* The blog card's image shows through a light wash on hover. */
+        :root[data-theme="light"] .blog-card-bg::after {
+            background: linear-gradient(to bottom, rgba(248, 250, 252, 0.86), rgba(248, 250, 252, 0.95));
+        }
+
+        :root[data-theme="light"] .recommendation-content { border-color: var(--border); }
+        :root[data-theme="light"] .carousel-btn { border-color: var(--border-light); }
+        :root[data-theme="light"] .carousel-dot { background: rgba(15, 23, 42, 0.18); }
+        :root[data-theme="light"] .carousel-dot.active { background: var(--accent); }
+
+        /* Brand icons drawn in white turn black. */
+        :root[data-theme="light"] .skill-item img { filter: grayscale(100%) brightness(0.5); }
+        :root[data-theme="light"] .skill-item:hover img { filter: none; }
+        :root[data-theme="light"] .skill-item img[src$="/FFFFFF"] { filter: invert(1) opacity(0.6); }
+        :root[data-theme="light"] .skill-item:hover img[src$="/FFFFFF"] { filter: invert(1); }
     </style>
     <script type="application/ld+json">
     {
@@ -1754,6 +1863,7 @@
                     </a>
                 </div>
             </div>
+            <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
             <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
                 <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3 12h18M3 6h18M3 18h18"/>

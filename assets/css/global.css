@@ -20,6 +20,31 @@
     --danger-hover: #dc2626;
     --warning: #f59e0b;
     --warning-hover: #d97706;
+    --btn-secondary: #374151;
+    --btn-secondary-hover: #4b5563;
+    color-scheme: dark;
+}
+
+/* Light theme. theme.js sets data-theme on <html> from the visitor's choice, or the browser's setting. */
+:root[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-card: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --border: #e2e8f0;
+    --border-light: #cbd5e1;
+    --success: #16a34a;
+    --success-hover: #15803d;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --warning: #d97706;
+    --warning-hover: #b45309;
+    --btn-secondary: #64748b;
+    --btn-secondary-hover: #475569;
+    color-scheme: light;
 }
 
 /* Reset */
@@ -188,11 +213,56 @@ button:hover,
 }
 
 .btn-secondary {
-    background-color: var(--border-light);
+    background-color: var(--btn-secondary);
 }
 
 .btn-secondary:hover {
-    background-color: #4b5563;
+    background-color: var(--btn-secondary-hover);
+}
+
+/* Theme switch: the sun offers the light theme, the moon the dark one. theme.js fills and unhides it. */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.theme-toggle[hidden] {
+    display: none;
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.theme-toggle .theme-icon-moon,
+:root[data-theme="light"] .theme-toggle .theme-icon-sun {
+    display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .theme-icon-moon {
+    display: block;
+}
+
+/* On a tool page the switch sits in the container's top right corner, level with the back link. */
+.container {
+    position: relative;
+}
+
+.container > .theme-toggle {
+    position: absolute;
+    top: 22px;
+    right: 32px;
 }
 
 /* Button Groups */
@@ -315,6 +385,11 @@ pre {
 
     .container {
         padding: 20px;
+    }
+
+    .container > .theme-toggle {
+        top: 12px;
+        right: 20px;
     }
 
     .grid-2 {

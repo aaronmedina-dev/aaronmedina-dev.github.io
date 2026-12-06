@@ -21,6 +21,8 @@
     --border: #1f2937;
     --border-light: #374151;
     --sidebar-width: 260px;
+    --top-bar-bg: rgba(10, 15, 26, 0.95);
+    color-scheme: dark;
 }
 
 html {
@@ -213,7 +215,7 @@ a:hover {
 .top-bar {
     position: sticky;
     top: 0;
-    background: rgba(10, 15, 26, 0.95);
+    background: var(--top-bar-bg);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
     padding: 0 32px;
@@ -712,4 +714,78 @@ tr:hover td {
     th, td {
         padding: 10px 12px;
     }
+}
+
+/* ==================== Theme switch ==================== */
+
+/* The sun offers the light theme, the moon the dark one. theme.js fills and unhides the button. */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.theme-toggle[hidden] {
+    display: none;
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.theme-toggle .theme-icon-moon,
+:root[data-theme="light"] .theme-toggle .theme-icon-sun {
+    display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .theme-icon-moon {
+    display: block;
+}
+
+.top-bar .theme-toggle {
+    margin-left: auto;
+}
+
+/* ==================== Light theme ==================== */
+
+/* theme.js sets data-theme on <html> from the visitor's choice, or the browser's setting. The palette
+   matches the rest of the site, defined here so this doc site stays self-contained. */
+:root[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-card: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --border: #e2e8f0;
+    --border-light: #cbd5e1;
+    --top-bar-bg: rgba(248, 250, 252, 0.95);
+    --accent-green: #15803d;
+    --accent-yellow: #a16207;
+    --accent-red: #dc2626;
+    color-scheme: light;
+}
+
+/* Code blocks keep their dark terminal colours in both themes. */
+:root[data-theme="light"] .code-block {
+    --bg-primary: #0a0f1a;
+    --bg-secondary: #111827;
+    --bg-card: #1a2234;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --accent: #3b82f6;
+    --border: #1f2937;
+    --border-light: #374151;
+    color: var(--text-primary);
 }
